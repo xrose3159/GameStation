@@ -21,7 +21,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 3. 将文件提交到 `main` 分支；如果已提交，在 **Actions → Deploy GitHub Pages → Run workflow** 手动运行。
 4. 运行成功后，Pages 设置页和部署任务会给出网址，通常为 `https://用户名.github.io/仓库名/`。
 
-工作流位于 `.github/workflows/deploy.yml`。默认分支不是 `main` 时，修改其中的 `branches`。本网站使用相对路径，支持项目仓库子路径。这里只打包部署配置，尚未创建仓库或进行线上部署。
+工作流位于 `.github/workflows/deploy.yml`。默认分支不是 `main` 时，修改其中的 `branches`。本网站使用相对路径，支持项目仓库子路径。项目仓库为 https://github.com/xrose3159/GameStation ，网站源文件位于仓库 `website/` 目录，仓库发布工作流为 `.github/workflows/pages.yml`。该工作流将 `website/` 发布到 https://xrose3159.github.io/GameStation/ 。此独立部署包仍可按上面的根目录方式使用。
 
 部署方法依据 [GitHub 官方文档](https://docs.github.com/en/get-started/start-your-journey/deploying-your-website-automatically)。
 
