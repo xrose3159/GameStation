@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GameStation: 130 tasks across nine modern games for evaluating long-horizon multimodal agents. Explore benchmark results, task configurations, and recorded trajectories.">
+  <meta name="theme-color" content="#19152e">
+  <meta property="og:title" content="GameStation — Long-Horizon Modern Games">
+  <meta property="og:description" content="130 tasks. Nine games. Four capability dimensions. Explore the GameStation benchmark.">
+  <title>GameStation — Benchmarking Multimodal Agents on Long-Horizon Modern Games</title>
+  <link rel="icon" href="assets/gamestation-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="config.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="episodes.js" defer></script>
+  <script src="case-player.js" defer></script>
+  <script src="harness.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#benchmark">Skip to content</a>
+<nav class="topbar" aria-label="Main navigation"><a class="nav-brand" href="#top"><img src="assets/gamestation-logo.png" width="36" height="36" alt="">GameStation</a><div class="nav-links"><a href="#benchmark">Benchmark</a><a href="#harness">Harness</a><a href="#leaderboard">Results</a><a href="#trajectories">Cases</a></div></nav>
+<main id="top">
+  <header class="hero wrap">
+    <img class="project-logo" src="assets/gamestation-logo.png" alt="GameStation project logo" width="1254" height="1254">
+    <h1>GameStation<span>Benchmarking Multimodal Agents<br class="desktop-break"> on Long-Horizon Modern Games</span></h1>
+    <p class="hero-intro">A benchmark to measure long-horizon gameplay.<br>A harness to help agents observe, remember, and act.</p>
+    <div class="author-block">
+      <div class="authors" id="authors">
+        <div class="author-row"><span>Xiaoran Shang<sup>1,5,*</sup></span><span>Zhenyu Wu<sup>2,3,*</sup></span><span>Zonglin Li<sup>3</sup></span><span>Tianyao Cai<sup>4</sup></span></div>
+        <div class="author-row"><span>Qizhi Pei<sup>3</sup></span><span>Jinjie Gu<sup>3</sup></span><span>Feng Zhao<sup>1,†</sup></span><span>Lijun Wu<sup>3,5,†</sup></span></div>
+      </div>
+      <div class="affiliations">
+        <div><span><sup>1</sup>University of Science and Technology of China</span></div>
+        <div><span><sup>2</sup>Shanghai Jiao Tong University</span><span><sup>3</sup>Ant Group</span></div>
+        <div><span><sup>4</sup>Wuhan University</span><span><sup>5</sup>Shanghai Artificial Intelligence Laboratory</span></div>
+      </div>
+      <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding authors</span></p>
+    </div>
+    <div class="resource-links">
+      <a class="pill" href="assets/paper.pdf" target="_blank" rel="noopener"><img class="resource-icon arxiv-icon" src="assets/resource-icons/arxiv.svg" width="20" height="20" alt="" aria-hidden="true">Paper</a>
+      <a class="pill" id="repository-link" role="link" aria-disabled="true" tabindex="0" title="Code repository coming soon"><img class="resource-icon" src="assets/resource-icons/github.svg" width="20" height="20" alt="" aria-hidden="true">Code</a>
+      <a class="pill" href="data/benchmark.json" download><img class="resource-icon" src="assets/resource-icons/huggingface.svg" width="20" height="20" alt="" aria-hidden="true">Data</a>
+    </div>
+  </header>
+
+  <section class="section benchmark-section" id="benchmark"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow">130 TASKS · NINE MODERN GAMES</p><h2>GameStation Benchmark</h2><p>Can an agent keep a plan together over hundreds of decisions? GameStation tests multimodal agents through screenshots and native keyboard–mouse actions, across four kinds of gameplay.</p></div>
+    <div class="game-gallery"><div class="gallery-heading"><span>Games in GameStation</span></div>
+    <div class="hero-mosaic" id="hero-mosaic" aria-label="Recorded gameplay from all nine benchmark games"></div>
+    </div>
+    <dl class="benchmark-highlights" aria-label="GameStation headline statistics">
+      <div><dt>Tasks</dt><dd>130</dd></div>
+      <div><dt>Modern games</dt><dd>9</dd></div>
+      <div><dt>Capability dimensions</dt><dd>4</dd></div>
+      <div><dt>Median decisions / episode</dt><dd>298</dd></div>
+      <div><dt>Max decisions / episode</dt><dd>3,541</dd></div>
+    </dl>
+
+<div class="benchmark-figures"><figure class="paper-figure composition-figure" data-paper-figure="1"><a class="paper-image" href="assets/paper-figures/composition.pdf" target="_blank" rel="noopener" aria-label="Open Nine games, four capabilities at full resolution"><img src="assets/paper-figures/composition.webp" alt="Nine games, four capabilities" width="2600" height="1573" loading="lazy"></a></figure><figure class="paper-figure " data-paper-figure="3"><a class="paper-image" href="assets/paper-figures/interaction-statistics.pdf" target="_blank" rel="noopener" aria-label="Open What long-horizon gameplay looks like at full resolution"><img src="assets/paper-figures/interaction-statistics.webp" alt="What long-horizon gameplay looks like" width="2600" height="839" loading="lazy"></a><figcaption><div><strong>What long-horizon gameplay looks like</strong><p>Interaction statistics from the evaluation trajectories: play time, action primitives, decision counts, and executed action duration.</p></div></figcaption></figure></div>
+    <div class="task-catalogue"><h3>Explore the tasks</h3><p>Choose a capability or game to inspect objectives and action budgets.</p>
+    <div class="coverage-layout">
+      <div><div id="dimension-filters" class="dimension-filters" role="group" aria-label="Filter games by capability"></div><div class="games-grid" id="games-grid"></div></div>
+    </div>
+    <details class="task-browser"><summary>Browse the task catalogue</summary><div class="task-browser-body">
+      <div class="task-browser-head"><h3>Task catalogue</h3><span id="task-count" class="muted" aria-live="polite"></span></div>
+      <div class="task-controls"><label>Game<select id="task-game" aria-label="Filter tasks by game"><option value="all">All nine games</option></select></label><label class="search-label">Search tasks<input id="task-search" type="search" placeholder="Try “gold”, “lightning”, or “momentum”"></label><a href="data/benchmark.json" download class="text-link">Download data</a></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Task catalogue table"><table class="task-table"><thead><tr><th>Game</th><th>Task / native objective</th><th>Setting</th><th>Action budget</th><th>Game time</th></tr></thead><tbody id="task-rows"></tbody></table></div>
+      <div class="pagination"><button id="tasks-previous" type="button">Previous</button><span id="task-page" aria-live="polite"></span><button id="tasks-next" type="button">Next</button></div>
+      <p class="fineprint">Budgets are per attempt. Game time advances only during action execution; “No cap” indicates no explicit game-time limit in the task catalogue. Full wall-clock budgets are included in the data download.</p>
+    </div></details>
+    </div>
+  </div>
+  </section>
+
+<section class="section harness-section" id="harness"><div class="wrap">
+    <div class="section-heading"><p class="eyebrow">PERCEPTION · MEMORY · CONTROL</p><h2>GameStationHarness</h2><p>Long games need more than the next action. GSH lets agents choose when to look, what evidence to retain, and when to move to a fresh context.</p></div>
+    <div class="harness-console">
+      <div class="console-top"><span>Inside the agent loop</span><span>GSH</span></div>
+      <div class="harness-tabs" role="tablist" aria-label="Explore harness mechanisms">
+        <button type="button" role="tab" id="tab-observe" aria-selected="true" aria-controls="panel-observe" tabindex="0">Active perception</button>
+        <button type="button" role="tab" id="tab-memory" aria-selected="false" aria-controls="panel-memory" tabindex="-1">Adaptive memory</button>
+        <button type="button" role="tab" id="tab-execute" aria-selected="false" aria-controls="panel-execute" tabindex="-1">Paused-clock execution</button>
+      </div>
+      <div class="harness-panel" role="tabpanel" id="panel-observe" aria-labelledby="tab-observe" tabindex="0">
+        <div class="mechanism-copy"><h3>Look during an action,<br>not just after it.</h3><p>The agent chooses when and how often to sample the screen. Intermediate views can preserve evidence that disappears by the end of a movement.</p></div>
+        <div class="mechanism-visual"><div class="observation-track"><div><span class="sample-marker"></span><strong>Action starts</strong><small>Input is held</small></div><div><span class="sample-marker"></span><strong>During action</strong><small>Sample intermediate views</small></div><div><span class="sample-marker"></span><strong>After action</strong><small>Observe delayed effects</small></div></div><p class="mechanism-note">Frames return together after execution. Intermediate capture does not interrupt the action or allow replanning mid-action.</p></div>
+      </div>
+      <div class="harness-panel" role="tabpanel" id="panel-memory" aria-labelledby="tab-memory" tabindex="0" hidden>
+        <div class="mechanism-copy"><h3>Keep the knowledge.<br>Refresh the context.</h3><p>The agent writes persistent notes, retrieves earlier visual evidence, and initiates a context handoff at a useful point in the task.</p></div>
+        <div class="mechanism-visual memory-flow"><div><strong>Visual archive</strong><span>Earlier observations remain retrievable.</span></div><div><strong>Agent-authored notes</strong><span>Progress, learned procedures, and next steps.</span></div><div><strong>Fresh context</strong><span>Notes, current screen, and recent task state.</span></div><p class="mechanism-note">Game state and evaluation budgets carry over unchanged.</p></div>
+      </div>
+      <div class="harness-panel" role="tabpanel" id="panel-execute" aria-labelledby="tab-execute" tabindex="0" hidden>
+        <div class="mechanism-copy"><h3>The game waits<br>while the agent thinks.</h3><p>Game time advances during action execution and pauses during model inference. Agents interact through native keyboard and mouse controls in isolated game instances.</p></div>
+        <div class="mechanism-visual clock-flow"><div><span>Agent reasons</span><strong>Clock paused</strong></div><div class="clock-running"><span>Action executes</span><strong>Clock advances</strong></div><div><span>Frames return</span><strong>Clock paused</strong></div><p class="mechanism-note">Action, game-time, and wall-clock budgets are tracked separately. Retrieval, notes, and handoffs leave the game paused.</p></div>
+      </div>
+    </div>
+    <div class="harness-bottom"><p><strong>One shared interface, nine games.</strong> Game-specific adapters expose native controls; observation scheduling, evidence retrieval, and context management share the same interaction loop.</p><a class="text-link" href="#leaderboard">See evaluation results</a></div>
+<figure class="paper-figure " data-paper-figure="4"><a class="paper-image" href="assets/paper-figures/perception-memory.webp" target="_blank" rel="noopener" aria-label="Open Perception and memory in practice at full resolution"><img src="assets/paper-figures/perception-memory.webp" alt="Perception and memory in practice" width="1680" height="465" loading="lazy"></a><figcaption><div><strong>Perception and memory in practice</strong><p>Portal: intermediate observations capture a briefly visible floor button. Terraria: persistent notes carry task progress across context handoffs.</p></div></figcaption></figure>
+    <div class="architecture-heading"><h3>The GameStation system</h3><p>Task definitions, agent support, paused-clock execution, and native-state evaluation in one interaction loop.</p></div>
+<figure class="paper-figure " data-paper-figure="2"><a class="paper-image" href="assets/paper-figures/overview.pdf" target="_blank" rel="noopener" aria-label="Open The GameStation system at full resolution"><img src="assets/paper-figures/overview.webp" alt="The GameStation system" width="2600" height="1463" loading="lazy"></a></figure>
+  </div></section>
+
+<section class="wrap section" id="leaderboard">
+    <h2>Evaluation results</h2><p>Results for 12 models with and without GameStationHarness. Select a setting and metric; click a column to sort.</p>
+    <div class="board-controls"><div><span class="control-label">Interaction setting</span><div class="segmented" id="mode-controls" role="group" aria-label="Leaderboard interaction setting"><button type="button" data-mode="GSH" aria-pressed="true">GameStationHarness</button><button type="button" data-mode="NAL" aria-pressed="false">Naive Agent Loop</button></div></div><div><span class="control-label">Metric</span><div class="segmented" id="metric-controls" role="group" aria-label="Leaderboard metric"><button type="button" data-metric="tp" aria-pressed="true">Task progress</button><button type="button" data-metric="tc" aria-pressed="false">Task completion</button></div></div></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Model leaderboard"><table class="leaderboard"><thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col" aria-sort="descending"><button type="button" data-sort="overall">Overall</button></th><th scope="col"><button type="button" data-sort="puzzle">Puzzle & spatial</button></th><th scope="col"><button type="button" data-sort="strategy">Strategy</button></th><th scope="col"><button type="button" data-sort="composition">Composition</button></th><th scope="col"><button type="button" data-sort="sensorimotor">Sensorimotor</button></th></tr></thead><tbody id="leader-rows"></tbody></table></div>
+    <p class="fineprint">Task progress (TP) is scored from 0 to 100; task completion (TC) is a percentage. Results average three attempts per task. Games are weighted equally within each dimension; Overall weights all nine games equally. Per-game aggregation requires at least 85% task coverage.</p>
+
+<div class="results-comparisons"><h3>What changes with the harness?</h3>    <div class="comparison"><div class="comparison-head"><h3>NAL vs. GSH</h3><label>Capability<select id="comparison-dimension"><option value="overall">Overall</option><option value="puzzle">Puzzle & spatial reasoning</option><option value="strategy">Strategic planning</option><option value="composition">Compositional execution</option><option value="sensorimotor">Sensorimotor control</option></select></label></div><div class="legend"><span><i class="nal-key"></i>Naive Agent Loop</span><span><i class="gsh-key"></i>GameStationHarness</span><span id="comparison-unit">Task progress · 0–100</span></div><div id="comparison-bars" class="comparison-bars"></div><p class="fineprint">Changes are calculated from the displayed, rounded scores. Improvements vary by model and capability; harness support does not improve every result.</p></div>
+    <details class="efficiency-panel"><summary>Comparison with VISTA</summary><div><p>Task progress and output tokens per action, averaged across five models.</p></div><div class="table-scroll" tabindex="0" role="region" aria-label="VISTA efficiency comparison"><table><thead><tr><th>Dimension</th><th>Progress<br><span class="subtle">VISTA / GSH</span></th><th>Tokens per action<br><span class="subtle">VISTA / GSH</span></th><th>Output efficiency</th></tr></thead><tbody id="efficiency-rows"></tbody></table></div><p class="fineprint">Output efficiency is task progress per thousand output tokens per action, not execution speed. Ratios are reported from the manuscript’s unrounded aggregates.</p></details>
+</div><figure class="paper-figure cost-figure" data-paper-figure="5"><a class="paper-image" href="assets/paper-figures/performance-cost.pdf" target="_blank" rel="noopener" aria-label="Open Performance and output cost at full resolution"><img src="assets/paper-figures/performance-cost.webp" alt="Performance and output cost" width="2257" height="2600" loading="lazy"></a><figcaption><div><strong>Performance and output cost</strong><p>Top: Slay the Spire progress against output tokens per action, comparing the naive loop and GSH. Bottom: VISTA and GSH progress by model and game.</p></div></figcaption></figure>
+  </section>
+  <section class="wrap section" id="trajectories">
+    <h2>Watch the agents play</h2>
+    <p class="examples-intro">Two recorded runs per game. Follow the screen, the agent’s own words, and the inputs it sends.</p>
+    <div id="episode-games" class="episode-games" role="group" aria-label="Choose a game"></div>
+    <div class="episode-context"><img id="episode-game-mark" alt=""><div><span id="episode-game-name" class="episode-game-name"></span><h3 id="episode-task"></h3><p id="episode-description"></p></div></div>
+    <div id="episode-options" class="episode-options" role="group" aria-label="Choose a recorded run"></div>
+    <p id="episode-note" class="fineprint"></p>
+    <article class="recording-player" id="recording-player" aria-busy="true">
+      <p id="episode-loading" role="status">Loading recording…</p>
+      <button type="button" id="episode-retry" hidden>Retry loading</button>
+      <div id="episode-content" hidden>
+        <div class="recording-layout">
+          <div class="recording-stage">
+            <button type="button" class="frame-expand" id="expand-frame" aria-label="Enlarge current screenshot"><img id="case-image" alt="" width="960" height="540"><span>Enlarge screenshot</span></button>
+            <p id="frame-error" class="fineprint" role="status" hidden>Screenshot could not load. Select another frame or retry.</p>
+            <p id="recording-frame-caption" class="recording-frame-caption"></p>
+            <div class="recording-controls">
+              <button type="button" id="recording-play">Play frames</button>
+              <button type="button" id="recording-prev">Previous step</button>
+              <button type="button" id="recording-next">Next step</button>
+              <label>Speed<select id="recording-speed"><option value="1000">1 frame/s</option><option value="500" selected>2 frames/s</option><option value="250">4 frames/s</option></select></label>
+            </div>
+            <label class="timeline-label" for="recording-timeline">Recorded frames <span id="recording-position"></span></label>
+            <input id="recording-timeline" type="range" min="0" max="0" value="0" aria-label="Scrub recorded frames">
+            <div class="step-jump"><label for="recording-step">Go to tool step</label><input id="recording-step" type="number" min="1" value="1"><button id="recording-go" type="button">Go</button><span id="recording-step-count"></span></div>
+            <p class="fineprint playback-note">Playback advances recorded screenshots, not real-time video. Step controls also include memory and inspection calls without new frames.</p>
+          </div>
+          <aside class="recording-details" aria-label="Recorded step details">
+            <div class="recording-step-head"><strong id="recording-step-label"></strong><span id="recording-tool"></span></div>
+            <h4>Agent’s recorded text</h4><blockquote id="recording-text" tabindex="0"></blockquote>
+            <h4>Tool input</h4><pre id="recording-action" tabindex="0"></pre>
+            <div class="recording-score"><span id="recording-score-label">Recorded step score</span><strong id="recording-score"></strong></div>
+            <p id="recording-clock" class="fineprint"></p>
+            <details><summary>Tool response excerpt</summary><pre id="recording-result" tabindex="0"></pre></details>
+          </aside>
+        </div>
+        <details class="recording-protocol"><summary>Task objective and scoring</summary><p id="recording-objective"></p><p id="recording-scoring"></p><p class="fineprint" id="recording-id"></p></details>
+        <div class="recording-links"><a id="recording-download" download>Download this episode’s data</a><a id="recording-share">Link to this step</a></div>
+      </div>
+    </article>
+
+  </section>
+  <section class="section community-section" id="community" aria-labelledby="community-title">
+    <div class="wrap">
+      <p class="eyebrow">COMMUNITY</p>
+      <h2 id="community-title">Join <span>GameStation</span></h2>
+      <div class="community-grid">
+        <article class="community-card citation-card" aria-labelledby="citation-title">
+          <h3 id="citation-title">BibTeX</h3>
+          <pre class="citation-code" aria-label="BibTeX citation, not yet available"><code id="bibtex"></code></pre>
+        </article>
+        <article class="community-card contribution-card">
+          <h3>New results are welcome</h3>
+          <p>We welcome evaluation results from new game-playing agents, along with contributions to the tasks, game adapters, and GameStationHarness.</p>
+          <p>Help us extend the benchmark and improve how agents are evaluated in modern games.</p>
+          <p>Contact us at <a href="mailto:xiaoranshang@mail.ustc.edu.cn">xiaoranshang@mail.ustc.edu.cn</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="image-dialog" aria-label="Enlarged episode screenshot"><button type="button" id="close-dialog" aria-label="Close enlarged screenshot">Close</button><img id="dialog-image" alt=""></dialog>
+<noscript><p class="wrap">Enable JavaScript to explore the interactive leaderboard, task catalogue, and trajectories. The complete paper and JSON data are available through the links above.</p></noscript>
+</body>
+</html>

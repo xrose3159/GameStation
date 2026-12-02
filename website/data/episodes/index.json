@@ -1,0 +1,326 @@
+[
+  {
+    "id": "baba",
+    "game": "Baba Is You",
+    "title": "A Present for You",
+    "summary": "Rewriting rules and recovering with undo.",
+    "scoreLabel": "Task progress (TP) / 100",
+    "episodes": [
+      {
+        "id": "baba_ok",
+        "model": "Qwen3.8-Max",
+        "task": "baba-a-present-for-you-gradient-v1",
+        "status": "game_terminal",
+        "outcome": "Completed",
+        "score": 100.0,
+        "stepCount": 25,
+        "frameCount": 17,
+        "poster": "assets/episodes/baba_ok/seq/00005-0.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      },
+      {
+        "id": "baba_no",
+        "model": "GPT-6-Luna",
+        "task": "baba-a-present-for-you-gradient-v1",
+        "status": "call_budget",
+        "outcome": "Not completed",
+        "score": 40.0,
+        "stepCount": 371,
+        "frameCount": 305,
+        "poster": "assets/episodes/baba_no/seq/00100-0.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      }
+    ],
+    "scoringSummary": "Task progress (TP): dependency-consistent puzzle milestones up to 80; native victory gives 100."
+  },
+  {
+    "id": "portal",
+    "game": "Portal",
+    "title": "Introduction to Momentum",
+    "summary": "Placing portals, building momentum, and finding the exit.",
+    "scoreLabel": "Task progress (TP) / 100",
+    "episodes": [
+      {
+        "id": "portal_ok",
+        "model": "Gemini-4-Argon",
+        "task": "portal-testchmb_a_06-gradient-v1",
+        "status": "game_terminal",
+        "outcome": "Completed",
+        "score": 100.0,
+        "stepCount": 137,
+        "frameCount": 152,
+        "poster": "assets/episodes/portal_ok/seq/00044-at01000ms.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      },
+      {
+        "id": "portal_no",
+        "model": "Claude-Opus-5.5",
+        "task": "portal-testchmb_a_06-gradient-v1",
+        "status": "wall_budget",
+        "outcome": "Not completed",
+        "score": 70.0,
+        "stepCount": 590,
+        "frameCount": 805,
+        "poster": "assets/episodes/portal_no/seq/00142-at03000ms.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      }
+    ],
+    "scoringSummary": "Task progress (TP): best coherent chamber-milestone state up to 80; verified final exit gives 100."
+  },
+  {
+    "id": "spire",
+    "game": "Slay the Spire",
+    "title": "Watcher · Ascension 0",
+    "summary": "Planning card plays and managing risk over a full run.",
+    "scoreLabel": "Task progress (TP) / 100",
+    "episodes": [
+      {
+        "id": "spire_ok",
+        "model": "Gemini-4-Argon",
+        "task": "spire-watcher-a0-20261013-v1",
+        "status": "game_terminal",
+        "outcome": "Completed",
+        "score": 100.0,
+        "stepCount": 2293,
+        "frameCount": 3532,
+        "poster": "assets/episodes/spire_ok/seq/00759-at00267ms.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      },
+      {
+        "id": "spire_no",
+        "model": "GPT-6-Luna",
+        "task": "spire-watcher-a0-20261013-v1",
+        "status": "game_terminal",
+        "outcome": "Not completed",
+        "score": 6.590707,
+        "stepCount": 223,
+        "frameCount": 360,
+        "poster": "assets/episodes/spire_no/seq/00069-at00317ms.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      }
+    ],
+    "scoringSummary": "Task progress (TP): map depth, boss encounters, Act IV approach, and Heart victory across four acts. Completion requires defeating the Act I boss."
+  },
+  {
+    "id": "itb",
+    "game": "Into the Breach",
+    "title": "Terraformer",
+    "summary": "Protecting the power grid while coordinating three mechs.",
+    "scoreLabel": "Task progress (TP) / 100",
+    "episodes": [
+      {
+        "id": "itb_ok",
+        "model": "Gemini-4-Argon",
+        "task": "itb-terraform-v1",
+        "status": "game_terminal",
+        "outcome": "Completed",
+        "score": 100.0,
+        "stepCount": 266,
+        "frameCount": 399,
+        "poster": "assets/episodes/itb_ok/seq/00084-at00100ms.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      },
+      {
+        "id": "itb_no",
+        "model": "GPT-6-Luna",
+        "task": "itb-terraform-v1",
+        "status": "game_terminal",
+        "outcome": "Not completed",
+        "score": 0,
+        "stepCount": 316,
+        "frameCount": 350,
+        "poster": "assets/episodes/itb_no/seq/00104-0.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      }
+    ],
+    "scoringSummary": "Task progress (TP): resolved-turn fraction multiplied by grid, objective, and mech-survival credit; zero if the grid is lost."
+  },
+  {
+    "id": "krf",
+    "game": "Kingdom Rush Frontiers",
+    "title": "The Underpass",
+    "summary": "Building a defense and reacting as enemy waves change.",
+    "scoreLabel": "Task progress (TP) / 100",
+    "episodes": [
+      {
+        "id": "krf_ok",
+        "model": "Claude-Opus-5.5",
+        "task": "krf-campaign-12-gradient-v1",
+        "status": "game_terminal",
+        "outcome": "Completed",
+        "score": 100.0,
+        "stepCount": 704,
+        "frameCount": 744,
+        "poster": "assets/episodes/krf_ok/seq/00195-0.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      },
+      {
+        "id": "krf_no",
+        "model": "GPT-6-Luna",
+        "task": "krf-campaign-12-gradient-v1",
+        "status": "game_terminal",
+        "outcome": "Not completed",
+        "score": 48.177371,
+        "stepCount": 712,
+        "frameCount": 1014,
+        "poster": "assets/episodes/krf_no/seq/00243-at00100ms.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      }
+    ],
+    "scoringSummary": "Task progress (TP): wave and boss progress, with native victory and preserved-life credit."
+  },
+  {
+    "id": "ter",
+    "game": "Terraria",
+    "title": "Angler fishing quest",
+    "summary": "Reading the bobber, catching the quest fish, and delivering it.",
+    "scoreLabel": "Task progress (TP) / 100",
+    "episodes": [
+      {
+        "id": "ter_ok",
+        "model": "Claude-Opus-5.5",
+        "task": "terraria-diverse-06-v1",
+        "status": "game_terminal",
+        "outcome": "Completed",
+        "score": 100,
+        "stepCount": 67,
+        "frameCount": 126,
+        "poster": "assets/episodes/ter_ok/seq/00024-0.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      },
+      {
+        "id": "ter_no",
+        "model": "GLM-5.3-Flash",
+        "task": "terraria-diverse-06-v1",
+        "status": "game_terminal",
+        "outcome": "Not completed",
+        "score": 25,
+        "stepCount": 460,
+        "frameCount": 1033,
+        "poster": "assets/episodes/ter_no/seq/00099-at03200ms.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      }
+    ],
+    "scoringSummary": "Task progress (TP): task-specific outcomes and causal production stages."
+  },
+  {
+    "id": "oc",
+    "game": "Overcooked! 2",
+    "title": "Kitchen 1-3",
+    "summary": "Switching chefs to prepare, plate, and deliver orders.",
+    "scoreLabel": "Task progress (TP) / 100",
+    "episodes": [
+      {
+        "id": "oc_ok",
+        "model": "Claude-Opus-5.5",
+        "task": "overcooked2-1-3-v1",
+        "status": "game_terminal",
+        "outcome": "Completed",
+        "score": 90.356164,
+        "stepCount": 171,
+        "frameCount": 150,
+        "poster": "assets/episodes/oc_ok/seq/00050-0.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      },
+      {
+        "id": "oc_no",
+        "model": "GPT-6-Luna",
+        "task": "overcooked2-1-3-v1",
+        "status": "game_terminal",
+        "outcome": "Completed",
+        "score": 34.875,
+        "stepCount": 240,
+        "frameCount": 329,
+        "poster": "assets/episodes/oc_no/seq/00065-at00767ms.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      }
+    ],
+    "scoringSummary": "Task progress (TP): net score interpolated through native star thresholds to 0/30/60/90/100; unfinished rounds are time-prorated. Completion requires a native round end and at least one star."
+  },
+  {
+    "id": "osu",
+    "game": "osu!mania",
+    "title": "Nivem City · 7K",
+    "summary": "Timing chords and long notes from visual observations.",
+    "scoreLabel": "Task progress (TP) / 100",
+    "episodes": [
+      {
+        "id": "osu_ok",
+        "model": "Claude-Opus-5.5",
+        "task": "osu-original-5387905-7k-gradient-v1",
+        "status": "game_terminal",
+        "outcome": "Completed",
+        "score": 97.23083739477183,
+        "stepCount": 67,
+        "frameCount": 68,
+        "poster": "assets/episodes/osu_ok/seq/00020-0.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      },
+      {
+        "id": "osu_no",
+        "model": "GLM-5.3-Flash",
+        "task": "osu-original-5387905-7k-gradient-v1",
+        "status": "game_terminal",
+        "outcome": "Not completed",
+        "score": 66.07221976074436,
+        "stepCount": 86,
+        "frameCount": 211,
+        "poster": "assets/episodes/osu_no/seq/00027-at00262ms.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      }
+    ],
+    "scoringSummary": "Task progress (TP): full-chart accuracy multiplied by 100. Completion requires native results without failure and all required judgements accounted for."
+  },
+  {
+    "id": "rally",
+    "game": "art of rally",
+    "title": "Lake Nakuru · Afternoon",
+    "summary": "Following the road through turns and recovering from mistakes.",
+    "scoreLabel": "Task progress (TP) / 100",
+    "episodes": [
+      {
+        "id": "rally_ok",
+        "model": "Claude-Opus-5.5",
+        "task": "art_of_rally-5-44-afternoon-v1",
+        "status": "error",
+        "outcome": "Completed",
+        "score": 100,
+        "stepCount": 317,
+        "frameCount": 412,
+        "poster": "assets/episodes/rally_ok/seq/00112-0.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      },
+      {
+        "id": "rally_no",
+        "model": "GPT-6-Luna",
+        "task": "art_of_rally-5-44-afternoon-v1",
+        "status": "game_terminal",
+        "outcome": "Not completed",
+        "score": 54.429614543914795,
+        "stepCount": 498,
+        "frameCount": 636,
+        "poster": "assets/episodes/rally_no/seq/00109-0.webp",
+        "scoreLabel": "Task progress (TP) / 100",
+        "note": ""
+      }
+    ],
+    "scoringSummary": "Task progress (TP): best valid forward route fraction multiplied by 100; a valid finish gives 100."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "number": 1,
+    "slug": "composition",
+    "source": "outputs/GameStation-source/figures/intro.pdf",
+    "page": 1,
+    "image": "assets/paper-figures/composition.webp",
+    "pdf": "assets/paper-figures/composition.pdf",
+    "width": 2600,
+    "height": 1573
+  },
+  {
+    "number": 2,
+    "slug": "overview",
+    "source": "outputs/GameStation-source/figures/GameStation1.pdf",
+    "page": 1,
+    "image": "assets/paper-figures/overview.webp",
+    "pdf": "assets/paper-figures/overview.pdf",
+    "width": 2600,
+    "height": 1463
+  },
+  {
+    "number": 3,
+    "slug": "interaction-statistics",
+    "source": "outputs/GameStation-source/figures/fig_bench_panels1.pdf",
+    "page": 1,
+    "image": "assets/paper-figures/interaction-statistics.webp",
+    "pdf": "assets/paper-figures/interaction-statistics.pdf",
+    "width": 2600,
+    "height": 839
+  },
+  {
+    "number": 4,
+    "slug": "perception-memory",
+    "source": "outputs/GameStation-source/figures/fig_harness_cases.png",
+    "image": "assets/paper-figures/perception-memory.webp",
+    "width": 1680,
+    "height": 465
+  },
+  {
+    "number": 5,
+    "slug": "performance-cost",
+    "source": "outputs/GameStation-source/figures/fig_harness_combined.pdf",
+    "page": 1,
+    "image": "assets/paper-figures/performance-cost.webp",
+    "pdf": "assets/paper-figures/performance-cost.pdf",
+    "width": 2257,
+    "height": 2600
+  },
+  {
+    "number": 6,
+    "slug": "case-baba",
+    "source": "outputs/GameStation-main-with-appendix.pdf",
+    "page": 12,
+    "image": "assets/paper-figures/case-baba.webp",
+    "pdf": "assets/paper-figures/case-baba.pdf",
+    "width": 2316,
+    "height": 2600
+  },
+  {
+    "number": 7,
+    "slug": "case-itb",
+    "source": "outputs/GameStation-main-with-appendix.pdf",
+    "page": 13,
+    "image": "assets/paper-figures/case-itb.webp",
+    "pdf": "assets/paper-figures/case-itb.pdf",
+    "width": 2349,
+    "height": 2600
+  },
+  {
+    "number": 8,
+    "slug": "case-overcooked",
+    "source": "outputs/GameStation-main-with-appendix.pdf",
+    "page": 14,
+    "image": "assets/paper-figures/case-overcooked.webp",
+    "pdf": "assets/paper-figures/case-overcooked.pdf",
+    "width": 2349,
+    "height": 2600
+  },
+  {
+    "number": 9,
+    "slug": "case-rally",
+    "source": "outputs/GameStation-main-with-appendix.pdf",
+    "page": 15,
+    "image": "assets/paper-figures/case-rally.webp",
+    "pdf": "assets/paper-figures/case-rally.pdf",
+    "width": 2345,
+    "height": 2600
+  }
+]
