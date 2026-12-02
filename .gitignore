@@ -18,7 +18,10 @@ htmlcov/
 artifacts/
 assets/
 !docs/assets/
-!docs/assets/gamestation-overview.webp
+!docs/assets/*.webp
+!docs/assets/gamestation-logo.png
+!docs/assets/previews/
+!docs/assets/previews/*.webp
 downloads/
 .pytest_tmp/
 
