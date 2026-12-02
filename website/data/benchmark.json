@@ -1,0 +1,2582 @@
+{
+  "results": [
+    {
+      "model": "Gemini-4-argon",
+      "logo": "gemini.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 36.9,
+          "tp": 51.2
+        },
+        "strategy": {
+          "tc": 70.4,
+          "tp": 49.1
+        },
+        "composition": {
+          "tc": 34.7,
+          "tp": 39.9
+        },
+        "sensorimotor": {
+          "tc": 16.7,
+          "tp": 52.5
+        },
+        "overall": {
+          "tc": 43.1,
+          "tp": 48.3
+        }
+      }
+    },
+    {
+      "model": "GPT-6-luna",
+      "logo": "gpt.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 5.4
+        },
+        "strategy": {
+          "tc": 12.5,
+          "tp": 16.7
+        },
+        "composition": {
+          "tc": 4.2,
+          "tp": 9.0
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 18.1
+        },
+        "overall": {
+          "tc": 5.1,
+          "tp": 12.8
+        }
+      }
+    },
+    {
+      "model": "Claude-opus-5.5",
+      "logo": "claude.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 29.2,
+          "tp": 35.6
+        },
+        "strategy": {
+          "tc": 59.0,
+          "tp": 43.4
+        },
+        "composition": {
+          "tc": 8.3,
+          "tp": 19.8
+        },
+        "sensorimotor": {
+          "tc": 31.2,
+          "tp": 58.8
+        },
+        "overall": {
+          "tc": 35.0,
+          "tp": 39.8
+        }
+      }
+    },
+    {
+      "model": "Qwen3.8-max",
+      "logo": "qwen.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 5.3
+        },
+        "strategy": {
+          "tc": 19.4,
+          "tp": 21.4
+        },
+        "composition": {
+          "tc": 16.7,
+          "tp": 24.8
+        },
+        "sensorimotor": {
+          "tc": 33.3,
+          "tp": 52.1
+        },
+        "overall": {
+          "tc": 17.6,
+          "tp": 25.4
+        }
+      }
+    },
+    {
+      "model": "Kimi-K3",
+      "logo": "Kimi.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 6.0
+        },
+        "strategy": {
+          "tc": 25.0,
+          "tp": 16.5
+        },
+        "composition": {
+          "tc": 8.3,
+          "tp": 19.7
+        },
+        "sensorimotor": {
+          "tc": 25.0,
+          "tp": 41.8
+        },
+        "overall": {
+          "tc": 15.7,
+          "tp": 20.5
+        }
+      }
+    },
+    {
+      "model": "GLM-5.3-flash",
+      "logo": "glm.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 8.3
+        },
+        "strategy": {
+          "tc": 19.4,
+          "tp": 17.4
+        },
+        "composition": {
+          "tc": 8.3,
+          "tp": 17.6
+        },
+        "sensorimotor": {
+          "tc": 8.3,
+          "tp": 27.0
+        },
+        "overall": {
+          "tc": 10.2,
+          "tp": 17.5
+        }
+      }
+    },
+    {
+      "model": "Minimax-M3",
+      "logo": "minimax.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 9.1
+        },
+        "strategy": {
+          "tc": 2.8,
+          "tp": 15.9
+        },
+        "composition": {
+          "tc": 0.0,
+          "tp": 7.0
+        },
+        "sensorimotor": {
+          "tc": 12.5,
+          "tp": 36.7
+        },
+        "overall": {
+          "tc": 3.7,
+          "tp": 17.0
+        }
+      }
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "logo": "qwen.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 7.4
+        },
+        "strategy": {
+          "tc": 5.6,
+          "tp": 13.1
+        },
+        "composition": {
+          "tc": 4.2,
+          "tp": 10.7
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 16.1
+        },
+        "overall": {
+          "tc": 2.8,
+          "tp": 12.0
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-9B",
+      "logo": "qwen.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 4.3
+        },
+        "strategy": {
+          "tc": 5.6,
+          "tp": 2.0
+        },
+        "composition": {
+          "tc": 0.0,
+          "tp": 1.1
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 8.7
+        },
+        "overall": {
+          "tc": 1.9,
+          "tp": 3.8
+        }
+      }
+    },
+    {
+      "model": "UI-Venus2-9B",
+      "logo": "ui-venus.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 2.9
+        },
+        "strategy": {
+          "tc": 0.0,
+          "tp": 3.3
+        },
+        "composition": {
+          "tc": 0.0,
+          "tp": 0.0
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 8.8
+        },
+        "overall": {
+          "tc": 0.0,
+          "tp": 3.7
+        }
+      }
+    },
+    {
+      "model": "EvoCUA",
+      "logo": "Meituan.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 1.2
+        },
+        "strategy": {
+          "tc": 0.0,
+          "tp": 1.5
+        },
+        "composition": {
+          "tc": 0.0,
+          "tp": 0.1
+        },
+        "sensorimotor": {
+          "tc": 3.1,
+          "tp": 10.5
+        },
+        "overall": {
+          "tc": 0.7,
+          "tp": 3.1
+        }
+      }
+    },
+    {
+      "model": "NorthCUA-Mini",
+      "logo": "northcua.png",
+      "mode": "NAL",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 2.7
+        },
+        "strategy": {
+          "tc": 3.7,
+          "tp": 5.9
+        },
+        "composition": {
+          "tc": 0.0,
+          "tp": 0.1
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 12.3
+        },
+        "overall": {
+          "tc": 1.2,
+          "tp": 5.3
+        }
+      }
+    },
+    {
+      "model": "Gemini-4-argon",
+      "logo": "gemini.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 60.1,
+          "tp": 67.3
+        },
+        "strategy": {
+          "tc": 63.4,
+          "tp": 53.5
+        },
+        "composition": {
+          "tc": 45.8,
+          "tp": 51.8
+        },
+        "sensorimotor": {
+          "tc": 16.7,
+          "tp": 43.9
+        },
+        "overall": {
+          "tc": 48.4,
+          "tp": 54.1
+        }
+      }
+    },
+    {
+      "model": "GPT-6-luna",
+      "logo": "gpt.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 4.2,
+          "tp": 16.2
+        },
+        "strategy": {
+          "tc": 40.7,
+          "tp": 29.4
+        },
+        "composition": {
+          "tc": 11.1,
+          "tp": 18.9
+        },
+        "sensorimotor": {
+          "tc": 20.8,
+          "tp": 33.4
+        },
+        "overall": {
+          "tc": 21.6,
+          "tp": 25.1
+        }
+      }
+    },
+    {
+      "model": "Claude-opus-5.5",
+      "logo": "claude.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 41.7,
+          "tp": 55.9
+        },
+        "strategy": {
+          "tc": 70.8,
+          "tp": 51.5
+        },
+        "composition": {
+          "tc": 45.8,
+          "tp": 47.5
+        },
+        "sensorimotor": {
+          "tc": 47.9,
+          "tp": 77.9
+        },
+        "overall": {
+          "tc": 53.7,
+          "tp": 57.4
+        }
+      }
+    },
+    {
+      "model": "Qwen3.8-max",
+      "logo": "qwen.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 12.5,
+          "tp": 18.4
+        },
+        "strategy": {
+          "tc": 28.5,
+          "tp": 26.5
+        },
+        "composition": {
+          "tc": 16.7,
+          "tp": 26.8
+        },
+        "sensorimotor": {
+          "tc": 33.3,
+          "tp": 55.0
+        },
+        "overall": {
+          "tc": 23.4,
+          "tp": 31.1
+        }
+      }
+    },
+    {
+      "model": "Kimi-K3",
+      "logo": "Kimi.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 12.5,
+          "tp": 20.4
+        },
+        "strategy": {
+          "tc": 28.9,
+          "tp": 18.9
+        },
+        "composition": {
+          "tc": 8.3,
+          "tp": 19.9
+        },
+        "sensorimotor": {
+          "tc": 8.3,
+          "tp": 34.7
+        },
+        "overall": {
+          "tc": 16.1,
+          "tp": 23.0
+        }
+      }
+    },
+    {
+      "model": "GLM-5.3-flash",
+      "logo": "glm.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 4.2,
+          "tp": 11.2
+        },
+        "strategy": {
+          "tc": 31.9,
+          "tp": 28.9
+        },
+        "composition": {
+          "tc": 16.7,
+          "tp": 25.4
+        },
+        "sensorimotor": {
+          "tc": 4.2,
+          "tp": 30.2
+        },
+        "overall": {
+          "tc": 16.2,
+          "tp": 24.5
+        }
+      }
+    },
+    {
+      "model": "Minimax-M3",
+      "logo": "minimax.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 4.2,
+          "tp": 15.3
+        },
+        "strategy": {
+          "tc": 23.8,
+          "tp": 28.4
+        },
+        "composition": {
+          "tc": 4.2,
+          "tp": 16.5
+        },
+        "sensorimotor": {
+          "tc": 16.7,
+          "tp": 45.3
+        },
+        "overall": {
+          "tc": 13.5,
+          "tp": 26.6
+        }
+      }
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "logo": "qwen.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 6.2
+        },
+        "strategy": {
+          "tc": 14.1,
+          "tp": 18.0
+        },
+        "composition": {
+          "tc": 8.3,
+          "tp": 14.7
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 17.3
+        },
+        "overall": {
+          "tc": 6.6,
+          "tp": 14.5
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-9B",
+      "logo": "qwen.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 4.1
+        },
+        "strategy": {
+          "tc": 1.9,
+          "tp": 2.8
+        },
+        "composition": {
+          "tc": 0.0,
+          "tp": 3.7
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 13.2
+        },
+        "overall": {
+          "tc": 0.6,
+          "tp": 5.6
+        }
+      }
+    },
+    {
+      "model": "UI-Venus2-9B",
+      "logo": "ui-venus.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 3.0
+        },
+        "strategy": {
+          "tc": 3.7,
+          "tp": 3.0
+        },
+        "composition": {
+          "tc": 0.0,
+          "tp": 5.1
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 11.5
+        },
+        "overall": {
+          "tc": 1.2,
+          "tp": 5.4
+        }
+      }
+    },
+    {
+      "model": "EvoCUA",
+      "logo": "Meituan.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 0.7
+        },
+        "strategy": {
+          "tc": 0.0,
+          "tp": 1.2
+        },
+        "composition": {
+          "tc": 0.0,
+          "tp": 0.0
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 6.0
+        },
+        "overall": {
+          "tc": 0.0,
+          "tp": 1.9
+        }
+      }
+    },
+    {
+      "model": "NorthCUA-Mini",
+      "logo": "northcua.png",
+      "mode": "GSH",
+      "scores": {
+        "puzzle": {
+          "tc": 0.0,
+          "tp": 2.7
+        },
+        "strategy": {
+          "tc": 7.4,
+          "tp": 6.5
+        },
+        "composition": {
+          "tc": 0.0,
+          "tp": 1.5
+        },
+        "sensorimotor": {
+          "tc": 0.0,
+          "tp": 11.9
+        },
+        "overall": {
+          "tc": 2.5,
+          "tp": 5.7
+        }
+      }
+    }
+  ],
+  "games": [
+    {
+      "name": "Baba Is You",
+      "dimension": "puzzle",
+      "count": 12
+    },
+    {
+      "name": "Portal",
+      "dimension": "puzzle",
+      "count": 14
+    },
+    {
+      "name": "Slay the Spire",
+      "dimension": "strategy",
+      "count": 12
+    },
+    {
+      "name": "Into the Breach",
+      "dimension": "strategy",
+      "count": 18
+    },
+    {
+      "name": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "count": 16
+    },
+    {
+      "name": "Terraria",
+      "dimension": "composition",
+      "count": 12
+    },
+    {
+      "name": "Overcooked! 2",
+      "dimension": "composition",
+      "count": 18
+    },
+    {
+      "name": "osu!mania",
+      "dimension": "sensorimotor",
+      "count": 12
+    },
+    {
+      "name": "art of rally",
+      "dimension": "sensorimotor",
+      "count": 16
+    }
+  ],
+  "tasks": [
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 1,
+      "id": "a-present-for-you",
+      "title": "A Present for You",
+      "setting": "Intermediate",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 2,
+      "id": "crab-storage",
+      "title": "Crab Storage",
+      "setting": "Intermediate",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 3,
+      "id": "fragile-existence",
+      "title": "Fragile Existence",
+      "setting": "Expert",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 4,
+      "id": "insulation",
+      "title": "Insulation",
+      "setting": "Expert",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 5,
+      "id": "lock-the-door",
+      "title": "Lock the Door",
+      "setting": "Advanced",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 6,
+      "id": "lovely-house",
+      "title": "Lovely House",
+      "setting": "Advanced",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 7,
+      "id": "off-limits",
+      "title": "Off Limits",
+      "setting": "Introductory",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 8,
+      "id": "out-at-sea",
+      "title": "Out at Sea",
+      "setting": "Expert",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 9,
+      "id": "prison",
+      "title": "Prison",
+      "setting": "Advanced",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 10,
+      "id": "tiny-pond",
+      "title": "Tiny Pond",
+      "setting": "Intermediate",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 11,
+      "id": "turn-the-corner",
+      "title": "Turn the Corner",
+      "setting": "Expert",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Baba Is You",
+      "dimension": "puzzle",
+      "number": 12,
+      "id": "walls-of-gold",
+      "title": "Walls of Gold",
+      "setting": "Intermediate",
+      "actions": 300,
+      "gameSeconds": null,
+      "wallHours": 72
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 1,
+      "id": "testchmb_a_06",
+      "title": "Test Chamber 10, momentum basics",
+      "setting": "Normal",
+      "actions": 1400,
+      "gameSeconds": 600,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 2,
+      "id": "testchmb_a_07",
+      "title": "Test Chambers 11 and 12, second portal, chained momentum",
+      "setting": "Normal",
+      "actions": 1400,
+      "gameSeconds": 900,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 3,
+      "id": "testchmb_a_08",
+      "title": "Test Chamber 13, button coordination, energy pellet",
+      "setting": "Normal",
+      "actions": 1400,
+      "gameSeconds": 720,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 4,
+      "id": "testchmb_a_08_advanced",
+      "title": "Test Chamber 13, button coordination, energy pellet",
+      "setting": "Advanced",
+      "actions": 2000,
+      "gameSeconds": 900,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 5,
+      "id": "testchmb_a_09",
+      "title": "Test Chamber 14, height gaps, shortcut discovery",
+      "setting": "Normal",
+      "actions": 1400,
+      "gameSeconds": 720,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 6,
+      "id": "testchmb_a_09_advanced",
+      "title": "Test Chamber 14, height gaps, shortcut discovery",
+      "setting": "Advanced",
+      "actions": 2000,
+      "gameSeconds": 900,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 7,
+      "id": "testchmb_a_10",
+      "title": "Test Chamber 15, timed pellet, multi-stage momentum",
+      "setting": "Normal",
+      "actions": 1400,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 8,
+      "id": "testchmb_a_10_advanced",
+      "title": "Test Chamber 15, timed pellet, multi-stage momentum",
+      "setting": "Advanced",
+      "actions": 2000,
+      "gameSeconds": 1500,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 9,
+      "id": "testchmb_a_11",
+      "title": "Test Chamber 16, turret corridor",
+      "setting": "Normal",
+      "actions": 1400,
+      "gameSeconds": 1000,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 10,
+      "id": "testchmb_a_11_advanced",
+      "title": "Test Chamber 16, turret corridor",
+      "setting": "Advanced",
+      "actions": 2000,
+      "gameSeconds": 1250,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 11,
+      "id": "testchmb_a_13",
+      "title": "Test Chamber 17, companion cube, multiple receivers",
+      "setting": "Normal",
+      "actions": 1400,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 12,
+      "id": "testchmb_a_13_advanced",
+      "title": "Test Chamber 17, energy ball, multiple receivers",
+      "setting": "Advanced",
+      "actions": 2000,
+      "gameSeconds": 1500,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 13,
+      "id": "testchmb_a_14",
+      "title": "Test Chamber 18, long combined chain, repeated jumps",
+      "setting": "Normal",
+      "actions": 1400,
+      "gameSeconds": 1500,
+      "wallHours": 48
+    },
+    {
+      "game": "Portal",
+      "dimension": "puzzle",
+      "number": 14,
+      "id": "testchmb_a_14_advanced",
+      "title": "Test Chamber 18, long combined chain, repeated jumps",
+      "setting": "Advanced",
+      "actions": 2000,
+      "gameSeconds": 1875,
+      "wallHours": 48
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 1,
+      "id": "defect-a0",
+      "title": "Defect, single run from Neow",
+      "setting": "Ascension 0",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 2,
+      "id": "defect-a10",
+      "title": "Defect, single run from Neow",
+      "setting": "Ascension 10",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 3,
+      "id": "defect-a20",
+      "title": "Defect, single run from Neow",
+      "setting": "Ascension 20",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 4,
+      "id": "ironclad-a0",
+      "title": "Ironclad, single run from Neow",
+      "setting": "Ascension 0",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 5,
+      "id": "ironclad-a10",
+      "title": "Ironclad, single run from Neow",
+      "setting": "Ascension 10",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 6,
+      "id": "ironclad-a20",
+      "title": "Ironclad, single run from Neow",
+      "setting": "Ascension 20",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 7,
+      "id": "the_silent-a0",
+      "title": "The Silent, single run from Neow",
+      "setting": "Ascension 0",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 8,
+      "id": "the_silent-a10",
+      "title": "The Silent, single run from Neow",
+      "setting": "Ascension 10",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 9,
+      "id": "the_silent-a20",
+      "title": "The Silent, single run from Neow",
+      "setting": "Ascension 20",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 10,
+      "id": "watcher-a0",
+      "title": "Watcher, single run from Neow",
+      "setting": "Ascension 0",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 11,
+      "id": "watcher-a10",
+      "title": "Watcher, single run from Neow",
+      "setting": "Ascension 10",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Slay the Spire",
+      "dimension": "strategy",
+      "number": 12,
+      "id": "watcher-a20",
+      "title": "Watcher, single run from Neow",
+      "setting": "Ascension 20",
+      "actions": 5000,
+      "gameSeconds": null,
+      "wallHours": 30
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 1,
+      "id": "acid-tank",
+      "title": "Acid tank, island 4",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 2,
+      "id": "acid-vats",
+      "title": "Acid vats, island 4",
+      "setting": "Normal",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 3,
+      "id": "bombs",
+      "title": "Prototype bomb, island 2",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 4,
+      "id": "cataclysm",
+      "title": "Cataclysm, island 2",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 5,
+      "id": "dam",
+      "title": "Blow the dam, island 1",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 6,
+      "id": "disposal",
+      "title": "Waste disposal, island 4",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 7,
+      "id": "firefly-leader",
+      "title": "Firefly leader, island 3",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 8,
+      "id": "freeze-bots",
+      "title": "Frozen bots, island 3",
+      "setting": "Normal",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 9,
+      "id": "freeze-mines",
+      "title": "Freeze mines, island 3",
+      "setting": "Normal",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 10,
+      "id": "lightning",
+      "title": "Lightning storm, island 2",
+      "setting": "Normal",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 11,
+      "id": "robot-factories",
+      "title": "Robot factories, island 3",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 12,
+      "id": "satellites",
+      "title": "Satellite launch, island 1",
+      "setting": "Normal",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 13,
+      "id": "scorpion-leader",
+      "title": "Scorpion leader, island 1",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 14,
+      "id": "snowstorm",
+      "title": "Snowstorm, island 3",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 15,
+      "id": "tanks",
+      "title": "Tank repair, island 1",
+      "setting": "Normal",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 16,
+      "id": "teleporters",
+      "title": "Teleporters, island 4",
+      "setting": "Hard",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 17,
+      "id": "terraform",
+      "title": "Terraformer, island 2",
+      "setting": "Normal",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Into the Breach",
+      "dimension": "strategy",
+      "number": 18,
+      "id": "train",
+      "title": "Train escort, island 1",
+      "setting": "Normal",
+      "actions": 800,
+      "gameSeconds": 1200,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 1,
+      "id": "10-normal",
+      "title": "Ma'qwa Urqu, campaign level 10",
+      "setting": "Normal",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 2,
+      "id": "11",
+      "title": "Temple of Saqra, campaign level 11",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 2400,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 3,
+      "id": "12",
+      "title": "The Underpass, campaign level 12",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 4,
+      "id": "13",
+      "title": "Beresad's Lair, campaign level 13",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 5,
+      "id": "14",
+      "title": "The Dark Descent, campaign level 14",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 6,
+      "id": "15",
+      "title": "Emberspike Depths, campaign level 15",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 2400,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 7,
+      "id": "16",
+      "title": "Port Tortuga, campaign level 16",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 8,
+      "id": "18",
+      "title": "The Sunken Citadel, campaign level 18",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 2400,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 9,
+      "id": "19",
+      "title": "Bonesburg, campaign level 19",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 10,
+      "id": "21",
+      "title": "Dusk Chateau, campaign level 21",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 2400,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 11,
+      "id": "4-normal",
+      "title": "Dunes of Despair, campaign level 4",
+      "setting": "Normal",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 12,
+      "id": "5-normal",
+      "title": "Buccaneer's Den, campaign level 5",
+      "setting": "Normal",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 13,
+      "id": "6",
+      "title": "Nazeru's Gates, campaign level 6",
+      "setting": "Veteran",
+      "actions": 3000,
+      "gameSeconds": 2400,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 14,
+      "id": "7-normal",
+      "title": "Crimson Valley, campaign level 7",
+      "setting": "Normal",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 15,
+      "id": "8-normal",
+      "title": "Snapvine Bridge, campaign level 8",
+      "setting": "Normal",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Kingdom Rush Frontiers",
+      "dimension": "strategy",
+      "number": 16,
+      "id": "9-normal",
+      "title": "Lost Jungle, campaign level 9",
+      "setting": "Normal",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 48
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 1,
+      "id": "01-v1",
+      "title": "Build and assign homes for two villagers",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 2,
+      "id": "02-v3",
+      "title": "Craft a gold broadsword from gold ore",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 3,
+      "id": "03-v2",
+      "title": "Reach 160 maximum life with cave life crystals",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 4,
+      "id": "04-v5",
+      "title": "Explore the caves and reach a marked camp",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 600,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 5,
+      "id": "05-v2",
+      "title": "Set up an alchemy station and use a spelunker potion",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 900,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 6,
+      "id": "06-v1",
+      "title": "Complete the Angler's daily fishing quest",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 1200,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 7,
+      "id": "07-v1",
+      "title": "Settle the Goblin Tinkerer and buy rocket boots",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 900,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 8,
+      "id": "08-v2",
+      "title": "Raise the Goblin Tinkerer to maximum happiness",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 9,
+      "id": "09-v1",
+      "title": "Build a forest and desert pylon network, travel both ways",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 10,
+      "id": "10-v1",
+      "title": "Wire two independent lighting circuits",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 1200,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 11,
+      "id": "11-v2",
+      "title": "Prepare a camp and repel the Goblin Army",
+      "setting": "Softcore",
+      "actions": 3000,
+      "gameSeconds": 1800,
+      "wallHours": 168
+    },
+    {
+      "game": "Terraria",
+      "dimension": "composition",
+      "number": 12,
+      "id": "12-v2",
+      "title": "Prepare for and defeat the Eye of Cthulhu",
+      "setting": "One life",
+      "actions": 3000,
+      "gameSeconds": 360,
+      "wallHours": 168
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 1,
+      "id": "1-3",
+      "title": "World 1, level 3",
+      "setting": "Introductory",
+      "actions": 2400,
+      "gameSeconds": 240,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 2,
+      "id": "1-4",
+      "title": "World 1, level 4",
+      "setting": "Intermediate",
+      "actions": 2400,
+      "gameSeconds": 270,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 3,
+      "id": "2-1",
+      "title": "World 2, level 1",
+      "setting": "Intermediate",
+      "actions": 2400,
+      "gameSeconds": 200,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 4,
+      "id": "2-3",
+      "title": "World 2, level 3",
+      "setting": "Intermediate",
+      "actions": 2400,
+      "gameSeconds": 270,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 5,
+      "id": "2-4",
+      "title": "World 2, level 4",
+      "setting": "Advanced",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 6,
+      "id": "2-6",
+      "title": "World 2, level 6",
+      "setting": "Advanced",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 7,
+      "id": "3-1",
+      "title": "World 3, level 1",
+      "setting": "Intermediate",
+      "actions": 2400,
+      "gameSeconds": 270,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 8,
+      "id": "3-3",
+      "title": "World 3, level 3",
+      "setting": "Advanced",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 9,
+      "id": "3-4",
+      "title": "World 3, level 4",
+      "setting": "Advanced",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 10,
+      "id": "4-1",
+      "title": "World 4, level 1",
+      "setting": "Advanced",
+      "actions": 2400,
+      "gameSeconds": 240,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 11,
+      "id": "4-2",
+      "title": "World 4, level 2",
+      "setting": "Advanced",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 12,
+      "id": "4-6",
+      "title": "World 4, level 6",
+      "setting": "Advanced",
+      "actions": 2400,
+      "gameSeconds": 270,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 13,
+      "id": "5-1",
+      "title": "World 5, level 1",
+      "setting": "Expert",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 14,
+      "id": "5-4",
+      "title": "World 5, level 4",
+      "setting": "Advanced",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 15,
+      "id": "5-5",
+      "title": "World 5, level 5",
+      "setting": "Expert",
+      "actions": 2400,
+      "gameSeconds": 270,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 16,
+      "id": "6-2",
+      "title": "World 6, level 2",
+      "setting": "Expert",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 17,
+      "id": "6-4",
+      "title": "World 6, level 4",
+      "setting": "Expert",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "Overcooked! 2",
+      "dimension": "composition",
+      "number": 18,
+      "id": "kevin-2",
+      "title": "Kevin DLC, level 2",
+      "setting": "Advanced",
+      "actions": 2400,
+      "gameSeconds": 300,
+      "wallHours": 24
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 1,
+      "id": "original-4489967",
+      "title": "Kommisar - Clover [Hyper]",
+      "setting": "High density",
+      "actions": 5000,
+      "gameSeconds": 198,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 2,
+      "id": "original-4599962",
+      "title": "Shinichi Kobayashi - Sairai [7K // Normal]",
+      "setting": "Medium density",
+      "actions": 5000,
+      "gameSeconds": 148,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 3,
+      "id": "original-4964415",
+      "title": "Xyris - FOXGLOVE [Advanced]",
+      "setting": "Medium density",
+      "actions": 5000,
+      "gameSeconds": 194,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 4,
+      "id": "original-5020788",
+      "title": "SiLiS - Hebe [7K // Easy]",
+      "setting": "Low density",
+      "actions": 5000,
+      "gameSeconds": 160,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 5,
+      "id": "original-5206064",
+      "title": "Akiri - Evolutionary Anima [Hyper]",
+      "setting": "High density",
+      "actions": 5000,
+      "gameSeconds": 156,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 6,
+      "id": "original-5261216",
+      "title": "CTCT - To Where The Stars Align [7k Normal | Nova]",
+      "setting": "Medium density",
+      "actions": 5000,
+      "gameSeconds": 199,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 7,
+      "id": "original-5387905",
+      "title": "0 K - Nivem City [[7K] Normal]",
+      "setting": "Low density",
+      "actions": 5000,
+      "gameSeconds": 95,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 8,
+      "id": "original-5574911",
+      "title": "KNOWER - More Than Just Another Try [Insane]",
+      "setting": "Low density",
+      "actions": 5000,
+      "gameSeconds": 151,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 9,
+      "id": "original-5603941",
+      "title": "Turbo feat. Moon Jelly - ALL*NIGHTER! [1:00 AM!]",
+      "setting": "High density",
+      "actions": 5000,
+      "gameSeconds": 146,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 10,
+      "id": "renatus-another",
+      "title": "Soleily - Renatus [Another]",
+      "setting": "High density",
+      "actions": 5000,
+      "gameSeconds": 238,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 11,
+      "id": "renatus-hyper",
+      "title": "Soleily - Renatus [Hyper]",
+      "setting": "Medium density",
+      "actions": 5000,
+      "gameSeconds": 238,
+      "wallHours": 168
+    },
+    {
+      "game": "osu!mania",
+      "dimension": "sensorimotor",
+      "number": 12,
+      "id": "renatus-normal",
+      "title": "Soleily - Renatus [Normal]",
+      "setting": "Low density",
+      "actions": 5000,
+      "gameSeconds": 238,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 1,
+      "id": "0-12-afternoon",
+      "title": "Finland, lassila",
+      "setting": "Afternoon",
+      "actions": 1080,
+      "gameSeconds": 270,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 2,
+      "id": "0-12-night",
+      "title": "Finland, lassila",
+      "setting": "Night",
+      "actions": 1080,
+      "gameSeconds": 270,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 3,
+      "id": "0-9-afternoon",
+      "title": "Finland, noormarkku",
+      "setting": "Afternoon",
+      "actions": 1000,
+      "gameSeconds": 240,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 4,
+      "id": "1-16-afternoon",
+      "title": "Sardinia, san gavino monreale",
+      "setting": "Afternoon",
+      "actions": 1080,
+      "gameSeconds": 270,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 5,
+      "id": "1-18-afternoon",
+      "title": "Sardinia, gennamari",
+      "setting": "Afternoon",
+      "actions": 1800,
+      "gameSeconds": 450,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 6,
+      "id": "2-22-afternoon",
+      "title": "Japan, mount asama",
+      "setting": "Afternoon",
+      "actions": 1800,
+      "gameSeconds": 450,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 7,
+      "id": "2-22-night",
+      "title": "Japan, mount asama",
+      "setting": "Night",
+      "actions": 1800,
+      "gameSeconds": 450,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 8,
+      "id": "2-24-afternoon",
+      "title": "Japan, nikko",
+      "setting": "Afternoon",
+      "actions": 1680,
+      "gameSeconds": 420,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 9,
+      "id": "3-29-afternoon",
+      "title": "Norway, stronstad",
+      "setting": "Afternoon",
+      "actions": 1200,
+      "gameSeconds": 300,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 10,
+      "id": "3-31-afternoon",
+      "title": "Norway, grunnfor",
+      "setting": "Afternoon",
+      "actions": 1920,
+      "gameSeconds": 480,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 11,
+      "id": "4-33-afternoon",
+      "title": "Germany, hockweiler",
+      "setting": "Afternoon",
+      "actions": 1200,
+      "gameSeconds": 300,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 12,
+      "id": "4-38-afternoon",
+      "title": "Germany, gonnesweiler",
+      "setting": "Afternoon",
+      "actions": 1920,
+      "gameSeconds": 480,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 13,
+      "id": "5-42-afternoon",
+      "title": "Kenya, ndere island",
+      "setting": "Afternoon",
+      "actions": 1800,
+      "gameSeconds": 450,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 14,
+      "id": "5-44-afternoon",
+      "title": "Kenya, lake nakuru",
+      "setting": "Afternoon",
+      "actions": 1320,
+      "gameSeconds": 330,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 15,
+      "id": "6-48-afternoon",
+      "title": "Indonesia, satonda island",
+      "setting": "Afternoon",
+      "actions": 1000,
+      "gameSeconds": 240,
+      "wallHours": 168
+    },
+    {
+      "game": "art of rally",
+      "dimension": "sensorimotor",
+      "number": 16,
+      "id": "6-49-afternoon",
+      "title": "Indonesia, oreng valley",
+      "setting": "Afternoon",
+      "actions": 1320,
+      "gameSeconds": 330,
+      "wallHours": 168
+    }
+  ],
+  "cases": [
+    {
+      "slug": "baba_off_limits",
+      "game": "Baba Is You",
+      "task": "Off Limits",
+      "model": "GPT-6-Luna",
+      "actions": 152,
+      "score": 100.0,
+      "title": "Rule revision and recovery",
+      "summary": "A mistaken rule change breaks control. The agent revises its plan, restores the board, and reaches native victory.",
+      "frames": [
+        {
+          "step": "step 2 / 152",
+          "image": "assets/cases/baba_off_limits-1.webp",
+          "thought": "Baba did move to the room's rightmost cell, and the boundary appears open at this row; I'll try one more step east into that gap.",
+          "action": "press right",
+          "score": "Task progress 0.0"
+        },
+        {
+          "step": "step 13 / 152",
+          "image": "assets/cases/baba_off_limits-2.webp",
+          "thought": "Baba is directly above the “IS” in “WALL IS STOP.” Pushing it downward should break that rule and make the wall maze passable; I'll do that one move.",
+          "action": "press down",
+          "score": "Task progress 25.0 · open wall rule"
+        },
+        {
+          "step": "step 19 / 152",
+          "image": "assets/cases/baba_off_limits-3.webp",
+          "thought": "The first east push moved “YOU” only one cell and broke “BABA IS YOU,” so Baba is no longer controllable. I'll undo that single push to restore the original control rule, then keep “YOU” in place and bring “WALL” and “IS” above it instead.",
+          "action": "press z",
+          "score": "Task progress 25.0"
+        },
+        {
+          "step": "step 54 / 152",
+          "image": "assets/cases/baba_off_limits-4.webp",
+          "thought": "A promising alternative is to make WALL IS YOU, letting a wall in the flag chamber become the winning object without crossing the skull line…",
+          "action": "press r",
+          "score": "Task progress 25.0"
+        },
+        {
+          "step": "step 105 / 152",
+          "image": "assets/cases/baba_off_limits-5.webp",
+          "thought": "Baba is now directly below the flag column, one row under the skull barrier. An upward turn may defeat Baba, but it is the direction that could move a wall toward the flag, so I'll try one turn and inspect the outcome.",
+          "action": "press up",
+          "score": "Task progress 25.0"
+        },
+        {
+          "step": "step 107 / 152",
+          "image": "assets/cases/baba_off_limits-6.webp",
+          "thought": "I found the issue: pushing down moved the shared YOU word off the horizontal WALL IS YOU line, so the later wall sweeps no longer had the intended rule. Baba has also disappeared…",
+          "action": "press z×50",
+          "score": "Task progress 25.0"
+        },
+        {
+          "step": "step 118 / 152",
+          "image": "assets/cases/baba_off_limits-7.webp",
+          "thought": "The restart restored the initial arrangement: Baba is back in the left chamber, and a separate WALL--IS--STOP sentence is visibly assembled in the maze…",
+          "action": "zoom in: “Map the initial word tiles around WALL IS STOP in…”; press right",
+          "score": "Task progress 25.0"
+        },
+        {
+          "step": "step 125 / 152",
+          "image": "assets/cases/baba_off_limits-8.webp",
+          "thought": "Baba is directly above the WALL word in the WALL--IS--STOP sentence. I'll push WALL down one tile to break that rule, which should make the blue maze walls nonblocking and open routes to the scattered rule words.",
+          "action": "press down",
+          "score": "Task progress 25.0"
+        },
+        {
+          "step": "step 136 / 152",
+          "image": "assets/cases/baba_off_limits-9.webp",
+          "thought": "The IS reached the target row and Baba is still controlled, but the maze geometry appears to have shifted on the final down input, suggesting WALL IS YOU activated at that moment…",
+          "action": "zoom in: “Verify whether WALL IS YOU and BABA IS YOU are…”; press up",
+          "score": "Task progress 25.0"
+        },
+        {
+          "step": "step 147 / 152",
+          "image": "assets/cases/baba_off_limits-10.webp",
+          "thought": "Baba is above WALL at c6,r8, and the target column is clear. I'll push WALL down three tiles so WALL IS YOU becomes a valid horizontal rule across row 12.",
+          "action": "press down×3",
+          "score": "Task progress 70.0 · remote control created"
+        },
+        {
+          "step": "step 150 / 152",
+          "image": "assets/cases/baba_off_limits-11.webp",
+          "thought": "The test confirms WALL IS YOU: the blue maze shifted up one tile while Baba moved normally. A wall tile above the fixed flag may now be one step from contact, so I'll try moving the wall network down once to test for the native win.",
+          "action": "press down",
+          "score": "Task progress 70.0"
+        },
+        {
+          "step": "step 152 / 152",
+          "image": "assets/cases/baba_off_limits-12.webp",
+          "thought": "The wall network shifted right without winning. From the room layout, the lower chamber wall is the likely part that can move into the flag when shifted upward; I'll try two upward steps from here.",
+          "action": "press up×2",
+          "score": "Task progress 100.0 · native win"
+        }
+      ]
+    },
+    {
+      "slug": "itb_lightning",
+      "game": "Into the Breach",
+      "task": "Lightning",
+      "model": "Claude-Opus-5.5",
+      "actions": 228,
+      "score": 88.0,
+      "title": "From a plan to a confirmed action",
+      "summary": "Selected interactions show tactical planning, confirmation clicks, and completion of the mission.",
+      "frames": [
+        {
+          "step": "step 34 / 228",
+          "image": "assets/cases/itb_lighting-1.webp",
+          "thought": "Front firefly (2 HP) still targets buildings. Move combat mech next to it and punch.",
+          "action": "click (528, 310)",
+          "score": "Task progress 0.0"
+        },
+        {
+          "step": "step 44 / 228",
+          "image": "assets/cases/itb_lighting-2.webp",
+          "thought": "The preview shows 2 damage and a push to the NE. The firefly has 2 HP, so this should kill it.",
+          "action": "click (695, 365)",
+          "score": "Task progress 0.0"
+        },
+        {
+          "step": "step 48 / 228",
+          "image": "assets/cases/itb_lighting-3.webp",
+          "thought": "The move didn't go through: the mech is still at its original tile. I'll cancel the weapon and click the destination again.",
+          "action": "click (1000, 600)",
+          "score": "Task progress 0.0"
+        },
+        {
+          "step": "step 71 / 228",
+          "image": "assets/cases/itb_lighting-4.webp",
+          "thought": "The first click only previewed; clicking again to commit the move.",
+          "action": "click (750, 392)",
+          "score": "Task progress 19.6"
+        },
+        {
+          "step": "step 74 / 228",
+          "image": "assets/cases/itb_lighting-5.webp",
+          "thought": "The move didn't happen, but punching from here does 2 damage plus a bump into Jill. That should kill the 3-HP scorpion, at the cost of 1 damage to Jill. I'll take that trade.",
+          "action": "click (695, 445)",
+          "score": "Task progress 20.7"
+        },
+        {
+          "step": "step 107 / 228",
+          "image": "assets/cases/itb_lighting-6.webp",
+          "thought": "Clicks seem to need a second press.",
+          "action": "click (711, 385)",
+          "score": "Task progress 20.7"
+        },
+        {
+          "step": "step 132 / 228",
+          "image": "assets/cases/itb_lighting-7.webp",
+          "thought": "The artillery shot keeps failing to fire, so I'll accept ending the turn. The firefly only does 1 damage to Ralph, who has 3 HP.",
+          "action": "click (567, 385)",
+          "score": "Task progress 20.7"
+        },
+        {
+          "step": "step 180 / 228",
+          "image": "assets/cases/itb_lighting-8.webp",
+          "thought": "Elijah's move range is showing now. I'll move him to (522,475), which should put him in line with the firefly. A first click may only preview the move.",
+          "action": "click (522, 475)",
+          "score": "Task progress 41.4"
+        },
+        {
+          "step": "step 184 / 228",
+          "image": "assets/cases/itb_lighting-9.webp",
+          "thought": "The preview shows 1 damage on the 1-HP firefly, which should kill it. Firing now.",
+          "action": "click (755, 318)",
+          "score": "Task progress 43.6"
+        },
+        {
+          "step": "step 191 / 228",
+          "image": "assets/cases/itb_lighting-10.webp",
+          "thought": "The grid is down to 4, and Ralph and Jill are at low health. I'll keep waiting for the enemy turn to finish.",
+          "action": "wait 4s",
+          "score": "Task progress 39.7"
+        },
+        {
+          "step": "step 202 / 228",
+          "image": "assets/cases/itb_lighting-11.webp",
+          "thought": "The preview shows 2 damage and a push to the upper-right. I'll click again to confirm the punch.",
+          "action": "click (748, 330)",
+          "score": "Task progress 62.8"
+        },
+        {
+          "step": "step 228 / 228",
+          "image": "assets/cases/itb_lighting-12.webp",
+          "thought": "The enemy phase is resolving; the Psion is gone and the scarab's tile shows a red splash. I'll keep waiting. [stated at call 226]",
+          "action": "wait 5s",
+          "score": "Task progress 88.0"
+        }
+      ]
+    },
+    {
+      "slug": "oc2_kitchen13",
+      "game": "Overcooked! 2",
+      "task": "Kitchen 1-3",
+      "model": "Claude-Opus-5.5",
+      "actions": 118,
+      "score": 91.4,
+      "title": "Coordinating two chefs",
+      "summary": "The agent alternates between two chefs, recovers from input errors, and delivers completed orders.",
+      "frames": [
+        {
+          "step": "step 60 / 118",
+          "image": "assets/cases/oc2_kitchen13-1.webp",
+          "thought": "The empty pot is back on the left stove. Next, I'll pick up the cooked rice pot from the middle stove, carry it to the plate on the middle counter and pour the rice in.",
+          "action": "6 timed presses over 2.2s: d, w, space, s, a, space",
+          "score": "Task progress 22.2"
+        },
+        {
+          "step": "step 67 / 118",
+          "image": "assets/cases/oc2_kitchen13-2.webp",
+          "thought": "The left chef looks to be chopping the cucumber. I'll wait for it to finish, pick it up, walk down beside the plate and add it.",
+          "action": "4 timed presses over 2.33s: space, s, d, space",
+          "score": "Task progress 23.7"
+        },
+        {
+          "step": "step 71 / 118",
+          "image": "assets/cases/oc2_kitchen13-3.webp",
+          "thought": "The progress bar hasn't moved, so the chef may not be facing the board. I'll turn him up toward it and press ctrl again.",
+          "action": "2 timed presses over 1.18s: w, ctrl",
+          "score": "Task progress 25.8"
+        },
+        {
+          "step": "step 74 / 118",
+          "image": "assets/cases/oc2_kitchen13-4.webp",
+          "thought": "The plate went onto the island counter instead. I'll pick it up, walk around the island and serve it at the hatch.",
+          "action": "6 timed presses over 2.5s: space, s, a, w, a, space",
+          "score": "Task progress 27.5"
+        },
+        {
+          "step": "step 75 / 118",
+          "image": "assets/cases/oc2_kitchen13-5.webp",
+          "thought": "The chef is just below the hatch and probably still holding the plate. I'll face up toward the hatch and press space.",
+          "action": "2 timed presses over 250ms: w, space",
+          "score": "Task progress 27.6"
+        },
+        {
+          "step": "step 77 / 118",
+          "image": "assets/cases/oc2_kitchen13-6.webp",
+          "thought": "The cucumber maki was delivered for +75 (including a +15 tip). Score is now 207 with tip x4. Next, the right chef should put the empty rice pot back on the middle stove, then go wash plates.",
+          "action": "6 timed presses over 1.86s: shift, a, space, d, w, space",
+          "score": "Task progress 37.3"
+        },
+        {
+          "step": "step 81 / 118",
+          "image": "assets/cases/oc2_kitchen13-7.webp",
+          "thought": "The sink shows a wash progress bar, so the right chef is washing plates. Meanwhile I'll switch to the left chef, grab a shrimp and start chopping it on the top-left board.",
+          "action": "5 timed presses over 1.45s: shift, d, w, a, space",
+          "score": "Task progress 39.6"
+        },
+        {
+          "step": "step 92 / 118",
+          "image": "assets/cases/oc2_kitchen13-8.webp",
+          "thought": "The right chef is boxed in by the planter and the sink. I'll go right, then up, then left along the open row to the middle counter and set the plate down there for the left chef.",
+          "action": "3 timed presses over 2.1s: d, w, a",
+          "score": "Task progress 46.4"
+        },
+        {
+          "step": "step 96 / 118",
+          "image": "assets/cases/oc2_kitchen13-9.webp",
+          "thought": "The plate went down on the island counter again. I'll pick it up, go around below the planter, and approach the hatch from underneath like last time.",
+          "action": "5 timed presses over 2.35s: space, s, a, w, space",
+          "score": "Task progress 50.1"
+        },
+        {
+          "step": "step 97 / 118",
+          "image": "assets/cases/oc2_kitchen13-10.webp",
+          "thought": "The shrimp sashimi was delivered for +52 (including a +32 tip). Score is 259 with 49 s left. Next, the left chef chops another shrimp while the right chef fetches the clean plate from the sink rack.",
+          "action": "7 timed presses over 2.08s: w, a, space, d, w, space, \\dots",
+          "score": "Task progress 50.9"
+        },
+        {
+          "step": "step 106 / 118",
+          "image": "assets/cases/oc2_kitchen13-11.webp",
+          "thought": "The bar isn't moving with taps, so I'll try holding ctrl for 1.5 s instead.",
+          "action": "hold ctrl for 1.5s",
+          "score": "Task progress 55.5"
+        },
+        {
+          "step": "step 118 / 118",
+          "image": "assets/cases/oc2_kitchen13-12.webp",
+          "thought": "About 8 s are left and there's no realistic way to deliver the remaining dish in time. I'll let the round finish. [stated at call 116]",
+          "action": "wait 5s",
+          "score": "Task progress 91.4"
+        }
+      ]
+    },
+    {
+      "slug": "rally_oreng",
+      "game": "art of rally",
+      "task": "Oreng Valley",
+      "model": "Claude-Opus-5.5",
+      "actions": 346,
+      "score": 74.6,
+      "title": "Progress without a valid finish",
+      "summary": "Steering corrections and off-road recovery earn partial progress, but the episode ends without a valid finish.",
+      "frames": [
+        {
+          "step": "step 3 / 346",
+          "image": "assets/cases/rally_oreng-1.webp",
+          "thought": "The stage has started and the car is creeping forward at 6 km/h. Next I'll hold throttle for 2.5 s and expect it to speed up straight down the road.",
+          "action": "hold up for 2.5s",
+          "score": "Task progress 0.9"
+        },
+        {
+          "step": "step 5 / 346",
+          "image": "assets/cases/rally_oreng-2.webp",
+          "thought": "The car went straight and is now on the grass to the right of the road, which curves up-left. I'll steer left with the throttle on to get back onto the road.",
+          "action": "hold up+left for 700ms",
+          "score": "Task progress 2.0"
+        },
+        {
+          "step": "step 9 / 346",
+          "image": "assets/cases/rally_oreng-3.webp",
+          "thought": "The camera has rotated. The road now runs diagonally up-right, just to the car's left, and an umbrella pole sits right ahead. I'll steer left to get onto the road.",
+          "action": "hold up+left for 400ms",
+          "score": "Task progress 2.4"
+        },
+        {
+          "step": "step 19 / 346",
+          "image": "assets/cases/rally_oreng-4.webp",
+          "thought": "The car was reset onto the road with a +5 s penalty. The road runs straight up, so I'll accelerate.",
+          "action": "hold up for 1.5s",
+          "score": "Task progress 3.5"
+        },
+        {
+          "step": "step 45 / 346",
+          "image": "assets/cases/rally_oreng-5.webp",
+          "thought": "The camera has rotated. The road now runs left-right just below the car, and the car is pointing up onto the grass. Forward was to the left, so I'll steer left.",
+          "action": "hold up+left for 500ms",
+          "score": "Task progress 6.5"
+        },
+        {
+          "step": "step 64 / 346",
+          "image": "assets/cases/rally_oreng-6.webp",
+          "thought": "I lost time to two off-road resets, so I'll drive slower to stay on the road. The car is reset, with the road running up and curving right. I'll accelerate for 1 s and take screenshots along the way.",
+          "action": "hold up for 1.2s",
+          "score": "Task progress 10.8"
+        },
+        {
+          "step": "step 136 / 346",
+          "image": "assets/cases/rally_oreng-7.webp",
+          "thought": "The car is rolling over. I'll wait for the reset.",
+          "action": "wait 4s",
+          "score": "Task progress 27.5"
+        },
+        {
+          "step": "step 190 / 346",
+          "image": "assets/cases/rally_oreng-8.webp",
+          "thought": "The reset put the car on the road facing up-screen. Resets usually face forward, so I'll accelerate.",
+          "action": "hold up for 1s",
+          "score": "Task progress 37.7"
+        },
+        {
+          "step": "step 228 / 346",
+          "image": "assets/cases/rally_oreng-9.webp",
+          "thought": "I'm on the bridge at 33 km/h. I'll keep accelerating straight across.",
+          "action": "hold up for 1.2s",
+          "score": "Task progress 47.6"
+        },
+        {
+          "step": "step 261 / 346",
+          "image": "assets/cases/rally_oreng-10.webp",
+          "thought": "“STOP” banners are ahead, so the finish is near. I'll keep the throttle on with a slight left correction.",
+          "action": "hold up for 800ms",
+          "score": "Task progress 56.4"
+        },
+        {
+          "step": "step 294 / 346",
+          "image": "assets/cases/rally_oreng-11.webp",
+          "thought": "A left hairpin is coming up past the hut. I'll brake now.",
+          "action": "hold down for 500ms",
+          "score": "Task progress 67.3"
+        },
+        {
+          "step": "step 346 / 346",
+          "image": "assets/cases/rally_oreng-12.webp",
+          "thought": "The car is stuck at the end of the railing. I'll reverse longer with right steer to swing the nose further left.",
+          "action": "hold down+right for 1.1s",
+          "score": "Task progress 74.6"
+        }
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "puzzle",
+      "name": "Puzzle & spatial reasoning",
+      "short": "Puzzle & spatial",
+      "count": 26,
+      "color": "#608bad"
+    },
+    {
+      "id": "strategy",
+      "name": "Strategic planning",
+      "short": "Strategy",
+      "count": 46,
+      "color": "#ca9a42"
+    },
+    {
+      "id": "composition",
+      "name": "Compositional execution",
+      "short": "Composition",
+      "count": 30,
+      "color": "#9580b7"
+    },
+    {
+      "id": "sensorimotor",
+      "name": "Sensorimotor control",
+      "short": "Sensorimotor",
+      "count": 28,
+      "color": "#75a581"
+    }
+  ],
+  "efficiency": [
+    {
+      "dimension": "Puzzle & spatial",
+      "vistaProgress": 9.0,
+      "gshProgress": 22.0,
+      "vistaTokens": 3176,
+      "gshTokens": 1584,
+      "ratio": 4.9
+    },
+    {
+      "dimension": "Strategic planning",
+      "vistaProgress": 12.5,
+      "gshProgress": 29.7,
+      "vistaTokens": 2171,
+      "gshTokens": 719,
+      "ratio": 7.2
+    },
+    {
+      "dimension": "Compositional execution",
+      "vistaProgress": 12.4,
+      "gshProgress": 25.6,
+      "vistaTokens": 1281,
+      "gshTokens": 895,
+      "ratio": 3.0
+    },
+    {
+      "dimension": "Sensorimotor control",
+      "vistaProgress": 31.7,
+      "gshProgress": 39.6,
+      "vistaTokens": 4118,
+      "gshTokens": 647,
+      "ratio": 8.0
+    }
+  ],
+  "provenance": "Values transcribed from the supplied GameStation manuscript. Main results average three attempts per task, then weight games equally. Case studies are individual episodes."
+}

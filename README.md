@@ -14,7 +14,7 @@ The benchmark in the paper contains **130 tasks**. **GameStationHarness (GSH)**
 gives agents control over when to observe, what to remember, and when to hand off
 to a fresh context, supporting sustained interaction across long episodes.
 
-[Benchmark](#benchmark) · [GameStationHarness](#gamestationharness) ·
+[Project website](https://xrose3159.github.io/GameStation/) · [Benchmark](#benchmark) · [GameStationHarness](#gamestationharness) ·
 [Quick start](#quick-start-docker) · [Evaluation and results](#evaluation-and-results) ·
 [Documentation](#documentation) · [Citation](#citation)
 
