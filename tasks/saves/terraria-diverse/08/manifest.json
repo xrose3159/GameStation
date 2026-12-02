@@ -1,0 +1,12 @@
+{
+  "task_id": "terraria-diverse-08-v1",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "305a373507f063686eab552b0a5ea4a1a140d3dc1a0a95188da40b7034f608a3",
+    "world.wld": "cff0f07bd8bc16faea3bbea0efb090b81ed9faf2b93e1120725258481089c8d4",
+    "survey.json": "c6f9921b17d8c1c59346e839e60534b9534ba32a2682724a2a4a3006c3ac7448",
+    "survey.txt": "ac0c9707c4a53715fd533ec2cf16b781db73bf3ff115cebd9323a56d1965d358"
+  },
+  "authoring": "Controlled native API camp/inventory/NPC setup on native-generated world, serialized with original game. Natural surveyed goal resources retained. Not a GUI preparation or reference playthrough."
+}

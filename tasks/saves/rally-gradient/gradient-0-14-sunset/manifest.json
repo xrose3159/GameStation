@@ -1,0 +1,10 @@
+{
+  "schema": "gamebench-save-v1",
+  "task_id": "art_of_rally-0-14-sunset-v1",
+  "kind": "native-serialized-season",
+  "files": {
+    "season.json": "df63456f54354471fc81aa971a36bd92ffedfaf55ebd122f80a80e0568a1a8df"
+  },
+  "restore": "Deserialize the fixed original native Season, validate exact track geometry/surface, Mini, forward and lighting; native LoadFirstStage. No driving during setup.",
+  "source": "Original one-stage season schema, legal time-attack selection, intact Mini, zero restarts."
+}

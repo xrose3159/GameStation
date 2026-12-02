@@ -1,0 +1,10 @@
+{
+  "schema": "gamebench-save-v1",
+  "task_id": "art_of_rally-5-40-afternoon-v1",
+  "kind": "native-serialized-season",
+  "files": {
+    "season.json": "4f8ce064c96b41dfff2185b9a59c37f42ea952270190d45a471e6131203bf7b3"
+  },
+  "restore": "Deserialize the fixed original native Season, validate exact track geometry/surface, Mini, forward and lighting; native LoadFirstStage. No driving during setup.",
+  "source": "Original one-stage season schema, legal time-attack selection, intact Mini, zero restarts."
+}

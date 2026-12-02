@@ -1,0 +1,10 @@
+{
+  "task_id": "terraria-master-twins-v1",
+  "version": "Terraria 1.4.5.6 / GOG 89299",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original server seed 20261014; native client serializer, authored arena and fixed loadout; no active bosses persisted",
+  "files": {
+    "player.plr": "bb9240d8a96f4dc3e216e6282c8470d8c57b1cb86c2aad4e2105dddda9c91d1d",
+    "world.wld": "5007e4f578d83626d743a11ac756a419409969d9200f65763daaf3c5473b6603"
+  }
+}

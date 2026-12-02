@@ -1,0 +1,1 @@
+This game's hybrid track currently has the same physical GUI controls as its GUI track. No additional semantic tactical tools are supplied. Use screenshots and native tooltips to choose and execute actions.

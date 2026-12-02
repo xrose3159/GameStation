@@ -1,0 +1,121 @@
+{
+  "task_id": "portal-chamber13-v1",
+  "map": "testchmb_a_08",
+  "collector": "portal-chamber13-milestones-v1",
+  "stage": "chamber_13",
+  "bootstrap": "tasks/saves/portal-chamber13/bootstrap.json",
+  "game_seconds": 600,
+  "exit": {
+    "hammerid": "537281",
+    "targetname": "a08_09_trigger_elevator_move",
+    "event": "OnStartTouch",
+    "guard_output": "a08_09_elevator_body_model,UpdateStats,,0,-1",
+    "contract": {
+      "classname": "trigger_once",
+      "spawnflags": "1"
+    },
+    "receipt": "a08_09_trigger_elevator_move:OnStartTouch:UpdateStats"
+  },
+  "milestones": [
+    {
+      "id": "cube_first",
+      "points": 3,
+      "hammerid": "128061",
+      "event": "OnPlayerPickup",
+      "contract": {
+        "classname": "prop_physics",
+        "model": "models/props/metal_box.mdl"
+      }
+    },
+    {
+      "id": "entry_switch",
+      "points": 7,
+      "hammerid": "8520",
+      "event": "OnStartTouch",
+      "contract": {
+        "classname": "trigger_multiple",
+        "filtername": "filter_weight_box",
+        "spawnflags": "76"
+      }
+    },
+    {
+      "id": "main_room",
+      "points": 5,
+      "hammerid": "481786",
+      "event": "OnStartTouch",
+      "contract": {
+        "classname": "trigger_once",
+        "spawnflags": "1"
+      }
+    },
+    {
+      "id": "energy_catcher",
+      "points": 15,
+      "hammerid": "488241",
+      "event": "OnTrigger",
+      "contract": {
+        "classname": "trigger_multiple",
+        "filtername": "filter_combine_ballpermit_alt",
+        "spawnflags": "8"
+      }
+    },
+    {
+      "id": "cube_second",
+      "points": 5,
+      "hammerid": "128097",
+      "event": "OnPlayerPickup",
+      "contract": {
+        "classname": "prop_physics",
+        "model": "models/props/metal_box.mdl"
+      }
+    },
+    {
+      "id": "raised_switch",
+      "points": 10,
+      "hammerid": "9958",
+      "event": "OnStartTouch",
+      "contract": {
+        "classname": "trigger_multiple",
+        "filtername": "filter_weight_box",
+        "spawnflags": "76"
+      }
+    },
+    {
+      "id": "lower_switch",
+      "points": 10,
+      "hammerid": "9952",
+      "event": "OnStartTouch",
+      "contract": {
+        "classname": "trigger_multiple",
+        "filtername": "filter_weight_box",
+        "spawnflags": "76"
+      }
+    },
+    {
+      "id": "exit_open",
+      "points": 10,
+      "hammerid": "9961",
+      "event": "OnHitMax",
+      "contract": {
+        "classname": "math_counter",
+        "max": "2",
+        "startvalue": "0"
+      }
+    },
+    {
+      "id": "exit_corridor",
+      "points": 5,
+      "hammerid": "74950",
+      "event": "OnStartTouch",
+      "contract": {
+        "classname": "trigger_once",
+        "spawnflags": "1"
+      }
+    }
+  ],
+  "completion_points": 20,
+  "success_quality_points": 10,
+  "aggregation": "maximum single-attempt distinct milestone total; native exit saturates progress to 70; never sum across retries",
+  "quality": "only on native exit: 10 * (1 - cumulative game seconds / 600)",
+  "status": "candidate; native validation and model calibration pending"
+}

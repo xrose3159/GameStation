@@ -1,0 +1,18 @@
+{
+  "task_id": "terraria-prime-master-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "127": 53550
+    },
+    "eater_bodies": 70,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "a530188db99c5da6b6a971afc8e99fe11a7d197be1e289e41dbbbb0dde837ae1",
+    "world.wld": "557c68074044158a8a7074d39d55bd1855f79f9a11830d776c8983f9bf83cb6e"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "task_id": "osu-original-4489967-7k-gradient-v1",
+  "files": {
+    "native-contract.json": "5e3427652461ae32481c4e4e673556f23a897ac81ba3513658e2a4b960fef3b8"
+  },
+  "original_archive_sha256": "f0ba0e46da75d4917a73b1e2aec3dc70e2aff0db1bcb61b9974cd6f3446897d5",
+  "original_chart_sha256": "7d4e5f8094c774a7e2618b5f1ed3ae317226ee98dc153f3407d4dc48ef0e2244",
+  "scope": "Original native complete scoring denominator; gameplay qualification separate"
+}

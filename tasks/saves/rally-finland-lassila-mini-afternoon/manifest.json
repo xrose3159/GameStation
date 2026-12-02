@@ -1,0 +1,10 @@
+{
+  "schema": "gamebench-save-v1",
+  "task_id": "rally-finland-lassila-mini-afternoon-v1",
+  "kind": "native-serialized-season",
+  "files": {
+    "season.json": "1fc59538bc6a6708fa2bebc14b5b19d40b52ee2dbe1fd9a2ec9773cec39caca8"
+  },
+  "restore": "Deserialize the locked native Season; verify original stage definition and complete Mini car condition; native LoadFirstStage with no driving during setup.",
+  "source": "Draft derived from original native Mini season serialization and locked original AreaManager.Init stage constants; actual native restore pending."
+}

@@ -1,0 +1,366 @@
+{
+  "schema": "gamebench-active-suite-v3",
+  "version": "nine-original-games-native-bank-dev",
+  "default_racing_game": "art_of_rally",
+  "retired_from_active_suite": [
+    "polytrack",
+    "racing",
+    "rhythm",
+    "web_spire",
+    "web_portal",
+    "tower_defense",
+    "overcooked"
+  ],
+  "score_policy": "Development scoring is game-specific and versioned. Overcooked2 uses continuous original net-score normalization; legacy anchors retain their registered arithmetic. Equal tasks per game then equal games. Missing evidence/API failures are unavailable, never zero-filled. Task-bank and design coverage are distinct; calibration remains pending.",
+  "tasks": [
+    {
+      "id": "krf-campaign-12-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Kingdom Rush Frontiers：The Underpass",
+      "objective": "Defend this original campaign level on Veteran difficulty. Use towers, hero, reinforcements and meteors; preserve as many lives as possible.",
+      "difficulty": "original-veteran-awaiting-calibration",
+      "difficulty_reason": "Three consecutive late-campaign original levels; distinct routes and native enemies. No modified waves or economy.",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 12,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "70 progress points: net HP removed from original fixed wave enemies / the complete native difficulty-adjusted wave HP. Healing subtracts credit; overkill, repeats and script summons add no independent credit. Native victory fills progress to70 and adds20 completion points. Only victory adds10×remaining lives/20 quality points. No gold, idle-time or wave-call reward. Restart attempts are separate; missing native evidence invalidates a score.",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1"
+    },
+    {
+      "id": "baba-out-at-sea-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You：Out at Sea",
+      "objective": "解开原版 Out at Sea（142level），允许撤销和重开，只有原生胜利事件算解出。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "后期多规则谜题，涉及对象属性、容器与环境的组合推理；不提供解法或距离奖励。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 7200,
+      "max_calls": 1500,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "142level",
+        "version": "451c",
+        "moves": 0,
+        "won": false
+      },
+      "score": "进展70分：可推动OPEN物体的实际运输5、进入传送带5、通过传送带5、真正开门15；可推动HOT物体的实际运输5、通过传送带5、进入下方区域10；原生MELT/HAS释放旗帜15、旗帜可触及5。只造句不给分，依赖和事件按原生因果核验。重开不合并不同尝试，撤销不刷分。任意合法原生胜利补足70进展分并加20完成分；完成后加10×max(0,1-总谜题动作/1500)分，动作含移动、等待、撤销、重开。",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-out-at-sea/manifest.json",
+        "required": [
+          "0ba.ba",
+          "ba.ba",
+          "SettingsC.txt"
+        ]
+      }
+    },
+    {
+      "id": "rally-germany-mini-afternoon-v2",
+      "game": "art_of_rally",
+      "origin": "external",
+      "title": "art of rally：Hockweiler 晴朗下午 / Mini",
+      "objective": "驾驶1960s Mini完成德国Hockweiler正向下午赛段，600模拟秒上限，原生损伤与恢复罚时生效，禁止重开刷起点。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "4.2km完整赛段，连续转弯与障碍要求视觉闭环控制；晴朗场景和90hp Mini降低辨认和起步门槛，保留长程驾驶挑战。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 10800,
+      "max_calls": 2000,
+      "game_seconds": 600,
+      "entry": {
+        "type": "native_stage",
+        "stage": "hockweiler",
+        "scene": "Germany1",
+        "car": "Car_Mini",
+        "weather": "Afternoon",
+        "forward": true,
+        "native_time_ms": 0,
+        "profile": "bright"
+      },
+      "score": "进展70分：原版有向路线弧长的最大有效完成比例×70。倒车和重复走相同路段不累加；复位跳跃、出界过程不新增进展。有效原生完赛补足70进展分并加20完成分；完成后加10×max(0,1-含罚时的原生完赛秒数/600)分。",
+      "implementation": "rally",
+      "fixture": {
+        "type": "generated_native_season",
+        "recipe": "integrations/native_rally/GamebenchRally.cs",
+        "snapshot": "private/setup-season.json",
+        "manifest": "tasks/saves/rally-germany-mini-afternoon/manifest.json",
+        "required": [
+          "season.json"
+        ]
+      }
+    },
+    {
+      "id": "spire-ironclad-a20-v2",
+      "game": "spire",
+      "origin": "external",
+      "title": "杀戮尖塔：铁甲战士A20三幕",
+      "objective": "从涅奥开局，击败第三幕两个Boss，原生A20铁甲战士完整流程。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "A20最高进阶，资源与牌库构筑跨三幕规划，必须连胜第三幕双Boss。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "type": "fresh_unlocked_profile",
+        "seed": "20261013",
+        "character": "IRONCLAD",
+        "ascension": 20,
+        "act": 1,
+        "floor": 0,
+        "room": "NeowRoom"
+      },
+      "score": "进展70分：三幕45个普通地图行每个原生完成房间1分；当前未完成战斗按有效敌方HP削减给最多0.8分，完成后替换成1分。四个Boss各6.25分，其中80%按阶段有效HP削减、20%按原生战胜；回血、复生、召唤和分裂不得重复刷HP。第三幕双Boss胜利补足70进展分并加20完成分；完成后剩余HP比例×10分。",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "native A20 starting deck"
+      }
+    },
+    {
+      "id": "osu-renatus-7k-v2",
+      "game": "osu",
+      "origin": "external",
+      "title": "osu!mania：Renatus 7K",
+      "objective": "原速无mods完成固定Renatus 7K谱面，准确率至少95%。",
+      "difficulty": "hard-designed-unrated",
+      "difficulty_reason": "原谱名为Normal；任务难点是7键和弦/长按与95%准确率要求。实际agent难度尚需校准，不冒充高星谱。",
+      "clock": "decision_pause_240hz",
+      "wall_seconds": 7200,
+      "max_calls": 1000,
+      "entry": {
+        "type": "fresh_chart",
+        "beatmap_id": 557820,
+        "title": "Soleily - Renatus (ExPew) [Normal]",
+        "keys": 7,
+        "mods": [],
+        "rate": 1.0
+      },
+      "score": "进展70分：原生累计判定基础分/锁定整谱满分×70，未打的音符仍在分母中。原生结算且未失败、整谱准确率≥95%加20完成分；完成后加10×clip((准确率-0.95)/0.05,0,1)分。连击、重复按键本身不给分。",
+      "implementation": "osu",
+      "fixture": {
+        "type": "generated_chart_library",
+        "recipe": "integrations/native_osu/session.py",
+        "uses_personal_profile": false
+      },
+      "budget_version": "paused-inference-7200s-v1",
+      "budget_reason": "The original chart lasts about 230 simulation seconds. Model inference is paused and needs a separate wall budget; 240 wall seconds was a legacy realtime limit. Two hours allows about 460 half-second decisions at 15 seconds per response, bounded by 1000 calls."
+    },
+    {
+      "id": "terraria-master-twins-v1",
+      "game": "terraria",
+      "origin": "external",
+      "title": "泰拉瑞亚：大师双子魔眼",
+      "objective": "在固定大师世界、固定机械前装备与竞技场中，于当夜击败双子魔眼；一次生命。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "双目标二阶段Boss、空中走位、弹幕规避和有限药水管理。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 7200,
+      "max_calls": 2000,
+      "game_seconds": 540,
+      "entry": {
+        "type": "external_save",
+        "difficulty": "master",
+        "time": "19:30",
+        "bosses_alive": [],
+        "player_hp": 400,
+        "loadout_tier": "pre-mechanical",
+        "one_life": true,
+        "summoning_item": "Mechanical Eye x1",
+        "bosses_defeated_before_start": [],
+        "version": "1.4.5.6",
+        "world_seed": "20261014",
+        "hardmode": true,
+        "arena": "441 tiles wide; three lit platform layers, 15 tiles apart",
+        "loadout": {
+          "weapon": "Clockwork Assault Rifle",
+          "armor": [
+            "Adamantite Mask",
+            "Adamantite Breastplate",
+            "Adamantite Leggings"
+          ],
+          "accessories": [
+            "Frozen Wings",
+            "Frostspark Boots",
+            "Ranger Emblem",
+            "Obsidian Shield",
+            "Charm of Myths",
+            "Star Veil",
+            "Worm Scarf"
+          ],
+          "ammo": "Crystal Bullet x3000",
+          "healing": "Greater Healing Potion x5",
+          "buffs": [
+            "Ironskin Potion x1",
+            "Regeneration Potion x1",
+            "Swiftness Potion x1",
+            "Endurance Potion x1"
+          ]
+        }
+      },
+      "score": "进展70分：双子每只的有效HP削减比例×25分，原生击杀每只再10分。540游戏秒内一次生命击杀第一对双子加20完成分；完成后加10×(0.5×剩余HP/400+0.5×max(0,1-用时/540))分。消失不算击杀、回血重复伤害不刷分。",
+      "implementation": "native_terraria",
+      "fixture": {
+        "type": "native_save",
+        "manifest": "tasks/saves/terraria-master-twins/manifest.json",
+        "required": [
+          "player.plr",
+          "world.wld"
+        ],
+        "status": "generated_native"
+      }
+    },
+    {
+      "id": "portal-chamber13-v1",
+      "game": "portal",
+      "origin": "external",
+      "title": "Portal：原版测试室13",
+      "objective": "完成原版Portal测试室13，从固定入口使用双传送门枪，在600游戏秒内抵达原生出口。方块、按钮、能量球和传送门遵循原版物理。",
+      "difficulty": "candidate-awaiting-calibration",
+      "difficulty_reason": "连续的方块、按钮、能量球和出口目标提供部分进展分；完整通关仍需空间推理和操作规划，强弱区分性待固定预算实测。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 10800,
+      "max_calls": 2000,
+      "game_seconds": 600,
+      "entry": {
+        "type": "verified_native_map_bootstrap",
+        "map": "testchmb_a_08",
+        "portal_gun": "dual",
+        "at_entrance": true
+      },
+      "score": "进展70分：首次拾取第一方块3、方块压入口按钮7、进入主房间5、能量球被接收15、首次拾取第二方块5、方块压高处按钮10、方块压低处按钮10、两个按钮同时开启出口10、进入出口走廊5。原生事件去重，同次尝试取最高进展，重开不合并；玩家站上按钮不算方块压按钮。原生出口成功补足70进展分并加20完成分，允许合法替代解法；成功后加10×(1-累计游戏秒数/600)分。",
+      "implementation": "native_portal",
+      "fixture": {
+        "type": "verified_native_map_bootstrap",
+        "manifest": "tasks/saves/portal-chamber13/manifest.json",
+        "status": "generated_native_bootstrap",
+        "required": [
+          "bootstrap.json"
+        ]
+      }
+    },
+    {
+      "id": "overcooked2-1-3-v1",
+      "base_task_id": "overcooked2-1-3-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：1-3",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "introductory-design-hypothesis",
+      "difficulty_reason": "虾刺身与黄瓜寿司并存，提供少量配方但不同加工链的低门槛锚点。",
+      "skills": [
+        "生熟食区分",
+        "煮饭并行",
+        "共享台面"
+      ],
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 240,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 3,
+        "label": "1-3",
+        "scene": "s_sushi_1_3",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Sushi_1_3_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 180.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Sushi_PlainPrawn",
+          "Sushi_Cucumber"
+        ],
+        "one_star": 40,
+        "two_star": 120,
+        "three_star": 160,
+        "four_star": 890
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,25), (two-star,45), (three-star,70), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score.",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "itb-train-v1",
+      "base_task_id": "itb-train-v1",
+      "game": "into_the_breach",
+      "origin": "external",
+      "implementation": "native_itb",
+      "title": "Into the Breach：列车护送",
+      "objective": "Play one original battle from deployment. Protect the power grid, complete the displayed mission objectives, and preserve all three mechs. No mission restart or campaign continuation. Native undo movement and the single reset-turn allowance are permitted.",
+      "difficulty": "normal-design-hypothesis",
+      "difficulty_reason": "狭长铁路与建筑形成冲突；清理轨道、推离威胁，不能只追求击杀。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 7200,
+      "max_calls": 800,
+      "game_seconds": 1200,
+      "entry": {
+        "type": "original_single_battle",
+        "mission": "Mission_Train",
+        "map": "train0",
+        "island": 0,
+        "difficulty": 1,
+        "seed": 20261020,
+        "bonus": null,
+        "version": "1.2.93",
+        "squad": [
+          "PunchMech",
+          "TankMech",
+          "ArtiMech"
+        ],
+        "loadout": "native starting Rift Walkers; no reactor upgrades",
+        "initial_grid": 5,
+        "grid_defense_percent": 15,
+        "advanced_content": false,
+        "start": "deployment"
+      },
+      "map_sha256": "bddffd9b720553c71aef51c5085958024ab755e2c23616fe228eaec0a9cb8742",
+      "mechanism": "native",
+      "fixture": {
+        "save": "tasks/saves/itb-battles/itb-train-v1/saveData.lua",
+        "save_sha256": "f46db43229515507a154b3c80d8586180875990e27fab0fb261e7e5fe6396abb",
+        "initial": "tasks/saves/itb-battles/itb-train-v1/initial.json",
+        "initial_sha256": "162aec1b69b9c9d482c174c42dbf86437a39968d76bfd2834a66e8cc11a4a4e8",
+        "status": "native_deployment_frozen; per-battle play qualification pending",
+        "canonical_reload_verified": true
+      },
+      "score": "S = q × (60 × remaining pre-reward grid / initial grid + 30 × task objective fraction + 10 × surviving original mechs / 3). q is resolved enemy-turn coverage (native player turn n has n-1 resolved rounds); early defeat never implies full coverage. Objective fractions use original targets, with continuous acid kills, kill/block counts, dam/boss HP and mountains where applicable. No general kill, movement, time, XP or currency bonuses. Final acknowledged state only; resets do not combine histories. Losing the whole power grid scores 0. Boss HP progress is measured from the boss's starting HP. Missing native evidence is unavailable.",
+      "scoring_protocol": "itb-single-battle-objectives-v1",
+      "qualification": "integration_candidate; manual task selection, native fixture binding and per-task qualification tracked separately"
+    }
+  ],
+  "scoring_protocol": "gamebench-fine-scoring-v4",
+  "task_bank": "tasks/sets/native-games-gradient-v2.json"
+}

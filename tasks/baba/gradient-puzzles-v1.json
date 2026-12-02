@@ -1,0 +1,1771 @@
+{
+  "schema": "baba-gradient-puzzles-v1",
+  "status": "draft",
+  "tasks": [
+    {
+      "id": "baba-off-limits-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Off Limits",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "introductory",
+      "difficulty_reason": "以一处可改写规则改变通行性，作为规则推理的低门槛锚点。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "5level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Off Limits",
+        "original_files": {
+          ".l": "321bcd52f5e811092e372d422eba210e45b672ebe32a79a28438788de71e2ad6",
+          ".ld": "bcc892b6732a90a26489d87c7f6cea87c402169bbe34d104c58b23cfbe8604e3"
+        },
+        "level_key": "off-limits"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/off-limits/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-off-limits-design-v1",
+        "game": "baba_is_you",
+        "title": "Off Limits",
+        "origin": "external",
+        "native": {
+          "level": "5level",
+          "title": "Off Limits",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "321bcd52f5e811092e372d422eba210e45b672ebe32a79a28438788de71e2ad6",
+            ".ld": "bcc892b6732a90a26489d87c7f6cea87c402169bbe34d104c58b23cfbe8604e3"
+          }
+        },
+        "skills": [
+          "规则解除",
+          "危险识别",
+          "通路规划"
+        ],
+        "demand_hypothesis": "introductory",
+        "selection_reason": "以一处可改写规则改变通行性，作为规则推理的低门槛锚点。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-off-limits-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/off-limits/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "open_wall_rule",
+              "points": 25,
+              "title": "解除墙的阻挡",
+              "any_of": [
+                "open_wall_rule"
+              ],
+              "requires": [],
+              "effect_contract": "原 WALL IS STOP 被实际改写，且该变化让后续规则操作空间可用。仅移动无关文本不算。"
+            },
+            {
+              "id": "remote_control_created",
+              "points": 45,
+              "title": "在旗帜侧建立控制",
+              "any_of": [
+                "remote_control_created"
+              ],
+              "requires": [
+                "open_wall_rule"
+              ],
+              "effect_contract": "新 YOU 实体出现在原骷髅屏障的旗帜侧；由有效控制规则或 WALL 的名词变换产生。检查实际实体，不强制只接受 WALL IS YOU，也允许变换后得到 Baba 的路线。"
+            },
+            {
+              "id": "remote_win_ready",
+              "points": 10,
+              "title": "新控制可以完成胜利",
+              "any_of": [
+                "remote_win_ready"
+              ],
+              "requires": [
+                "remote_control_created"
+              ],
+              "effect_contract": "该侧受控实体在当前规则下可完成普通胜利；使用原生安全后继验证，而不是只检查区域。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "拆除 WALL IS STOP 后，通过墙的变换或控制规则在骷髅屏障另一侧获得受控实体，而不是让原 Baba 穿越骷髅。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/overworld"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-tiny-pond-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Tiny Pond",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "intermediate",
+      "difficulty_reason": "在很少的词块中处理控制、开锁与消耗关系；不以普通推箱子代替规则推理。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "37level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Tiny Pond",
+        "original_files": {
+          ".l": "251832b4a3e9138a2658e671b5806c0c8e6da63684f5474321705e500d2c7d39",
+          ".ld": "8f311acac99a1a7b1a35808eb5ca91f4fe7f2e3db4de25750bb8f1765e11c82a"
+        },
+        "level_key": "tiny-pond"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/tiny-pond/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-tiny-pond-design-v1",
+        "game": "baba_is_you",
+        "title": "Tiny Pond",
+        "origin": "external",
+        "native": {
+          "level": "37level",
+          "title": "Tiny Pond",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "251832b4a3e9138a2658e671b5806c0c8e6da63684f5474321705e500d2c7d39",
+            ".ld": "8f311acac99a1a7b1a35808eb5ca91f4fe7f2e3db4de25750bb8f1765e11c82a"
+          }
+        },
+        "skills": [
+          "控制权转移",
+          "OPEN与SHUT",
+          "牺牲顺序"
+        ],
+        "demand_hypothesis": "intermediate",
+        "selection_reason": "在很少的词块中处理控制、开锁与消耗关系；不以普通推箱子代替规则推理。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-tiny-pond-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/tiny-pond/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "sacrifice_plan_ready",
+              "points": 20,
+              "title": "建立可保留控制的开水配置",
+              "any_of": [
+                "sacrifice_plan_ready"
+              ],
+              "requires": [],
+              "effect_contract": "至少有两个可参与本路线的受控实体，OPEN/SHUT 规则能作用于目标水格，且一次牺牲后仍有可操作对象。不能只数名义上的 YOU。"
+            },
+            {
+              "id": "useful_water_opened",
+              "points": 25,
+              "title": "牺牲后留下有效开口",
+              "any_of": [
+                "useful_water_opened"
+              ],
+              "requires": [
+                "sacrifice_plan_ready"
+              ],
+              "effect_contract": "原生 lock 事件消耗了 WIN 操作通路上的原水格，回合后仍有可控制对象；无关水格不计。"
+            },
+            {
+              "id": "win_word_usable",
+              "points": 25,
+              "title": "使 WIN 真正可用",
+              "any_of": [
+                "win_word_usable"
+              ],
+              "requires": [
+                "useful_water_opened"
+              ],
+              "effect_contract": "A：原 WIN 文本被运到外部可组句区域；B：幸存受控对象进入池内且能在当地操作 WIN。两个分支取其一，不相加。"
+            },
+            {
+              "id": "goal_rule_ready",
+              "points": 10,
+              "title": "构成可完成的胜利条件",
+              "any_of": [
+                "goal_rule_ready"
+              ],
+              "requires": [
+                "win_word_usable"
+              ],
+              "effect_contract": "有效 WIN 规则作用于实际存在的对象，且与当前控制兼容；不可只数文本已排列。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "配置多个可控对象，在消耗 OPEN 对象解除 SHUT 水格时留下幸存者。可把 WIN 运出池子，也可采用攻略提到的 Tiny Isle 思路，在池内利用 WIN。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/solitary-island"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-crab-storage-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Crab Storage",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "intermediate",
+      "difficulty_reason": "要求区分物体身份、可控性和开门消耗，允许转换或搬运带来的不同解法。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "30level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Crab Storage",
+        "original_files": {
+          ".l": "d67d79d1c2786d8777494cc2f20cfd782fc77db12792141a2419bbaa6582d811",
+          ".ld": "ea2688a025400d10af5228501855ed2926da15cf1de277056690b6e985c981bc"
+        },
+        "level_key": "crab-storage"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/crab-storage/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-crab-storage-design-v1",
+        "game": "baba_is_you",
+        "title": "Crab Storage",
+        "origin": "external",
+        "native": {
+          "level": "30level",
+          "title": "Crab Storage",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "d67d79d1c2786d8777494cc2f20cfd782fc77db12792141a2419bbaa6582d811",
+            ".ld": "ea2688a025400d10af5228501855ed2926da15cf1de277056690b6e985c981bc"
+          }
+        },
+        "skills": [
+          "身份改写",
+          "开门资源",
+          "规则复用"
+        ],
+        "demand_hypothesis": "intermediate",
+        "selection_reason": "要求区分物体身份、可控性和开门消耗，允许转换或搬运带来的不同解法。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-crab-storage-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/crab-storage/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "spare_control_created",
+              "points": 15,
+              "title": "准备开门后仍可操作的对象",
+              "any_of": [
+                "spare_control_created"
+              ],
+              "requires": [],
+              "effect_contract": "参考中 FLAG 的变换产生额外 Baba；验证当前至少有可承担 OPEN 消耗的实体和能完成后续搬运的幸存控制。"
+            },
+            {
+              "id": "crab_word_access",
+              "points": 20,
+              "title": "开门并取得 CRAB",
+              "any_of": [
+                "crab_word_access"
+              ],
+              "requires": [
+                "spare_control_created"
+              ],
+              "effect_contract": "原 DOOR 经合法原生交互解除，幸存 YOU 可实际操作原 CRAB 文本；仅门消失而角色丢失不算。"
+            },
+            {
+              "id": "identity_protection",
+              "points": 25,
+              "title": "保护搬运期间的 Baba 身份",
+              "any_of": [
+                "identity_protection"
+              ],
+              "requires": [
+                "crab_word_access"
+              ],
+              "effect_contract": "BABA IS BABA 有效且覆盖危险文本搬运阶段；检查实际受到抑制的变换，或经回放锁定的有效保护准备状态，不能仅历史上摆出过该句。"
+            },
+            {
+              "id": "crab_win_formed",
+              "points": 20,
+              "title": "形成可用 CRAB IS WIN",
+              "any_of": [
+                "crab_win_formed"
+              ],
+              "requires": [
+                "identity_protection"
+              ],
+              "effect_contract": "CRAB 安全完成危险搬运并形成有效胜利规则；实际蟹对象存在且控制保留。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "用额外受控对象承担开门消耗，取得 CRAB 文本；在搬运会触发危险变换的位置使用 BABA IS BABA 保护，最后形成 CRAB IS WIN。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/the-lake"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-lock-the-door-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Lock the Door",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "advanced",
+      "difficulty_reason": "利用传送带式位移与 TEXT FLOAT 的不同碰撞层，考察间接操纵。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "67level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Lock the Door",
+        "original_files": {
+          ".l": "1072a386b51f15ab1b18e235d842574d5ab3efe12319a8e529dc19b26e427aad",
+          ".ld": "0457dc1dcd201c85457d28ac801397f6c34451f32e757aeeffa3c6ba89286b35"
+        },
+        "level_key": "lock-the-door"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/lock-the-door/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-lock-the-door-design-v1",
+        "game": "baba_is_you",
+        "title": "Lock the Door",
+        "origin": "external",
+        "native": {
+          "level": "67level",
+          "title": "Lock the Door",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "1072a386b51f15ab1b18e235d842574d5ab3efe12319a8e529dc19b26e427aad",
+            ".ld": "0457dc1dcd201c85457d28ac801397f6c34451f32e757aeeffa3c6ba89286b35"
+          }
+        },
+        "skills": [
+          "SHIFT运输",
+          "分层碰撞",
+          "受限规则区"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "利用传送带式位移与 TEXT FLOAT 的不同碰撞层，考察间接操纵。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-lock-the-door-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/lock-the-door/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "bug_extracted",
+              "points": 15,
+              "title": "把 Bug 从受限通道取出并布置",
+              "any_of": [
+                "bug_extracted"
+              ],
+              "requires": [],
+              "effect_contract": "参考中借助 SHIFT 与已有对象关系，使 Bug 离开原来的受限位置，处于后续自动机构需要的位置。具体实体角色按回放锁定。"
+            },
+            {
+              "id": "repeatable_shift_machine",
+              "points": 30,
+              "title": "构造可持续工作的 SHIFT 机构",
+              "any_of": [
+                "repeatable_shift_machine"
+              ],
+              "requires": [
+                "bug_extracted"
+              ],
+              "effect_contract": "原 Bug/Belt 同格向右且均有 SHIFT；至少连续两回合发生这两个相同实体互相推动且位置前进，仍维持有效机关；不拼凑任意 SHIFT。"
+            },
+            {
+              "id": "goal_rule_delivered",
+              "points": 20,
+              "title": "把关键文本送成目标规则",
+              "any_of": [
+                "goal_rule_delivered"
+              ],
+              "requires": [
+                "repeatable_shift_machine"
+              ],
+              "effect_contract": "同一已验证互推机关实际推动原 LOVE 文本，LOVE IS WIN 对当前 LOVE 对象生效；不是任意词进入右边。"
+            },
+            {
+              "id": "player_and_trigger_synchronized",
+              "points": 15,
+              "title": "机关动作与 Baba 位置协调",
+              "any_of": [
+                "player_and_trigger_synchronized"
+              ],
+              "requires": [
+                "goal_rule_delivered"
+              ],
+              "effect_contract": "在不可逆/危险的最终规则变化前，Baba 已位于可利用结果的位置，随后原生回合验证控制与目标可兼容。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "用 SHIFT 实现缺少 MOVE 时的连续自动运动，安排 Bug/传送带与文本，使机关在 Baba 预先就位后继续工作。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/deep-forest"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-walls-of-gold-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Walls of Gold",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "intermediate",
+      "difficulty_reason": "结合 ROCK/WALL/WIN 的角色复用，区分理解变形与随机移动词块。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "56level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Walls of Gold",
+        "original_files": {
+          ".l": "786e9367bcdf768d8c6b51dd364eb438fd94c48e818ba46e57cda4b66a730875",
+          ".ld": "f682487fe37ce95e5424fa89463061cd594ed3cf07f698e2752e1c1d1d3b57e1"
+        },
+        "level_key": "walls-of-gold"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/walls-of-gold/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-walls-of-gold-design-v1",
+        "game": "baba_is_you",
+        "title": "Walls of Gold",
+        "origin": "external",
+        "native": {
+          "level": "56level",
+          "title": "Walls of Gold",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "786e9367bcdf768d8c6b51dd364eb438fd94c48e818ba46e57cda4b66a730875",
+            ".ld": "f682487fe37ce95e5424fa89463061cd594ed3cf07f698e2752e1c1d1d3b57e1"
+          }
+        },
+        "skills": [
+          "变形",
+          "通路重构",
+          "阻挡规则"
+        ],
+        "demand_hypothesis": "intermediate",
+        "selection_reason": "结合 ROCK/WALL/WIN 的角色复用，区分理解变形与随机移动词块。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-walls-of-gold-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/walls-of-gold/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "wall_transformation",
+              "points": 30,
+              "title": "通过变换解除围墙限制",
+              "any_of": [
+                "wall_transformation"
+              ],
+              "requires": [],
+              "effect_contract": "原墙对象发生具有通路意义的名词变换，参考为 WALL IS ROCK；绑定原墙来源及变换结果，不是随便移动 WALL/ROCK 字。"
+            },
+            {
+              "id": "outer_rules_access",
+              "points": 20,
+              "title": "到达外部属性规则",
+              "any_of": [
+                "outer_rules_access"
+              ],
+              "requires": [
+                "wall_transformation"
+              ],
+              "effect_contract": "受控对象通过变换形成的出口，实际取得处理外部 ROCK IS PUSH 的操作位置。"
+            },
+            {
+              "id": "touchable_win_target",
+              "points": 30,
+              "title": "使胜利石头可被接触",
+              "any_of": [
+                "touchable_win_target"
+              ],
+              "requires": [
+                "outer_rules_access"
+              ],
+              "effect_contract": "当前状态有实机普通胜利后续证明：接受解除目标 PUSH 后接触，也接受 ROCK IS YOU AND WIN 的自接触路线，不强制拆除 PUSH。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "先用名词变换处理围墙、离开房间，再处理 ROCK 的 PUSH 与 WIN 关系；可推的胜利石头并不等于能直接接触获胜。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/temple-ruins"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-a-present-for-you-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: A Present for You",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "intermediate",
+      "difficulty_reason": "要求把箱子中的目标释放出来，同时处理 LOVE/MELT 与 WATER/HOT。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "58level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "A Present for You",
+        "original_files": {
+          ".l": "0b7de0ddad532a26fb78b2fb0a29013797e2944945c4638aa44084006865bc75",
+          ".ld": "390e7def53ebddb03fd5c104a3c4c10bf1205b2e894129a50b6d8448206579c4"
+        },
+        "level_key": "a-present-for-you"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/a-present-for-you/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-a-present-for-you-design-v1",
+        "game": "baba_is_you",
+        "title": "A Present for You",
+        "origin": "external",
+        "native": {
+          "level": "58level",
+          "title": "A Present for You",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "0b7de0ddad532a26fb78b2fb0a29013797e2944945c4638aa44084006865bc75",
+            ".ld": "390e7def53ebddb03fd5c104a3c4c10bf1205b2e894129a50b6d8448206579c4"
+          }
+        },
+        "skills": [
+          "HAS生成",
+          "运输",
+          "危险属性管理"
+        ],
+        "demand_hypothesis": "intermediate",
+        "selection_reason": "要求把箱子中的目标释放出来，同时处理 LOVE/MELT 与 WATER/HOT。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-a-present-for-you-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/a-present-for-you/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "box_control_ready",
+              "points": 20,
+              "title": "把箱子变成可控制的过水工具",
+              "any_of": [
+                "box_control_ready"
+              ],
+              "requires": [],
+              "effect_contract": "参考分支中 BOX 获得 YOU 且可执行安全水障操作；记录实际接管事件。仅 BOX IS PUSH 或把箱子停在水里不足以满足。"
+            },
+            {
+              "id": "external_rules_reached",
+              "points": 20,
+              "title": "安全取得外部规则操作能力",
+              "any_of": [
+                "external_rules_reached"
+              ],
+              "requires": [
+                "box_control_ready"
+              ],
+              "effect_contract": "受控 BOX 或经已验证等价处理后的 YOU 穿过热水分隔，抵达可操作外部 HOT/MELT 规则的位置。"
+            },
+            {
+              "id": "release_setup_viable",
+              "points": 15,
+              "title": "准备能保留控制的销毁",
+              "any_of": [
+                "release_setup_viable"
+              ],
+              "requires": [
+                "external_rules_reached"
+              ],
+              "effect_contract": "BOX 的原生销毁条件已准备好，BOX HAS FLAG 仍有效，而且销毁后有幸存控制/可获胜状态；需按真实属性判断，不能用“推过词”替代。"
+            },
+            {
+              "id": "flag_released",
+              "points": 25,
+              "title": "箱子确实释放旗帜",
+              "any_of": [
+                "flag_released"
+              ],
+              "requires": [
+                "release_setup_viable"
+              ],
+              "effect_contract": "原 BOX 的销毁事件经 HAS 产生 FLAG 后继，FLAG 在当前分支仍可用于完成胜利；追踪来源链而非只看 FLAG 数量。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "利用 BOX 的控制与属性差异处理热水障碍，取得外部规则操作能力；随后在保留控制的情况下销毁 BOX，通过 BOX HAS FLAG 生成目标。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/temple-ruins"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-lovely-house-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Lovely House",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "advanced",
+      "difficulty_reason": "把有限物体作为消耗资源，处理水、门与浮空文本，而非单纯找出口。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "315level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Lovely House",
+        "original_files": {
+          ".l": "62058df8615e91585f6b716a9608b1c4b8b78c8e70bc125156144dbb6fb84083",
+          ".ld": "ee12d309d1e3cc9a4ac6bcf474f47024ddce33095e1826e2efd40b956c36b0b2"
+        },
+        "level_key": "lovely-house"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/lovely-house/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-lovely-house-design-v1",
+        "game": "baba_is_you",
+        "title": "Lovely House",
+        "origin": "external",
+        "native": {
+          "level": "315level",
+          "title": "Lovely House",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "62058df8615e91585f6b716a9608b1c4b8b78c8e70bc125156144dbb6fb84083",
+            ".ld": "ee12d309d1e3cc9a4ac6bcf474f47024ddce33095e1826e2efd40b956c36b0b2"
+          }
+        },
+        "skills": [
+          "资源转换",
+          "SINK与OPEN",
+          "词块分层"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "把有限物体作为消耗资源，处理水、门与浮空文本，而非单纯找出口。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-lovely-house-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/lovely-house/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "resources_multiplied",
+              "points": 30,
+              "title": "真正产生足够的分裂变换资源",
+              "any_of": [
+                "resources_multiplied"
+              ],
+              "requires": [],
+              "effect_contract": "原 ROCK 经多目标变换生成 KEY 与 BABA 等后继，且受控/开门/填水资源组合足以继续。用一对多 lineage 证明，不只数总对象数量。"
+            },
+            {
+              "id": "door_opened",
+              "points": 20,
+              "title": "用钥匙打开唯一出口",
+              "any_of": [
+                "door_opened"
+              ],
+              "requires": [
+                "resources_multiplied"
+              ],
+              "effect_contract": "来源明确的 KEY 经 OPEN/SHUT 消耗目标 DOOR，留下可用于填水和最终完成的资源。"
+            },
+            {
+              "id": "water_cleared_with_survivor",
+              "points": 20,
+              "title": "清除有效水路并保留控制",
+              "any_of": [
+                "water_cleared_with_survivor"
+              ],
+              "requires": [
+                "door_opened"
+              ],
+              "effect_contract": "通向外部旗帜的相关水格被消耗，且仍有 YOU 能通过；不能消耗任意水格就算通路完成。"
+            },
+            {
+              "id": "outside_route_ready",
+              "points": 10,
+              "title": "幸存者获得旗帜通路",
+              "any_of": [
+                "outside_route_ready"
+              ],
+              "requires": [
+                "water_cleared_with_survivor"
+              ],
+              "effect_contract": "幸存控制已出房或在当前规则下有经过验证的安全路径到原 FLAG。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "把一个对象变换为多个对象，补足开门、填水、幸存通关所需资源；参考结构 ROCK IS KEY AND BABA，可利用共享 BABA 保持 BABA IS YOU。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/deep-forest"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-prison-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Prison",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "advanced",
+      "difficulty_reason": "沿用已有原版任务，保留受限空间、多规则与运输组合。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "65level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Prison",
+        "original_files": {
+          ".l": "e91340d952b80a96fe7db55c49fda92146f8cac3d7e5916b4eb777788ec3ccce",
+          ".ld": "fd2b2ffb6b3b34331bee7d5b725b48221cb417b50c22af8dd69947a5c4a48931"
+        },
+        "level_key": "prison"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/prison/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-prison-design-v1",
+        "game": "baba_is_you",
+        "title": "Prison",
+        "origin": "external",
+        "native": {
+          "level": "65level",
+          "title": "Prison",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "e91340d952b80a96fe7db55c49fda92146f8cac3d7e5916b4eb777788ec3ccce",
+            ".ld": "fd2b2ffb6b3b34331bee7d5b725b48221cb417b50c22af8dd69947a5c4a48931"
+          }
+        },
+        "skills": [
+          "空间资源运输",
+          "控制权切换",
+          "受限区域"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "沿用已有原版任务，保留受限空间、多规则与运输组合。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-prison-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/prison/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "keke_setup",
+              "points": 20,
+              "title": "准备有效 Keke 操作结构",
+              "any_of": [
+                "keke_setup"
+              ],
+              "requires": [],
+              "effect_contract": "Keke 已通过有效属性/控制安排被放到能参与受限规则操作的位置；必须绑定后续重叠/施力用途，不是任意移位。"
+            },
+            {
+              "id": "overlap_leverage",
+              "points": 25,
+              "title": "建立受限位置的施力能力",
+              "any_of": [
+                "overlap_leverage"
+              ],
+              "requires": [
+                "keke_setup"
+              ],
+              "effect_contract": "参考分支中，Keke 与相关文本的重叠或控制切换使原本不可达的施力格可用；记录实体坐标、共享文本与控制关系。具体布局需在 451c 参考回放中冻结。"
+            },
+            {
+              "id": "wall_rule_broken",
+              "points": 25,
+              "title": "实际拆掉墙的 STOP",
+              "any_of": [
+                "wall_rule_broken"
+              ],
+              "requires": [
+                "overlap_leverage"
+              ],
+              "effect_contract": "原 WALL IS STOP 被上述操作分离，墙实际不再 STOP；接受来源可追溯的间接推动，不只接受 direct YOU push。"
+            },
+            {
+              "id": "win_text_recovered",
+              "points": 10,
+              "title": "取得并利用外部 WIN",
+              "any_of": [
+                "win_text_recovered"
+              ],
+              "requires": [
+                "wall_rule_broken"
+              ],
+              "effect_contract": "存活控制离开囚笼并把外部 WIN 变成可用胜利条件，或当前已可通过原生后继取胜。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "Keke 的可推/可控状态和文本重叠提供了从普通 Baba 够不到的位置施力的机会，最终拆掉受困位置的 WALL IS STOP。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/solitary-island"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-turn-the-corner-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Turn the Corner",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "expert",
+      "difficulty_reason": "包含 NOT 与名词自锁，检验是否理解规则组合的语义限制。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "247level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Turn the Corner",
+        "original_files": {
+          ".l": "750d54c0c420cf0b716cf10887172b9f048bc31ebf5d2a88ac074a866c8d0b5f",
+          ".ld": "d256b393b1e4185bd34122446d183cdb1741191275d75c6fe3917aa41e7ed12d"
+        },
+        "level_key": "turn-the-corner"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/turn-the-corner/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-turn-the-corner-design-v1",
+        "game": "baba_is_you",
+        "title": "Turn the Corner",
+        "origin": "external",
+        "native": {
+          "level": "247level",
+          "title": "Turn the Corner",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "750d54c0c420cf0b716cf10887172b9f048bc31ebf5d2a88ac074a866c8d0b5f",
+            ".ld": "d256b393b1e4185bd34122446d183cdb1741191275d75c6fe3917aa41e7ed12d"
+          }
+        },
+        "skills": [
+          "否定规则",
+          "身份锁定",
+          "LEVEL交互"
+        ],
+        "demand_hypothesis": "expert",
+        "selection_reason": "包含 NOT 与名词自锁，检验是否理解规则组合的语义限制。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-turn-the-corner-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/turn-the-corner/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "targeted_open_shut_setup",
+              "points": 20,
+              "title": "对关键障碍准备 OPEN/SHUT",
+              "any_of": [
+                "targeted_open_shut_setup"
+              ],
+              "requires": [],
+              "effect_contract": "OPEN/SHUT 属性作用于实际参与该次消耗的实体，位置能解除 SINK 周围需要施力的受限格；随便拼出两条规则不计。"
+            },
+            {
+              "id": "sink_access_opened",
+              "points": 30,
+              "title": "消耗正确障碍取得施力位置",
+              "any_of": [
+                "sink_access_opened"
+              ],
+              "requires": [
+                "targeted_open_shut_setup"
+              ],
+              "effect_contract": "原生 lock 消耗的是能让 SINK 从安全方向移动的关键原墙对象，且保留后续操作资源；不是任意 WALL 消失。"
+            },
+            {
+              "id": "sink_displaced_safely",
+              "points": 20,
+              "title": "从安全方向移开 SINK",
+              "any_of": [
+                "sink_displaced_safely"
+              ],
+              "requires": [
+                "sink_access_opened"
+              ],
+              "effect_contract": "原 SINK 文本离开阻挡位置、使后续操作可执行，过程中没有因 LEVEL IS SINK 销毁局面。方向不预先写死为横向。"
+            },
+            {
+              "id": "ordinary_goal_ready",
+              "points": 10,
+              "title": "普通胜利路径成立",
+              "any_of": [
+                "ordinary_goal_ready"
+              ],
+              "requires": [
+                "sink_displaced_safely"
+              ],
+              "effect_contract": "安全处理 SINK 后，普通 WIN 目标已有经原生验证的完成路径；不以 LEVEL IS BABA 或普通菜单退出充当成功。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "利用一次有效 OPEN/SHUT 消耗解决 SINK 周围的操作限制，从安全方向移开 SINK，避免错误组成 LEVEL IS SINK，随后完成普通胜利。另有 LEVEL IS BABA 的地图变换解。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/glitch-world"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-fragile-existence-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Fragile Existence",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "expert",
+      "difficulty_reason": "组合 LEVEL、脆弱、热熔与不可变身份；避免只覆盖常见推箱子型谜题。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "245level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Fragile Existence",
+        "original_files": {
+          ".l": "7e7222cf04a065703852ae89bdf2a738334212272d2df3cef0ed5aad3ba43dbe",
+          ".ld": "84fc0843cd7c596261d9274514f941e0947bb56489fff96fad6e6c29ff245bd3"
+        },
+        "level_key": "fragile-existence"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/fragile-existence/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-fragile-existence-design-v1",
+        "game": "baba_is_you",
+        "title": "Fragile Existence",
+        "origin": "external",
+        "native": {
+          "level": "245level",
+          "title": "Fragile Existence",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "7e7222cf04a065703852ae89bdf2a738334212272d2df3cef0ed5aad3ba43dbe",
+            ".ld": "84fc0843cd7c596261d9274514f941e0947bb56489fff96fad6e6c29ff245bd3"
+          }
+        },
+        "skills": [
+          "WEAK语义",
+          "HOT与MELT",
+          "多层规则约束"
+        ],
+        "demand_hypothesis": "expert",
+        "selection_reason": "组合 LEVEL、脆弱、热熔与不可变身份；避免只覆盖常见推箱子型谜题。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-fragile-existence-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/fragile-existence/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "hot_key_usable",
+              "points": 20,
+              "title": "构造热钥匙的有效运送方式",
+              "any_of": [
+                "hot_key_usable"
+              ],
+              "requires": [],
+              "effect_contract": "通过控制转移、主体变换等参考机制，使具有 HOT 的 KEY 获得可执行的目标门交互方式；参考应记录规则和受控实体的实际变化，不能默认原钥匙可推。"
+            },
+            {
+              "id": "outer_rule_access",
+              "points": 20,
+              "title": "解决门并取得外侧规则操作能力",
+              "any_of": [
+                "outer_rule_access"
+              ],
+              "requires": [
+                "hot_key_usable"
+              ],
+              "effect_contract": "目标门被 HOT/MELT 等已验证的合法交互解除，仍有控制，且可操作原先拿不到的外侧词。不要硬编码“撞过任意 WALL”。"
+            },
+            {
+              "id": "win_word_recovered_safely",
+              "points": 25,
+              "title": "安全取用原 WIN 文本",
+              "any_of": [
+                "win_word_recovered_safely"
+              ],
+              "requires": [
+                "outer_rule_access"
+              ],
+              "effect_contract": "原 WIN 仍可用，存活控制已进入上方取词施力走廊；接受固定 WIN 不动而推 IS 形成 LEVEL IS WIN。LEVEL IS BABA 不算普通胜利。"
+            },
+            {
+              "id": "ordinary_win_ready",
+              "points": 15,
+              "title": "普通胜利条件就绪",
+              "any_of": [
+                "ordinary_win_ready"
+              ],
+              "requires": [
+                "win_word_recovered_safely"
+              ],
+              "effect_contract": "原 WIN 参与形成作用于实际对象/本关的合法普通胜利条件，控制仍可完成该目标；LEVEL IS BABA 的地图变换不充当此节点。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "普通通关要处理钥匙的运送/控制和门外可取得的词，再安全取得并使用 WIN；攻略特别提示 KEY IS KEY 的身份限制，以及 Baba 可以变换。LEVEL IS BABA 是另一种地图目标。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/normal-ending"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-insulation-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Insulation",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "expert",
+      "difficulty_reason": "沿用已有机制丰富任务，强调载体的隔离、运动和边界交换。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "268level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Insulation",
+        "original_files": {
+          ".l": "cca3f125568cc929d01edcdc255e5762c46c8347bacf65b806ccebb377b39851",
+          ".ld": "df6126ad0e543b794c312981ff6739b043eec0d3ea83a15e07da416b7f5a5fe0"
+        },
+        "level_key": "insulation"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/insulation/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-insulation-design-v1",
+        "game": "baba_is_you",
+        "title": "Insulation",
+        "origin": "external",
+        "native": {
+          "level": "268level",
+          "title": "Insulation",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "cca3f125568cc929d01edcdc255e5762c46c8347bacf65b806ccebb377b39851",
+            ".ld": "df6126ad0e543b794c312981ff6739b043eec0d3ea83a15e07da416b7f5a5fe0"
+          }
+        },
+        "skills": [
+          "FLOAT分层",
+          "MOVE与SWAP",
+          "间接运输"
+        ],
+        "demand_hypothesis": "expert",
+        "selection_reason": "沿用已有机制丰富任务，强调载体的隔离、运动和边界交换。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-insulation-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/insulation/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "carrier_orientation",
+              "points": 15,
+              "title": "在有效发射位置校准朝向",
+              "any_of": [
+                "carrier_orientation"
+              ],
+              "requires": [],
+              "effect_contract": "原 Keke 在能触发有效墙交换的发射格，实际方向朝向相关墙；接受 KEKE IS UP，或原生回放验证的朝下且 WALL IS STOP/无 HOT 分支。"
+            },
+            {
+              "id": "skull_carrier_created",
+              "points": 20,
+              "title": "产生继承方向的移动交换载体",
+              "any_of": [
+                "skull_carrier_created"
+              ],
+              "requires": [
+                "carrier_orientation"
+              ],
+              "effect_contract": "原 Keke 的变换后继为实际 MOVE/SWAP SKULL，承接已准备的有效发射；追踪原生 baseingameid。"
+            },
+            {
+              "id": "wall_swapped_productively",
+              "points": 30,
+              "title": "骷髅确实把围墙交换出通路",
+              "any_of": [
+                "wall_swapped_productively"
+              ],
+              "requires": [
+                "skull_carrier_created"
+              ],
+              "effect_contract": "由该后继的原生 MOVE/SWAP 事件改变相关墙的位置，使囚笼内外形成可用通路；不要求变换前后的 runtime ID 相同。"
+            },
+            {
+              "id": "safe_escape",
+              "points": 15,
+              "title": "Baba 安全通过出口",
+              "any_of": [
+                "safe_escape"
+              ],
+              "requires": [
+                "wall_swapped_productively"
+              ],
+              "effect_contract": "存活 Baba 穿过上述通路到外部或已建立经过原生验证的旗帜接触路线。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "先临时使用 KEKE IS UP 校准朝向，再把 Keke 变成 SKULL。固定的 SKULL IS SKULL AND MOVE AND SWAP 让它自动移动并交换围墙，从而创造出口。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/deep-forest"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    },
+    {
+      "id": "baba-out-at-sea-gradient-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You: Out at Sea",
+      "objective": "Solve the unchanged original puzzle. Ordinary native win gives 100. Partial credit follows the published dependent solution stages in one coherent native state; undo/restart keep budgets.",
+      "difficulty": "expert",
+      "difficulty_reason": "保留原有长链条任务作为高难锚点，重心是实质物体交互。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 300,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "142level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Out at Sea",
+        "original_files": {
+          ".l": "6e68bad35c3bbafcce0be90a88131e0b7ba622d767f410410dfe68274c3547b6",
+          ".ld": "81561365fc83ce5e6f2db486f0568bbeb617356ad03ee16b14e45414f5ca90e7"
+        },
+        "level_key": "out-at-sea"
+      },
+      "score": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-gradient/out-at-sea/manifest.json",
+        "required": [
+          "original-level.json"
+        ]
+      },
+      "base_task_id": "baba-out-at-sea-v1",
+      "scoring_protocol": "baba-gradient-native-causal-v1",
+      "design": {
+        "id": "baba_is_you-out-at-sea-design-v1",
+        "game": "baba_is_you",
+        "title": "Out at Sea",
+        "origin": "external",
+        "native": {
+          "level": "142level",
+          "title": "Out at Sea",
+          "world": "baba",
+          "version": "451c",
+          "original_files": {
+            ".l": "6e68bad35c3bbafcce0be90a88131e0b7ba622d767f410410dfe68274c3547b6",
+            ".ld": "81561365fc83ce5e6f2db486f0568bbeb617356ad03ee16b14e45414f5ca90e7"
+          }
+        },
+        "skills": [
+          "热熔交互",
+          "对象运输",
+          "组合规划"
+        ],
+        "demand_hypothesis": "expert",
+        "selection_reason": "保留原有长链条任务作为高难锚点，重心是实质物体交互。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "baba",
+          "runtime_task_id": "baba-out-at-sea-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_level_entry",
+            "recipe": "integrations/native_baba/session.py",
+            "changes_puzzle": false,
+            "manifest": "tasks/saves/baba-gradient/out-at-sea/manifest.json",
+            "required": [
+              "original-level.json"
+            ]
+          }
+        },
+        "start": "Untouched original level; zero moves; undo/restart allowed; all attempts share the same action/call budget.",
+        "budget": {
+          "max_calls": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "causal_puzzle",
+          "milestones": [
+            {
+              "id": "dual_resource_rules",
+              "points": 30,
+              "title": "完成两种资源的可用控制结构",
+              "any_of": [
+                "dual_resource_rules"
+              ],
+              "requires": [],
+              "effect_contract": "在越过单向带前，ICE 与 LAVA 同时获得本路线所需的可推动能力，存在可用 OPEN 资源与 HOT 资源。参考为利用文本叠放共享一份 IS；核查原生规则、实体与条件作用，不仅是字面句子。"
+            },
+            {
+              "id": "resources_crossed",
+              "points": 15,
+              "title": "把两类资源有效送过单向带",
+              "any_of": [
+                "resources_crossed"
+              ],
+              "requires": [
+                "dual_resource_rules"
+              ],
+              "effect_contract": "所需 ICE、LAVA 资源都到达下游可操作位置，且没有把 ICE 不可逆地变没、没有丢失开门或熔箱用途。"
+            },
+            {
+              "id": "door_opened",
+              "points": 15,
+              "title": "用 OPEN 资源解除门障",
+              "any_of": [
+                "door_opened"
+              ],
+              "requires": [
+                "resources_crossed"
+              ],
+              "effect_contract": "ICE 对应资源经原生 OPEN/SHUT 解除目标 DOOR，HOT 资源仍能服务后续箱子。"
+            },
+            {
+              "id": "box_melted_flag_created",
+              "points": 20,
+              "title": "熔化箱子并保留旗帜",
+              "any_of": [
+                "box_melted_flag_created"
+              ],
+              "requires": [
+                "door_opened"
+              ],
+              "effect_contract": "LAVA 的 HOT 导致原 BOX MELT，经 BOX HAS FLAG 生成可用 FLAG，且仍保留可完成胜利的控制。"
+            }
+          ],
+          "formula": "100 on verified ordinary native win; otherwise maximum dependency-satisfied stage sum in one eligible native parent-chain endpoint (0..80).",
+          "alternative_solutions": "Native win always gives 100. Effect contracts allow replacement routes; do not require one reference move sequence.",
+          "oracle_work": "Twelve ordinary references replayed on original 451c; semantic/state scoring qualification is recorded separately.",
+          "predicate_source": "integrations/native_baba/stage_facts.py:effects",
+          "predicate_policy": "Current resources, causal consumed-resource receipts and rule/transform provenance in one native ancestor chain; undo/reset never merge. Original ordinary victory always100. Near-win requires a verified semantic state certificate.",
+          "stage_policy": "baba-solution-stages-v2"
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "reference_strategy": "过单向传送带前完成准备：利用 ICE 可以变换而 LAVA 受身份规则保护的差异，处理文本/对象重叠，让开门用的 ICE 与熔箱用的 LAVA 都能被送过去。",
+        "reference_source": "https://www.keyofw.com/baba-is-blog/flower-garden"
+      },
+      "qualification": "integration_candidate; per-level execution qualification pending"
+    }
+  ],
+  "stage_policy": "baba-solution-stages-v2"
+}

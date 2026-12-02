@@ -1,0 +1,10 @@
+{
+  "schema": "gamebench-save-v1",
+  "task_id": "rally-germany-mini-afternoon-v2",
+  "kind": "native-serialized-season",
+  "files": {
+    "season.json": "83d100b2ee18219d838523612bc89e1dfade446c0c981de316c89f17550f0f30"
+  },
+  "restore": "Deserialize the locked native Season, verify Hockweiler forward / Germany / Afternoon / Mini, then native LoadFirstStage; no driving during setup.",
+  "source": "Original game setup-season serialization; complete car condition, no restarts, one stage."
+}

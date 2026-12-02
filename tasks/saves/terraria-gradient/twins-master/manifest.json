@@ -1,0 +1,19 @@
+{
+  "task_id": "terraria-twins-master-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "125": 38250,
+      "126": 43988
+    },
+    "eater_bodies": 70,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "63bbf1b2afc59f6aa4573fb04611b3f6be40e41ea6c13598b207f5df219720bc",
+    "world.wld": "56bfdedf28a440ec8300f1be41f4af6d5a6d819e99d0dbefccdeae3ccbf1f320"
+  }
+}

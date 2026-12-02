@@ -1,0 +1,7 @@
+{
+  "model": "YOUR_MODEL_ID",
+  "transport": "chat.completions",
+  "base_url_env": "GAMEBENCH_MODEL_BASE_URL",
+  "api_key_env": "GAMEBENCH_MODEL_API_KEY",
+  "request_options": {}
+}

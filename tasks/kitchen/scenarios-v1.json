@@ -1,0 +1,661 @@
+{
+  "schema": "gamebench-kitchen-scenarios-v1",
+  "status": "candidate_requires_native_full_batch_validation",
+  "seed": "20260929",
+  "rules": {
+    "duration": 600,
+    "walk_speed": 3,
+    "cut_seconds": 3,
+    "cook_rice": 10,
+    "cook_filling": 8,
+    "burn_grace": 12,
+    "clean_seconds": 3,
+    "wash_seconds": 3,
+    "plate_return": 5,
+    "plates": 3,
+    "bridge_seconds": 1.5,
+    "target_served": 8,
+    "order_batch": {
+      "beef": 4,
+      "mushroom": 4
+    },
+    "recipes": {
+      "beef": {
+        "name": "牛肉卷饼",
+        "parts": [
+          "rice",
+          "beef",
+          "tortilla"
+        ]
+      },
+      "mushroom": {
+        "name": "蘑菇卷饼",
+        "parts": [
+          "rice",
+          "mushroom",
+          "tortilla"
+        ]
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "map": "magic_55",
+      "orders": "orders_fixed8",
+      "task_id": "overcooked-fixed8-v2",
+      "title": "双桥厨房",
+      "design_reason": "Original layout retained as control.",
+      "stations": [
+        {
+          "id": "pot_a",
+          "kind": "pot",
+          "x": 1,
+          "z": 0,
+          "name": "煮饭锅 A"
+        },
+        {
+          "id": "pan_a",
+          "kind": "pan",
+          "x": 3,
+          "z": 0,
+          "name": "煎锅 A"
+        },
+        {
+          "id": "serve",
+          "kind": "serve",
+          "x": 0,
+          "z": 1,
+          "name": "出餐口"
+        },
+        {
+          "id": "switch_l_top",
+          "kind": "switch",
+          "side": "left",
+          "x": 0,
+          "z": 2,
+          "name": "左桥开关"
+        },
+        {
+          "id": "board_a",
+          "kind": "board",
+          "x": 2,
+          "z": 2,
+          "name": "砧板 A"
+        },
+        {
+          "id": "table_a",
+          "kind": "table",
+          "x": 5,
+          "z": 2,
+          "name": "备餐台 A"
+        },
+        {
+          "id": "switch_l_bottom",
+          "kind": "switch",
+          "side": "left",
+          "x": 0,
+          "z": 5,
+          "name": "左桥开关"
+        },
+        {
+          "id": "beef",
+          "kind": "source",
+          "food": "beef",
+          "x": 1,
+          "z": 7,
+          "name": "牛肉"
+        },
+        {
+          "id": "rice",
+          "kind": "source",
+          "food": "rice",
+          "x": 2,
+          "z": 7,
+          "name": "生米"
+        },
+        {
+          "id": "mushroom",
+          "kind": "source",
+          "food": "mushroom",
+          "x": 3,
+          "z": 7,
+          "name": "蘑菇"
+        },
+        {
+          "id": "tortilla",
+          "kind": "source",
+          "food": "tortilla",
+          "x": 4,
+          "z": 7,
+          "name": "饼皮"
+        },
+        {
+          "id": "table_b",
+          "kind": "table",
+          "x": 5,
+          "z": 6,
+          "name": "备餐台 B"
+        },
+        {
+          "id": "pot_b",
+          "kind": "pot",
+          "x": 8,
+          "z": 0,
+          "name": "煮饭锅 B"
+        },
+        {
+          "id": "pan_b",
+          "kind": "pan",
+          "x": 10,
+          "z": 0,
+          "name": "煎锅 B"
+        },
+        {
+          "id": "plates",
+          "kind": "plates",
+          "x": 12,
+          "z": 0,
+          "name": "净盘架"
+        },
+        {
+          "id": "sink",
+          "kind": "sink",
+          "x": 12,
+          "z": 1,
+          "name": "洗碗池"
+        },
+        {
+          "id": "switch_r_top",
+          "kind": "switch",
+          "side": "right",
+          "x": 12,
+          "z": 2,
+          "name": "右桥开关"
+        },
+        {
+          "id": "board_b",
+          "kind": "board",
+          "x": 9,
+          "z": 2,
+          "name": "砧板 B"
+        },
+        {
+          "id": "table_c",
+          "kind": "table",
+          "x": 10,
+          "z": 2,
+          "name": "备餐台 C"
+        },
+        {
+          "id": "switch_r_bottom",
+          "kind": "switch",
+          "side": "right",
+          "x": 12,
+          "z": 5,
+          "name": "右桥开关"
+        },
+        {
+          "id": "bin",
+          "kind": "bin",
+          "x": 8,
+          "z": 7,
+          "name": "垃圾桶"
+        },
+        {
+          "id": "table_d",
+          "kind": "table",
+          "x": 10,
+          "z": 7,
+          "name": "备餐台 D"
+        },
+        {
+          "id": "center_a",
+          "kind": "table",
+          "x": 6,
+          "z": 1,
+          "name": "中央台 A"
+        },
+        {
+          "id": "center_b",
+          "kind": "table",
+          "x": 6,
+          "z": 5,
+          "name": "中央台 B"
+        },
+        {
+          "id": "center_c",
+          "kind": "table",
+          "x": 6,
+          "z": 2,
+          "name": "中央台 C"
+        },
+        {
+          "id": "center_d",
+          "kind": "table",
+          "x": 6,
+          "z": 6,
+          "name": "中央台 D"
+        },
+        {
+          "id": "center_e",
+          "kind": "table",
+          "x": 6,
+          "z": 7,
+          "name": "中央台 E"
+        }
+      ]
+    },
+    {
+      "map": "separated_prep_55",
+      "orders": "orders_fixed8",
+      "task_id": "overcooked-separated8-v1",
+      "title": "分区备料厨房",
+      "design_reason": "Both boards on upper left, rice pots on lower left, pans on upper right and plates on lower right; buffer transport and parallel cooking must be scheduled across distinct preparation zones.",
+      "stations": [
+        {
+          "id": "pot_a",
+          "kind": "pot",
+          "x": 1,
+          "z": 7,
+          "name": "煮饭锅 A"
+        },
+        {
+          "id": "pan_a",
+          "kind": "pan",
+          "x": 10,
+          "z": 0,
+          "name": "煎锅 A"
+        },
+        {
+          "id": "serve",
+          "kind": "serve",
+          "x": 0,
+          "z": 1,
+          "name": "出餐口"
+        },
+        {
+          "id": "switch_l_top",
+          "kind": "switch",
+          "side": "left",
+          "x": 0,
+          "z": 2,
+          "name": "左桥开关"
+        },
+        {
+          "id": "board_a",
+          "kind": "board",
+          "x": 3,
+          "z": 0,
+          "name": "砧板 A"
+        },
+        {
+          "id": "table_a",
+          "kind": "table",
+          "x": 5,
+          "z": 2,
+          "name": "备餐台 A"
+        },
+        {
+          "id": "switch_l_bottom",
+          "kind": "switch",
+          "side": "left",
+          "x": 0,
+          "z": 5,
+          "name": "左桥开关"
+        },
+        {
+          "id": "beef",
+          "kind": "source",
+          "food": "beef",
+          "x": 1,
+          "z": 0,
+          "name": "牛肉"
+        },
+        {
+          "id": "rice",
+          "kind": "source",
+          "food": "rice",
+          "x": 8,
+          "z": 0,
+          "name": "生米"
+        },
+        {
+          "id": "mushroom",
+          "kind": "source",
+          "food": "mushroom",
+          "x": 3,
+          "z": 7,
+          "name": "蘑菇"
+        },
+        {
+          "id": "tortilla",
+          "kind": "source",
+          "food": "tortilla",
+          "x": 4,
+          "z": 7,
+          "name": "饼皮"
+        },
+        {
+          "id": "table_b",
+          "kind": "table",
+          "x": 5,
+          "z": 6,
+          "name": "备餐台 B"
+        },
+        {
+          "id": "pot_b",
+          "kind": "pot",
+          "x": 2,
+          "z": 7,
+          "name": "煮饭锅 B"
+        },
+        {
+          "id": "pan_b",
+          "kind": "pan",
+          "x": 9,
+          "z": 2,
+          "name": "煎锅 B"
+        },
+        {
+          "id": "plates",
+          "kind": "plates",
+          "x": 10,
+          "z": 7,
+          "name": "净盘架"
+        },
+        {
+          "id": "sink",
+          "kind": "sink",
+          "x": 12,
+          "z": 1,
+          "name": "洗碗池"
+        },
+        {
+          "id": "switch_r_top",
+          "kind": "switch",
+          "side": "right",
+          "x": 12,
+          "z": 2,
+          "name": "右桥开关"
+        },
+        {
+          "id": "board_b",
+          "kind": "board",
+          "x": 2,
+          "z": 2,
+          "name": "砧板 B"
+        },
+        {
+          "id": "table_c",
+          "kind": "table",
+          "x": 10,
+          "z": 2,
+          "name": "备餐台 C"
+        },
+        {
+          "id": "switch_r_bottom",
+          "kind": "switch",
+          "side": "right",
+          "x": 12,
+          "z": 5,
+          "name": "右桥开关"
+        },
+        {
+          "id": "bin",
+          "kind": "bin",
+          "x": 8,
+          "z": 7,
+          "name": "垃圾桶"
+        },
+        {
+          "id": "table_d",
+          "kind": "table",
+          "x": 12,
+          "z": 0,
+          "name": "备餐台 D"
+        },
+        {
+          "id": "center_a",
+          "kind": "table",
+          "x": 6,
+          "z": 1,
+          "name": "中央台 A"
+        },
+        {
+          "id": "center_b",
+          "kind": "table",
+          "x": 6,
+          "z": 5,
+          "name": "中央台 B"
+        },
+        {
+          "id": "center_c",
+          "kind": "table",
+          "x": 6,
+          "z": 2,
+          "name": "中央台 C"
+        },
+        {
+          "id": "center_d",
+          "kind": "table",
+          "x": 6,
+          "z": 6,
+          "name": "中央台 D"
+        },
+        {
+          "id": "center_e",
+          "kind": "table",
+          "x": 6,
+          "z": 7,
+          "name": "中央台 E"
+        }
+      ]
+    },
+    {
+      "map": "split_service_55",
+      "orders": "orders_fixed8",
+      "task_id": "overcooked-split-service8-v1",
+      "title": "分料出餐厨房",
+      "design_reason": "Mushroom/tortilla supply on lower right, beef/rice on lower left, service on upper right and washing on upper left; ingredient and used-plate routes differ.",
+      "stations": [
+        {
+          "id": "pot_a",
+          "kind": "pot",
+          "x": 1,
+          "z": 0,
+          "name": "煮饭锅 A"
+        },
+        {
+          "id": "pan_a",
+          "kind": "pan",
+          "x": 3,
+          "z": 0,
+          "name": "煎锅 A"
+        },
+        {
+          "id": "serve",
+          "kind": "serve",
+          "x": 12,
+          "z": 1,
+          "name": "出餐口"
+        },
+        {
+          "id": "switch_l_top",
+          "kind": "switch",
+          "side": "left",
+          "x": 0,
+          "z": 2,
+          "name": "左桥开关"
+        },
+        {
+          "id": "board_a",
+          "kind": "board",
+          "x": 2,
+          "z": 2,
+          "name": "砧板 A"
+        },
+        {
+          "id": "table_a",
+          "kind": "table",
+          "x": 5,
+          "z": 2,
+          "name": "备餐台 A"
+        },
+        {
+          "id": "switch_l_bottom",
+          "kind": "switch",
+          "side": "left",
+          "x": 0,
+          "z": 5,
+          "name": "左桥开关"
+        },
+        {
+          "id": "beef",
+          "kind": "source",
+          "food": "beef",
+          "x": 1,
+          "z": 7,
+          "name": "牛肉"
+        },
+        {
+          "id": "rice",
+          "kind": "source",
+          "food": "rice",
+          "x": 2,
+          "z": 7,
+          "name": "生米"
+        },
+        {
+          "id": "mushroom",
+          "kind": "source",
+          "food": "mushroom",
+          "x": 8,
+          "z": 7,
+          "name": "蘑菇"
+        },
+        {
+          "id": "tortilla",
+          "kind": "source",
+          "food": "tortilla",
+          "x": 10,
+          "z": 7,
+          "name": "饼皮"
+        },
+        {
+          "id": "table_b",
+          "kind": "table",
+          "x": 5,
+          "z": 6,
+          "name": "备餐台 B"
+        },
+        {
+          "id": "pot_b",
+          "kind": "pot",
+          "x": 8,
+          "z": 0,
+          "name": "煮饭锅 B"
+        },
+        {
+          "id": "pan_b",
+          "kind": "pan",
+          "x": 10,
+          "z": 0,
+          "name": "煎锅 B"
+        },
+        {
+          "id": "plates",
+          "kind": "plates",
+          "x": 12,
+          "z": 0,
+          "name": "净盘架"
+        },
+        {
+          "id": "sink",
+          "kind": "sink",
+          "x": 0,
+          "z": 1,
+          "name": "洗碗池"
+        },
+        {
+          "id": "switch_r_top",
+          "kind": "switch",
+          "side": "right",
+          "x": 12,
+          "z": 2,
+          "name": "右桥开关"
+        },
+        {
+          "id": "board_b",
+          "kind": "board",
+          "x": 9,
+          "z": 2,
+          "name": "砧板 B"
+        },
+        {
+          "id": "table_c",
+          "kind": "table",
+          "x": 10,
+          "z": 2,
+          "name": "备餐台 C"
+        },
+        {
+          "id": "switch_r_bottom",
+          "kind": "switch",
+          "side": "right",
+          "x": 12,
+          "z": 5,
+          "name": "右桥开关"
+        },
+        {
+          "id": "bin",
+          "kind": "bin",
+          "x": 3,
+          "z": 7,
+          "name": "垃圾桶"
+        },
+        {
+          "id": "table_d",
+          "kind": "table",
+          "x": 4,
+          "z": 7,
+          "name": "备餐台 D"
+        },
+        {
+          "id": "center_a",
+          "kind": "table",
+          "x": 6,
+          "z": 1,
+          "name": "中央台 A"
+        },
+        {
+          "id": "center_b",
+          "kind": "table",
+          "x": 6,
+          "z": 5,
+          "name": "中央台 B"
+        },
+        {
+          "id": "center_c",
+          "kind": "table",
+          "x": 6,
+          "z": 2,
+          "name": "中央台 C"
+        },
+        {
+          "id": "center_d",
+          "kind": "table",
+          "x": 6,
+          "z": 6,
+          "name": "中央台 D"
+        },
+        {
+          "id": "center_e",
+          "kind": "table",
+          "x": 6,
+          "z": 7,
+          "name": "中央台 E"
+        }
+      ]
+    }
+  ]
+}

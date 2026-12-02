@@ -1,0 +1,18 @@
+{
+  "profile_sha256": "24d92df0ccba3049e5735b9ac3439b0863f8b292a2983646146ca12ae4170bb3",
+  "base_profile_sha256": "8a319c5edb18d703e17d6f1f1a5a7ce3ba8b6743417cdfe64fb1fe9f6936a58d",
+  "seen_original_notifications": [
+    "TIP_ELITE",
+    "TIP_HEROES",
+    "TIP_SURVIVAL",
+    "TIP_UPGRADES",
+    "TOWER_ARCHMAGE",
+    "TOWER_ASSASINS_CROSSBOW",
+    "TOWER_DWAARP",
+    "TOWER_MECH",
+    "TOWER_NECROMANCER",
+    "TOWER_TEMPLARS",
+    "TOWER_TOTEM"
+  ],
+  "policy": "Only ordinary prelaunch seen-history; native towers, hero, money, lives and waves unchanged."
+}

@@ -1,0 +1,9 @@
+include LICENSE NOTICE THIRD_PARTY_LICENSES.md README.md pyproject.toml requirements.txt
+recursive-include tasks *.yaml *.json
+recursive-include configs *.yaml *.json
+recursive-include tests *.py
+recursive-include docs *.md *.txt
+recursive-include docker Dockerfile entrypoint.sh README.md games.lock.json
+recursive-include third_party *.py *.md *.json *.patch *.toml LICENSE
+recursive-include scripts *.py
+global-exclude .DS_Store *.pyc

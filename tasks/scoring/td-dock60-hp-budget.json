@@ -1,0 +1,109 @@
+{
+  "task_id": "td-dock60-v2",
+  "source": "games/tower-defense/js/dock60.js",
+  "total_hp": 595720,
+  "total_enemies": 761,
+  "waves": [
+    {
+      "wave": 1,
+      "hp_budget": 780,
+      "enemy_count_including_children": 6
+    },
+    {
+      "wave": 2,
+      "hp_budget": 1323,
+      "enemy_count_including_children": 9
+    },
+    {
+      "wave": 3,
+      "hp_budget": 1016,
+      "enemy_count_including_children": 8
+    },
+    {
+      "wave": 4,
+      "hp_budget": 2232,
+      "enemy_count_including_children": 12
+    },
+    {
+      "wave": 5,
+      "hp_budget": 2895,
+      "enemy_count_including_children": 15
+    },
+    {
+      "wave": 6,
+      "hp_budget": 7074,
+      "enemy_count_including_children": 25
+    },
+    {
+      "wave": 7,
+      "hp_budget": 2412,
+      "enemy_count_including_children": 12
+    },
+    {
+      "wave": 8,
+      "hp_budget": 10780,
+      "enemy_count_including_children": 28
+    },
+    {
+      "wave": 9,
+      "hp_budget": 7260,
+      "enemy_count_including_children": 24
+    },
+    {
+      "wave": 10,
+      "hp_budget": 34492,
+      "enemy_count_including_children": 25
+    },
+    {
+      "wave": 11,
+      "hp_budget": 5400,
+      "enemy_count_including_children": 18
+    },
+    {
+      "wave": 12,
+      "hp_budget": 22690,
+      "enemy_count_including_children": 40
+    },
+    {
+      "wave": 13,
+      "hp_budget": 13864,
+      "enemy_count_including_children": 32
+    },
+    {
+      "wave": 14,
+      "hp_budget": 35516,
+      "enemy_count_including_children": 56
+    },
+    {
+      "wave": 15,
+      "hp_budget": 41020,
+      "enemy_count_including_children": 56
+    },
+    {
+      "wave": 16,
+      "hp_budget": 36432,
+      "enemy_count_including_children": 56
+    },
+    {
+      "wave": 17,
+      "hp_budget": 54848,
+      "enemy_count_including_children": 64
+    },
+    {
+      "wave": 18,
+      "hp_budget": 71842,
+      "enemy_count_including_children": 82
+    },
+    {
+      "wave": 19,
+      "hp_budget": 79400,
+      "enemy_count_including_children": 80
+    },
+    {
+      "wave": 20,
+      "hp_budget": 164444,
+      "enemy_count_including_children": 113
+    }
+  ],
+  "source_sha256": "adccfeeadf5e3fe9a08b18071434d2a27bf68ffd3836f0a9e38ceeeeccab9e40"
+}

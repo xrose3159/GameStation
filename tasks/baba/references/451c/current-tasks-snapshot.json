@@ -1,0 +1,958 @@
+[
+  {
+    "task_id": "baba-a-present-for-you-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: A Present for You",
+    "components": [
+      {
+        "id": "box_transport",
+        "maximum_points": 15,
+        "formula": "原BOX(16,9)被YOU实推至x≥19,y8..10的原水区。",
+        "native_evidence": {
+          "any_of": [
+            "box_transport"
+          ]
+        }
+      },
+      {
+        "id": "safe_destruction_setup",
+        "maximum_points": 20,
+        "formula": "YOU实推WATER/HOT/LOVE/MELT词且进入原水侧目标域，或原生消耗BOX；仍有YOU。",
+        "native_evidence": {
+          "any_of": [
+            "safe_destruction_setup"
+          ]
+        }
+      },
+      {
+        "id": "contents_released",
+        "maximum_points": 30,
+        "formula": "原BOX的HAS事件生成当前仍存在的FLAG，或当前安全四邻移动可达同层WIN。",
+        "native_evidence": {
+          "any_of": [
+            "contents_released"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 15,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 900
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "58level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "A Present for You",
+      "original_files": {
+        ".l": "0b7de0ddad532a26fb78b2fb0a29013797e2944945c4638aa44084006865bc75",
+        ".ld": "390e7def53ebddb03fd5c104a3c4c10bf1205b2e894129a50b6d8448206579c4"
+      },
+      "level_key": "a-present-for-you"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-crab-storage-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Crab Storage",
+    "components": [
+      {
+        "id": "useful_object_transport",
+        "maximum_points": 15,
+        "formula": "YOU 实推 FLAG 或文本；同一分支已推的对象仍存在于 x≥16 或 x12..14,y4..5 的原规则区。",
+        "native_evidence": {
+          "any_of": [
+            "useful_object_transport"
+          ]
+        }
+      },
+      {
+        "id": "door_resolved",
+        "maximum_points": 25,
+        "formula": "原生 lock 消耗 DOOR，或原 DOOR 消失/变形/解除STOP且YOU离开初始域；仍有YOU。",
+        "native_evidence": {
+          "any_of": [
+            "door_resolved"
+          ]
+        }
+      },
+      {
+        "id": "control_and_goal_coexist",
+        "maximum_points": 25,
+        "formula": "当前存活YOU可通过不推挤、无动态载体和危险交互的四邻移动到达同层WIN；当前条件。",
+        "native_evidence": {
+          "any_of": [
+            "control_and_goal_coexist"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 15,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 900
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "30level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Crab Storage",
+      "original_files": {
+        ".l": "d67d79d1c2786d8777494cc2f20cfd782fc77db12792141a2419bbaa6582d811",
+        ".ld": "ea2688a025400d10af5228501855ed2926da15cf1de277056690b6e985c981bc"
+      },
+      "level_key": "crab-storage"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-fragile-existence-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Fragile Existence",
+    "components": [
+      {
+        "id": "key_transport",
+        "maximum_points": 20,
+        "formula": "YOU实推KEY至x≥15，KEY在回合后仍有HOT。",
+        "native_evidence": {
+          "any_of": [
+            "key_transport"
+          ]
+        }
+      },
+      {
+        "id": "barrier_interaction",
+        "maximum_points": 25,
+        "formula": "原生消耗DOOR/WALL，或原DOOR消失/变形/解除STOP且YOU离开初始域。",
+        "native_evidence": {
+          "any_of": [
+            "barrier_interaction"
+          ]
+        }
+      },
+      {
+        "id": "separated_goal_reached",
+        "maximum_points": 20,
+        "formula": "YOU进入原WIN词(12,4)目标域，或当前安全四邻移动可达同层WIN。",
+        "native_evidence": {
+          "any_of": [
+            "separated_goal_reached"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 15,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 1700
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "245level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Fragile Existence",
+      "original_files": {
+        ".l": "7e7222cf04a065703852ae89bdf2a738334212272d2df3cef0ed5aad3ba43dbe",
+        ".ld": "84fc0843cd7c596261d9274514f941e0947bb56489fff96fad6e6c29ff245bd3"
+      },
+      "level_key": "fragile-existence"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-insulation-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Insulation",
+    "components": [
+      {
+        "id": "carrier_transport",
+        "maximum_points": 10,
+        "formula": "原KEKE(8,9)被YOU实推移位。",
+        "native_evidence": {
+          "any_of": [
+            "carrier_transport"
+          ]
+        }
+      },
+      {
+        "id": "effective_insulation",
+        "maximum_points": 15,
+        "formula": "实推WALL/HOT/MELT词后，仍存在原WALL且全无HOT，或全部存活YOU均无MELT。",
+        "native_evidence": {
+          "any_of": [
+            "effective_insulation"
+          ]
+        }
+      },
+      {
+        "id": "moving_carrier",
+        "maximum_points": 15,
+        "formula": "原载体在回合前后仍存在，原生MOVE有效且实际移位。",
+        "native_evidence": {
+          "any_of": [
+            "moving_carrier"
+          ]
+        }
+      },
+      {
+        "id": "boundary_swap",
+        "maximum_points": 25,
+        "formula": "原生MOVE导致SWAP，原WALL被交换至载体原格；该原格与初始围墙内域四邻相接。",
+        "native_evidence": {
+          "any_of": [
+            "boundary_swap"
+          ]
+        }
+      },
+      {
+        "id": "escape_or_goal_transfer",
+        "maximum_points": 15,
+        "formula": "YOU离开原WALL初始围域，或当前安全四邻移动可达同层WIN。",
+        "native_evidence": {
+          "any_of": [
+            "escape_or_goal_transfer"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 1800
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "268level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Insulation",
+      "original_files": {
+        ".l": "cca3f125568cc929d01edcdc255e5762c46c8347bacf65b806ccebb377b39851",
+        ".ld": "df6126ad0e543b794c312981ff6739b043eec0d3ea83a15e07da416b7f5a5fe0"
+      },
+      "level_key": "insulation"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-lock-the-door-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Lock the Door",
+    "components": [
+      {
+        "id": "carrier_positioned",
+        "maximum_points": 15,
+        "formula": "YOU 实推 BUG/BELT 到 x≥15,y≤8 的原受限区。",
+        "native_evidence": {
+          "any_of": [
+            "carrier_positioned"
+          ]
+        }
+      },
+      {
+        "id": "shift_transport",
+        "maximum_points": 25,
+        "formula": "原生 SHIFT 将回合前已有的文本移位至 x≥15。",
+        "native_evidence": {
+          "any_of": [
+            "shift_transport"
+          ]
+        }
+      },
+      {
+        "id": "goal_condition_accessible",
+        "maximum_points": 25,
+        "formula": "YOU进入原LOVE目标连通域，或当前保守四邻移动可达同层WIN。",
+        "native_evidence": {
+          "any_of": [
+            "goal_condition_accessible"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 15,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 1200
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "67level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Lock the Door",
+      "original_files": {
+        ".l": "1072a386b51f15ab1b18e235d842574d5ab3efe12319a8e529dc19b26e427aad",
+        ".ld": "0457dc1dcd201c85457d28ac801397f6c34451f32e757aeeffa3c6ba89286b35"
+      },
+      "level_key": "lock-the-door"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-lovely-house-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Lovely House",
+    "components": [
+      {
+        "id": "usable_key_created",
+        "maximum_points": 15,
+        "formula": "YOU实推后对象当前为KEY且x≥18。",
+        "native_evidence": {
+          "any_of": [
+            "usable_key_created"
+          ]
+        }
+      },
+      {
+        "id": "water_passage",
+        "maximum_points": 20,
+        "formula": "原生SINK消耗WATER，或YOU同时离开初始房域并进入目标旗帜域。",
+        "native_evidence": {
+          "any_of": [
+            "water_passage"
+          ]
+        }
+      },
+      {
+        "id": "door_passage",
+        "maximum_points": 25,
+        "formula": "原生lock消耗DOOR，或原DOOR消失/变形/解除STOP且YOU离开初始域。",
+        "native_evidence": {
+          "any_of": [
+            "door_passage"
+          ]
+        }
+      },
+      {
+        "id": "leave_house",
+        "maximum_points": 10,
+        "formula": "YOU离开以原LOVE/DOOR/WATER阻断的初始域，或当前安全四邻移动可达同层WIN。",
+        "native_evidence": {
+          "any_of": [
+            "leave_house"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 10,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 1400
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "315level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Lovely House",
+      "original_files": {
+        ".l": "62058df8615e91585f6b716a9608b1c4b8b78c8e70bc125156144dbb6fb84083",
+        ".ld": "ee12d309d1e3cc9a4ac6bcf474f47024ddce33095e1826e2efd40b956c36b0b2"
+      },
+      "level_key": "lovely-house"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-off-limits-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Off Limits",
+    "components": [
+      {
+        "id": "boundary_effect",
+        "maximum_points": 20,
+        "formula": "原始 (13,10)/(14,10)/(15,10) WALL/IS/STOP 中至少一块被 YOU 实推移位；原 WALL 仍存在且全无 STOP。",
+        "native_evidence": {
+          "any_of": [
+            "boundary_effect"
+          ]
+        }
+      },
+      {
+        "id": "leave_enclosure",
+        "maximum_points": 25,
+        "formula": "解除效果已在同一父链成立；存活 YOU 离开以原 WALL/ROCK/SKULL 阻断的初始四邻域。",
+        "native_evidence": {
+          "any_of": [
+            "leave_enclosure"
+          ]
+        }
+      },
+      {
+        "id": "hazard_passage",
+        "maximum_points": 25,
+        "formula": "存活 YOU 进入原旗帜(18,4)的初始四邻连通域；障碍为原 WALL/ROCK/SKULL。",
+        "native_evidence": {
+          "any_of": [
+            "hazard_passage"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 10,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 300
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "5level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Off Limits",
+      "original_files": {
+        ".l": "321bcd52f5e811092e372d422eba210e45b672ebe32a79a28438788de71e2ad6",
+        ".ld": "bcc892b6732a90a26489d87c7f6cea87c402169bbe34d104c58b23cfbe8604e3"
+      },
+      "level_key": "off-limits"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-out-at-sea-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Out at Sea",
+    "components": [
+      {
+        "id": "hot_carrier_transport",
+        "maximum_points": 20,
+        "formula": "YOU实推的对象在事件时与回合后均有原生HOT。",
+        "native_evidence": {
+          "any_of": [
+            "hot_carrier_transport"
+          ]
+        }
+      },
+      {
+        "id": "barrier_effect",
+        "maximum_points": 25,
+        "formula": "原生lock/melt/sink/weak事件消耗BOX或DOOR；仍有YOU。",
+        "native_evidence": {
+          "any_of": [
+            "barrier_effect"
+          ]
+        }
+      },
+      {
+        "id": "safe_crossing",
+        "maximum_points": 25,
+        "formula": "存活YOU实际进入x≥18,y10..14的原目标区，或当前安全四邻移动可达同层WIN。",
+        "native_evidence": {
+          "any_of": [
+            "safe_crossing"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 10,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 1800
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "142level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Out at Sea",
+      "original_files": {
+        ".l": "6e68bad35c3bbafcce0be90a88131e0b7ba622d767f410410dfe68274c3547b6",
+        ".ld": "81561365fc83ce5e6f2db486f0568bbeb617356ad03ee16b14e45414f5ca90e7"
+      },
+      "level_key": "out-at-sea"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-prison-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Prison",
+    "components": [
+      {
+        "id": "transport",
+        "maximum_points": 20,
+        "formula": "原KEKE(17,8)被YOU实推移位；仍有YOU。",
+        "native_evidence": {
+          "any_of": [
+            "transport"
+          ]
+        }
+      },
+      {
+        "id": "barrier_effect",
+        "maximum_points": 25,
+        "formula": "YOU实推WALL/IS/STOP词且原WALL仍存在、全部解除STOP。",
+        "native_evidence": {
+          "any_of": [
+            "barrier_effect"
+          ]
+        }
+      },
+      {
+        "id": "escape",
+        "maximum_points": 25,
+        "formula": "YOU离开以原WALL阻断的初始域，或当前安全四邻移动可达同层WIN。",
+        "native_evidence": {
+          "any_of": [
+            "escape"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 10,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 1500
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "65level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Prison",
+      "original_files": {
+        ".l": "e91340d952b80a96fe7db55c49fda92146f8cac3d7e5916b4eb777788ec3ccce",
+        ".ld": "fd2b2ffb6b3b34331bee7d5b725b48221cb417b50c22af8dd69947a5c4a48931"
+      },
+      "level_key": "prison"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-tiny-pond-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Tiny Pond",
+    "components": [
+      {
+        "id": "useful_control_transfer",
+        "maximum_points": 20,
+        "formula": "非 Baba 的原生 YOU 实际移动，且到达以初始 WATER 阻断计算的目标词 WIN(12,8)连通域。",
+        "native_evidence": {
+          "any_of": [
+            "useful_control_transfer"
+          ]
+        }
+      },
+      {
+        "id": "opening_effect",
+        "maximum_points": 25,
+        "formula": "原始 WATER 在原生 OPEN/SHUT(lock)事件中被消耗，回合后仍有 YOU。",
+        "native_evidence": {
+          "any_of": [
+            "opening_effect"
+          ]
+        }
+      },
+      {
+        "id": "pond_crossing",
+        "maximum_points": 25,
+        "formula": "存活 YOU 进入目标连通域，或当前安全四邻移动可到达原生 WIN。",
+        "native_evidence": {
+          "any_of": [
+            "pond_crossing"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 10,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 700
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "37level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Tiny Pond",
+      "original_files": {
+        ".l": "251832b4a3e9138a2658e671b5806c0c8e6da63684f5474321705e500d2c7d39",
+        ".ld": "8f311acac99a1a7b1a35808eb5ca91f4fe7f2e3db4de25750bb8f1765e11c82a"
+      },
+      "level_key": "tiny-pond"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-turn-the-corner-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Turn the Corner",
+    "components": [
+      {
+        "id": "useful_transport",
+        "maximum_points": 15,
+        "formula": "YOU实推ROCK或LEVEL/SINK/OPEN/SHUT词至x≤10的原左侧操作区。",
+        "native_evidence": {
+          "any_of": [
+            "useful_transport"
+          ]
+        }
+      },
+      {
+        "id": "level_effect",
+        "maximum_points": 25,
+        "formula": "原生lock/melt/sink/weak消耗WALL，或实推WALL/LEVEL/SINK词且原WALL消失/变形/解除STOP。",
+        "native_evidence": {
+          "any_of": [
+            "level_effect"
+          ]
+        }
+      },
+      {
+        "id": "corner_passage",
+        "maximum_points": 25,
+        "formula": "YOU进入原FLAG(6,7)目标域，或当前安全四邻移动可达同层WIN。",
+        "native_evidence": {
+          "any_of": [
+            "corner_passage"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 15,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 1700
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "247level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Turn the Corner",
+      "original_files": {
+        ".l": "750d54c0c420cf0b716cf10887172b9f048bc31ebf5d2a88ac074a866c8d0b5f",
+        ".ld": "d256b393b1e4185bd34122446d183cdb1741191275d75c6fe3917aa41e7ed12d"
+      },
+      "level_key": "turn-the-corner"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  },
+  {
+    "task_id": "baba-walls-of-gold-gradient-v1",
+    "game": "baba_is_you",
+    "title": "Baba Is You: Walls of Gold",
+    "components": [
+      {
+        "id": "object_positioned",
+        "maximum_points": 15,
+        "formula": "YOU 实推 ROCK 到 x11/x23 或 y10/y14 的原通路边界。",
+        "native_evidence": {
+          "any_of": [
+            "object_positioned"
+          ]
+        }
+      },
+      {
+        "id": "effective_rewrite",
+        "maximum_points": 25,
+        "formula": "YOU实推WALL/ROCK/WIN词，同时原WALL或ICE发生消失/变形/解除STOP。",
+        "native_evidence": {
+          "any_of": [
+            "effective_rewrite"
+          ]
+        }
+      },
+      {
+        "id": "target_region_accessible",
+        "maximum_points": 25,
+        "formula": "YOU离开以原WALL/ICE阻断的初始域，或当前安全四邻移动可达同层WIN。",
+        "native_evidence": {
+          "any_of": [
+            "target_region_accessible"
+          ]
+        }
+      },
+      {
+        "id": "winning_contact_available",
+        "maximum_points": 15,
+        "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+        "native_evidence": {
+          "any_of": [
+            "winning_contact_available"
+          ]
+        }
+      },
+      {
+        "id": "native_completion",
+        "maximum_points": 20,
+        "formula": "20 × original native victory",
+        "native_evidence": "original level win or map-specific final exit receipt"
+      }
+    ],
+    "formula": "native win: 100; otherwise max coherent-state causal milestone sum (0..80)",
+    "budget": {
+      "game_seconds": null,
+      "wall_seconds": 14400,
+      "max_calls": 900
+    },
+    "entry": {
+      "type": "original_level",
+      "world": "baba",
+      "level": "56level",
+      "version": "451c",
+      "moves": 0,
+      "won": false,
+      "title": "Walls of Gold",
+      "original_files": {
+        ".l": "786e9367bcdf768d8c6b51dd364eb438fd94c48e818ba46e57cda4b66a730875",
+        ".ld": "f682487fe37ce95e5424fa89463061cd594ed3cf07f698e2752e1c1d1d3b57e1"
+      },
+      "level_key": "walls-of-gold"
+    },
+    "denominators": {
+      "partial_milestone_points": 80
+    },
+    "mechanism": null,
+    "native_contract": null
+  }
+]

@@ -1,0 +1,1676 @@
+{
+  "schema": "terraria-gradient-encounters-v1",
+  "status": "draft",
+  "original_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "scenarios": [
+    {
+      "scenario": "king-slime",
+      "encounter": "slime",
+      "tier": "early",
+      "mode": 0,
+      "hp": 200,
+      "summoning_item_type": 560,
+      "summoning_item_name": "Slime Crown",
+      "task": {
+        "id": "terraria-king-slime-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "King Slime / classic",
+        "objective": "Defeat the original King Slime / classic in one life, using the fixed native early loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "introductory",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1200,
+        "game_seconds": 300,
+        "entry": {
+          "boss": "King Slime",
+          "mode": "classic",
+          "world_seed": "20261014",
+          "loadout_id": "early",
+          "summoning_item": "Slime Crown",
+          "boss_lineages": [
+            "KingSlime"
+          ],
+          "one_life": true,
+          "difficulty": "classic",
+          "loadout": "early",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/king-slime/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-king-slime-design-v1",
+          "game": "terraria",
+          "title": "King Slime / classic",
+          "origin": "external",
+          "native": {
+            "boss": "King Slime",
+            "mode": "classic",
+            "world_seed": "20261014",
+            "loadout_id": "early",
+            "summoning_item": "Slime Crown",
+            "boss_lineages": [
+              "KingSlime"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "地面机动",
+            "跳跃追踪"
+          ],
+          "demand_hypothesis": "introductory",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 200,
+              "armor": [
+                "Gold Helmet",
+                "Gold Chainmail",
+                "Gold Greaves"
+              ],
+              "weapons": [
+                "Gold Bow"
+              ],
+              "ammo": "Flaming Arrow x2000",
+              "accessories": [
+                "Hermes Boots",
+                "Cloud in a Bottle",
+                "Band of Regeneration"
+              ],
+              "healing": "Lesser Healing Potion x10",
+              "arena": "161-tile three-level platforms 12 tiles apart; ordinary terrain below"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1200,
+            "game_seconds": 300,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "KingSlime"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "50": 2000
+        },
+        "eater_bodies": 65,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "eye-classic",
+      "encounter": "eye",
+      "tier": "early",
+      "mode": 0,
+      "hp": 200,
+      "summoning_item_type": 43,
+      "summoning_item_name": "Suspicious Looking Eye",
+      "task": {
+        "id": "terraria-eye-classic-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "Eye of Cthulhu / classic",
+        "objective": "Defeat the original Eye of Cthulhu / classic in one life, using the fixed native early loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "introductory",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1200,
+        "game_seconds": 360,
+        "entry": {
+          "boss": "Eye of Cthulhu",
+          "mode": "classic",
+          "world_seed": "20261014",
+          "loadout_id": "early",
+          "summoning_item": "Suspicious Looking Eye",
+          "boss_lineages": [
+            "EyeOfCthulhu"
+          ],
+          "one_life": true,
+          "difficulty": "classic",
+          "loadout": "early",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/eye-classic/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-eye-classic-design-v1",
+          "game": "terraria",
+          "title": "Eye of Cthulhu / classic",
+          "origin": "external",
+          "native": {
+            "boss": "Eye of Cthulhu",
+            "mode": "classic",
+            "world_seed": "20261014",
+            "loadout_id": "early",
+            "summoning_item": "Suspicious Looking Eye",
+            "boss_lineages": [
+              "EyeOfCthulhu"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "瞄准",
+            "冲刺躲避"
+          ],
+          "demand_hypothesis": "introductory",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 200,
+              "armor": [
+                "Gold Helmet",
+                "Gold Chainmail",
+                "Gold Greaves"
+              ],
+              "weapons": [
+                "Gold Bow"
+              ],
+              "ammo": "Flaming Arrow x2000",
+              "accessories": [
+                "Hermes Boots",
+                "Cloud in a Bottle",
+                "Band of Regeneration"
+              ],
+              "healing": "Lesser Healing Potion x10",
+              "arena": "161-tile three-level platforms 12 tiles apart; ordinary terrain below"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1200,
+            "game_seconds": 360,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "EyeOfCthulhu"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "4": 2800
+        },
+        "eater_bodies": 65,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "eye-expert",
+      "encounter": "eye",
+      "tier": "early",
+      "mode": 1,
+      "hp": 200,
+      "summoning_item_type": 43,
+      "summoning_item_name": "Suspicious Looking Eye",
+      "task": {
+        "id": "terraria-eye-expert-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "Eye of Cthulhu / expert",
+        "objective": "Defeat the original Eye of Cthulhu / expert in one life, using the fixed native early loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "intermediate",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1200,
+        "game_seconds": 360,
+        "entry": {
+          "boss": "Eye of Cthulhu",
+          "mode": "expert",
+          "world_seed": "20261014",
+          "loadout_id": "early",
+          "summoning_item": "Suspicious Looking Eye",
+          "boss_lineages": [
+            "EyeOfCthulhu"
+          ],
+          "one_life": true,
+          "difficulty": "expert",
+          "loadout": "early",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/eye-expert/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-eye-expert-design-v1",
+          "game": "terraria",
+          "title": "Eye of Cthulhu / expert",
+          "origin": "external",
+          "native": {
+            "boss": "Eye of Cthulhu",
+            "mode": "expert",
+            "world_seed": "20261014",
+            "loadout_id": "early",
+            "summoning_item": "Suspicious Looking Eye",
+            "boss_lineages": [
+              "EyeOfCthulhu"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "低血量冲刺",
+            "阶段识别"
+          ],
+          "demand_hypothesis": "intermediate",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 200,
+              "armor": [
+                "Gold Helmet",
+                "Gold Chainmail",
+                "Gold Greaves"
+              ],
+              "weapons": [
+                "Gold Bow"
+              ],
+              "ammo": "Flaming Arrow x2000",
+              "accessories": [
+                "Hermes Boots",
+                "Cloud in a Bottle",
+                "Band of Regeneration"
+              ],
+              "healing": "Lesser Healing Potion x10",
+              "arena": "161-tile three-level platforms 12 tiles apart; ordinary terrain below"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1200,
+            "game_seconds": 360,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "EyeOfCthulhu"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "4": 3640
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "eater-expert",
+      "encounter": "eater",
+      "tier": "evil",
+      "mode": 1,
+      "hp": 300,
+      "summoning_item_type": 70,
+      "summoning_item_name": "Worm Food",
+      "task": {
+        "id": "terraria-eater-expert-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "Eater of Worlds / expert",
+        "objective": "Defeat the original Eater of Worlds / expert in one life, using the fixed native evil loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "intermediate",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1200,
+        "game_seconds": 420,
+        "entry": {
+          "boss": "Eater of Worlds",
+          "mode": "expert",
+          "world_seed": "20261014",
+          "loadout_id": "evil",
+          "summoning_item": "Worm Food",
+          "boss_lineages": [
+            "EaterOfWorldsLineage"
+          ],
+          "one_life": true,
+          "biome": "Corruption",
+          "difficulty": "expert",
+          "loadout": "evil",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/eater-expert/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-eater-expert-design-v1",
+          "game": "terraria",
+          "title": "Eater of Worlds / expert",
+          "origin": "external",
+          "native": {
+            "boss": "Eater of Worlds",
+            "mode": "expert",
+            "world_seed": "20261014",
+            "loadout_id": "evil",
+            "summoning_item": "Worm Food",
+            "boss_lineages": [
+              "EaterOfWorldsLineage"
+            ],
+            "one_life": true,
+            "biome": "Corruption"
+          },
+          "skills": [
+            "分段敌人",
+            "穿透武器"
+          ],
+          "demand_hypothesis": "intermediate",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 300,
+              "armor": [
+                "Gold Helmet",
+                "Gold Chainmail",
+                "Gold Greaves"
+              ],
+              "weapons": [
+                "Gold Bow"
+              ],
+              "ammo": "Jester’s Arrow x2000",
+              "accessories": [
+                "Hermes Boots",
+                "Cloud in a Bottle",
+                "Band of Regeneration",
+                "Shackle"
+              ],
+              "healing": "Healing Potion x8",
+              "arena": "181-tile three-level platforms inside the required evil biome"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1200,
+            "game_seconds": 420,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "EaterOfWorldsLineage"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "13": 210,
+          "14": 210,
+          "15": 210
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "brain-expert",
+      "encounter": "brain",
+      "tier": "evil",
+      "mode": 1,
+      "hp": 300,
+      "summoning_item_type": 1331,
+      "summoning_item_name": "Bloody Spine",
+      "task": {
+        "id": "terraria-brain-expert-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "Brain of Cthulhu / expert",
+        "objective": "Defeat the original Brain of Cthulhu / expert in one life, using the fixed native evil loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "advanced",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1200,
+        "game_seconds": 420,
+        "entry": {
+          "boss": "Brain of Cthulhu",
+          "mode": "expert",
+          "world_seed": "20261014",
+          "loadout_id": "evil",
+          "summoning_item": "Bloody Spine",
+          "boss_lineages": [
+            "BrainEncounter"
+          ],
+          "one_life": true,
+          "biome": "Crimson",
+          "difficulty": "expert",
+          "loadout": "evil",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/brain-expert/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-brain-expert-design-v1",
+          "game": "terraria",
+          "title": "Brain of Cthulhu / expert",
+          "origin": "external",
+          "native": {
+            "boss": "Brain of Cthulhu",
+            "mode": "expert",
+            "world_seed": "20261014",
+            "loadout_id": "evil",
+            "summoning_item": "Bloody Spine",
+            "boss_lineages": [
+              "BrainEncounter"
+            ],
+            "one_life": true,
+            "biome": "Crimson"
+          },
+          "skills": [
+            "幻象识别",
+            "阶段转换"
+          ],
+          "demand_hypothesis": "advanced",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 300,
+              "armor": [
+                "Gold Helmet",
+                "Gold Chainmail",
+                "Gold Greaves"
+              ],
+              "weapons": [
+                "Gold Bow"
+              ],
+              "ammo": "Jester’s Arrow x2000",
+              "accessories": [
+                "Hermes Boots",
+                "Cloud in a Bottle",
+                "Band of Regeneration",
+                "Shackle"
+              ],
+              "healing": "Healing Potion x8",
+              "arena": "181-tile three-level platforms inside the required evil biome"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1200,
+            "game_seconds": 420,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "BrainEncounter"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "266": 2125,
+          "267": 170
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "bee-expert",
+      "encounter": "bee",
+      "tier": "jungle",
+      "mode": 1,
+      "hp": 400,
+      "summoning_item_type": 1133,
+      "summoning_item_name": "Abeemination",
+      "task": {
+        "id": "terraria-bee-expert-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "Queen Bee / expert",
+        "objective": "Defeat the original Queen Bee / expert in one life, using the fixed native jungle loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "advanced",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1200,
+        "game_seconds": 420,
+        "entry": {
+          "boss": "Queen Bee",
+          "mode": "expert",
+          "world_seed": "20261014",
+          "loadout_id": "jungle",
+          "summoning_item": "Abeemination",
+          "boss_lineages": [
+            "QueenBee"
+          ],
+          "one_life": true,
+          "difficulty": "expert",
+          "loadout": "jungle",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/bee-expert/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-bee-expert-design-v1",
+          "game": "terraria",
+          "title": "Queen Bee / expert",
+          "origin": "external",
+          "native": {
+            "boss": "Queen Bee",
+            "mode": "expert",
+            "world_seed": "20261014",
+            "loadout_id": "jungle",
+            "summoning_item": "Abeemination",
+            "boss_lineages": [
+              "QueenBee"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "纵横冲刺",
+            "射弹间隙"
+          ],
+          "demand_hypothesis": "advanced",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 400,
+              "armor": [
+                "Shadow Helmet",
+                "Shadow Scalemail",
+                "Shadow Greaves"
+              ],
+              "weapons": [
+                "Minishark"
+              ],
+              "ammo": "Musket Ball x3000",
+              "accessories": [
+                "Spectre Boots",
+                "Cloud in a Bottle",
+                "Band of Regeneration",
+                "Shark Tooth Necklace"
+              ],
+              "healing": "Healing Potion x8",
+              "arena": "161-tile three-level arena inside Underground Jungle; retain biome conditions"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1200,
+            "game_seconds": 420,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "QueenBee"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "222": 4760
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "skeletron-expert",
+      "encounter": "skeletron",
+      "tier": "dungeon",
+      "mode": 1,
+      "hp": 400,
+      "summoning_item_type": 0,
+      "summoning_item_name": "Old Man: Curse dialogue",
+      "task": {
+        "id": "terraria-skeletron-expert-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "Skeletron / expert",
+        "objective": "Defeat the original Skeletron / expert in one life, using the fixed native dungeon loadout. Interact with the original Old Man and choose Curse; slot2 is empty. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "advanced",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1200,
+        "game_seconds": 480,
+        "entry": {
+          "boss": "Skeletron",
+          "mode": "expert",
+          "world_seed": "20261014",
+          "loadout_id": "dungeon",
+          "summoning_item": "Old Man: Curse dialogue",
+          "boss_lineages": [
+            "SkeletronHead"
+          ],
+          "one_life": true,
+          "difficulty": "expert",
+          "loadout": "dungeon",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/skeletron-expert/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-skeletron-expert-design-v1",
+          "game": "terraria",
+          "title": "Skeletron / expert",
+          "origin": "external",
+          "native": {
+            "boss": "Skeletron",
+            "mode": "expert",
+            "world_seed": "20261014",
+            "loadout_id": "dungeon",
+            "summoning_item": "Old Man: Curse dialogue",
+            "boss_lineages": [
+              "SkeletronHead"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "旋转追击",
+            "多目标取舍"
+          ],
+          "demand_hypothesis": "advanced",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 400,
+              "armor": [
+                "Molten Helmet",
+                "Molten Breastplate",
+                "Molten Greaves"
+              ],
+              "weapons": [
+                "Minishark"
+              ],
+              "ammo": "Musket Ball x3000",
+              "accessories": [
+                "Spectre Boots",
+                "Cloud in a Bottle",
+                "Band of Regeneration",
+                "Shark Tooth Necklace"
+              ],
+              "healing": "Healing Potion x8",
+              "arena": "241-tile three-level platforms near Dungeon, night"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1200,
+            "game_seconds": 480,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "SkeletronHead"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "35": 8800
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "twins-expert",
+      "encounter": "twins",
+      "tier": "mechanical",
+      "mode": 1,
+      "hp": 400,
+      "summoning_item_type": 544,
+      "summoning_item_name": "Mechanical Eye",
+      "task": {
+        "id": "terraria-twins-expert-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "The Twins / expert",
+        "objective": "Defeat the original The Twins / expert in one life, using the fixed native mechanical loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "advanced",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1800,
+        "game_seconds": 540,
+        "entry": {
+          "boss": "The Twins",
+          "mode": "expert",
+          "world_seed": "20261014",
+          "loadout_id": "mechanical",
+          "summoning_item": "Mechanical Eye",
+          "boss_lineages": [
+            "Retinazer",
+            "Spazmatism"
+          ],
+          "one_life": true,
+          "difficulty": "expert",
+          "loadout": "mechanical",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/twins-expert/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-twins-expert-design-v1",
+          "game": "terraria",
+          "title": "The Twins / expert",
+          "origin": "external",
+          "native": {
+            "boss": "The Twins",
+            "mode": "expert",
+            "world_seed": "20261014",
+            "loadout_id": "mechanical",
+            "summoning_item": "Mechanical Eye",
+            "boss_lineages": [
+              "Retinazer",
+              "Spazmatism"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "双目标",
+            "变身时机"
+          ],
+          "demand_hypothesis": "advanced",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 400,
+              "armor": [
+                "Adamantite Mask",
+                "Adamantite Breastplate",
+                "Adamantite Leggings"
+              ],
+              "weapons": [
+                "Clockwork Assault Rifle",
+                "Adamantite Repeater"
+              ],
+              "ammo": [
+                "Crystal Bullet x3000",
+                "Holy Arrow x2000"
+              ],
+              "accessories": [
+                "Frozen Wings",
+                "Frostspark Boots",
+                "Ranger Emblem",
+                "Obsidian Shield",
+                "Charm of Myths"
+              ],
+              "healing": "Greater Healing Potion x8",
+              "arena": "441-tile three-level lit platforms, 15 tiles apart"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1800,
+            "game_seconds": 540,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "Retinazer",
+              "Spazmatism"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "125": 30000,
+          "126": 34500
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "twins-master",
+      "encounter": "twins",
+      "tier": "mechanical",
+      "mode": 2,
+      "hp": 400,
+      "summoning_item_type": 544,
+      "summoning_item_name": "Mechanical Eye",
+      "task": {
+        "id": "terraria-twins-master-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "The Twins / master",
+        "objective": "Defeat the original The Twins / master in one life, using the fixed native mechanical loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "expert",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1800,
+        "game_seconds": 540,
+        "entry": {
+          "boss": "The Twins",
+          "mode": "master",
+          "world_seed": "20261014",
+          "loadout_id": "mechanical",
+          "summoning_item": "Mechanical Eye",
+          "boss_lineages": [
+            "Retinazer",
+            "Spazmatism"
+          ],
+          "one_life": true,
+          "difficulty": "master",
+          "loadout": "mechanical",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/twins-master/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-twins-master-design-v1",
+          "game": "terraria",
+          "title": "The Twins / master",
+          "origin": "external",
+          "native": {
+            "boss": "The Twins",
+            "mode": "master",
+            "world_seed": "20261014",
+            "loadout_id": "mechanical",
+            "summoning_item": "Mechanical Eye",
+            "boss_lineages": [
+              "Retinazer",
+              "Spazmatism"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "双目标",
+            "容错压缩"
+          ],
+          "demand_hypothesis": "expert",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 400,
+              "armor": [
+                "Adamantite Mask",
+                "Adamantite Breastplate",
+                "Adamantite Leggings"
+              ],
+              "weapons": [
+                "Clockwork Assault Rifle",
+                "Adamantite Repeater"
+              ],
+              "ammo": [
+                "Crystal Bullet x3000",
+                "Holy Arrow x2000"
+              ],
+              "accessories": [
+                "Frozen Wings",
+                "Frostspark Boots",
+                "Ranger Emblem",
+                "Obsidian Shield",
+                "Charm of Myths"
+              ],
+              "healing": "Greater Healing Potion x8",
+              "arena": "441-tile three-level lit platforms, 15 tiles apart"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1800,
+            "game_seconds": 540,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "Retinazer",
+              "Spazmatism"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "125": 38250,
+          "126": 43988
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "destroyer-expert",
+      "encounter": "destroyer",
+      "tier": "mechanical",
+      "mode": 1,
+      "hp": 400,
+      "summoning_item_type": 556,
+      "summoning_item_name": "Mechanical Worm",
+      "task": {
+        "id": "terraria-destroyer-expert-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "The Destroyer / expert",
+        "objective": "Defeat the original The Destroyer / expert in one life, using the fixed native mechanical loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "advanced",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1800,
+        "game_seconds": 540,
+        "entry": {
+          "boss": "The Destroyer",
+          "mode": "expert",
+          "world_seed": "20261014",
+          "loadout_id": "mechanical",
+          "summoning_item": "Mechanical Worm",
+          "boss_lineages": [
+            "TheDestroyer"
+          ],
+          "one_life": true,
+          "difficulty": "expert",
+          "loadout": "mechanical",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/destroyer-expert/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-destroyer-expert-design-v1",
+          "game": "terraria",
+          "title": "The Destroyer / expert",
+          "origin": "external",
+          "native": {
+            "boss": "The Destroyer",
+            "mode": "expert",
+            "world_seed": "20261014",
+            "loadout_id": "mechanical",
+            "summoning_item": "Mechanical Worm",
+            "boss_lineages": [
+              "TheDestroyer"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "穿透与位置",
+            "探针压力"
+          ],
+          "demand_hypothesis": "advanced",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 400,
+              "armor": [
+                "Adamantite Mask",
+                "Adamantite Breastplate",
+                "Adamantite Leggings"
+              ],
+              "weapons": [
+                "Clockwork Assault Rifle",
+                "Adamantite Repeater"
+              ],
+              "ammo": [
+                "Crystal Bullet x3000",
+                "Holy Arrow x2000"
+              ],
+              "accessories": [
+                "Frozen Wings",
+                "Frostspark Boots",
+                "Ranger Emblem",
+                "Obsidian Shield",
+                "Charm of Myths"
+              ],
+              "healing": "Greater Healing Potion x8",
+              "arena": "441-tile three-level lit platforms, 15 tiles apart"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1800,
+            "game_seconds": 540,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "TheDestroyer"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "134": 120000
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "destroyer-master",
+      "encounter": "destroyer",
+      "tier": "mechanical",
+      "mode": 2,
+      "hp": 400,
+      "summoning_item_type": 556,
+      "summoning_item_name": "Mechanical Worm",
+      "task": {
+        "id": "terraria-destroyer-master-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "The Destroyer / master",
+        "objective": "Defeat the original The Destroyer / master in one life, using the fixed native mechanical loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "expert",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1800,
+        "game_seconds": 540,
+        "entry": {
+          "boss": "The Destroyer",
+          "mode": "master",
+          "world_seed": "20261014",
+          "loadout_id": "mechanical",
+          "summoning_item": "Mechanical Worm",
+          "boss_lineages": [
+            "TheDestroyer"
+          ],
+          "one_life": true,
+          "difficulty": "master",
+          "loadout": "mechanical",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/destroyer-master/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-destroyer-master-design-v1",
+          "game": "terraria",
+          "title": "The Destroyer / master",
+          "origin": "external",
+          "native": {
+            "boss": "The Destroyer",
+            "mode": "master",
+            "world_seed": "20261014",
+            "loadout_id": "mechanical",
+            "summoning_item": "Mechanical Worm",
+            "boss_lineages": [
+              "TheDestroyer"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "多段碰撞",
+            "高压躲避"
+          ],
+          "demand_hypothesis": "expert",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 400,
+              "armor": [
+                "Adamantite Mask",
+                "Adamantite Breastplate",
+                "Adamantite Leggings"
+              ],
+              "weapons": [
+                "Clockwork Assault Rifle",
+                "Adamantite Repeater"
+              ],
+              "ammo": [
+                "Crystal Bullet x3000",
+                "Holy Arrow x2000"
+              ],
+              "accessories": [
+                "Frozen Wings",
+                "Frostspark Boots",
+                "Ranger Emblem",
+                "Obsidian Shield",
+                "Charm of Myths"
+              ],
+              "healing": "Greater Healing Potion x8",
+              "arena": "441-tile three-level lit platforms, 15 tiles apart"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1800,
+            "game_seconds": 540,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "TheDestroyer"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "134": 153000
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    },
+    {
+      "scenario": "prime-master",
+      "encounter": "prime",
+      "tier": "mechanical",
+      "mode": 2,
+      "hp": 400,
+      "summoning_item_type": 557,
+      "summoning_item_name": "Mechanical Skull",
+      "task": {
+        "id": "terraria-prime-master-gradient-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "Skeletron Prime / master",
+        "objective": "Defeat the original Skeletron Prime / master in one life, using the fixed native mechanical loadout. Slot2 holds the original summon item. Slot1 is the ranged weapon, slot3 healing, slots4–6 buffs. Use native movement, aiming, item cooldowns and biome rules. Score:100 times required net HP consumed / frozen total required HP; no kill, survival or speed bonus. Optional limbs and summons unscored.",
+        "difficulty": "expert",
+        "difficulty_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1800,
+        "game_seconds": 540,
+        "entry": {
+          "boss": "Skeletron Prime",
+          "mode": "master",
+          "world_seed": "20261014",
+          "loadout_id": "mechanical",
+          "summoning_item": "Mechanical Skull",
+          "boss_lineages": [
+            "SkeletronPrime"
+          ],
+          "one_life": true,
+          "difficulty": "master",
+          "loadout": "mechanical",
+          "version": "1.4.5.6"
+        },
+        "score": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-gradient/prime-master/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ]
+        },
+        "base_task_id": "terraria-master-twins-v1",
+        "scoring_protocol": "terraria-gradient-native-lineages-v1",
+        "design": {
+          "id": "terraria-prime-master-design-v1",
+          "game": "terraria",
+          "title": "Skeletron Prime / master",
+          "origin": "external",
+          "native": {
+            "boss": "Skeletron Prime",
+            "mode": "master",
+            "world_seed": "20261014",
+            "loadout_id": "mechanical",
+            "summoning_item": "Mechanical Skull",
+            "boss_lineages": [
+              "SkeletronPrime"
+            ],
+            "one_life": true
+          },
+          "skills": [
+            "核心选择",
+            "复合攻击"
+          ],
+          "demand_hypothesis": "expert",
+          "selection_reason": "按原生攻击模式手工选战斗；仅 Eye/Twins/Destroyer 保留难度对照。固定对应进度的可获得装备，让任务考察机动与瞄准，不依赖挖矿准备。",
+          "binding": {
+            "status": "selected",
+            "runtime_adapter": "not_promoted"
+          },
+          "start": {
+            "loadout": {
+              "hp": 400,
+              "armor": [
+                "Adamantite Mask",
+                "Adamantite Breastplate",
+                "Adamantite Leggings"
+              ],
+              "weapons": [
+                "Clockwork Assault Rifle",
+                "Adamantite Repeater"
+              ],
+              "ammo": [
+                "Crystal Bullet x3000",
+                "Holy Arrow x2000"
+              ],
+              "accessories": [
+                "Frozen Wings",
+                "Frostspark Boots",
+                "Ranger Emblem",
+                "Obsidian Shield",
+                "Charm of Myths"
+              ],
+              "healing": "Greater Healing Potion x8",
+              "arena": "441-tile three-level lit platforms, 15 tiles apart"
+            },
+            "prefixes": "none; no reforges",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1"
+            ],
+            "accessory_slots": "Only the listed 3–5 legal slots are used in every mode; no expert/master-only items in lower modes.",
+            "world_conditions": "Arena uses ordinary blocks/platforms; no traps, lava, teleporters, statues or invulnerability devices. Boss AI and biome/enrage/day rules unchanged.",
+            "summon": "Original item used by player, beginning at 19:30 for night bosses. Skeletron instead begins before original Old Man Curse dialogue, before any prior Skeletron defeat.",
+            "rng": "Pin generated world/save; world seed is not a promise of deterministic combat RNG."
+          },
+          "budget": {
+            "max_calls": 1800,
+            "game_seconds": 540,
+            "wall_seconds": 14400
+          },
+          "scoring": {
+            "family": "terraria_encounter",
+            "boss_slots": [
+              "SkeletronPrime"
+            ],
+            "formula": "Score = 100 * consumed required native HP / frozen total required native HP. Merge required pools by initial HP, including reserved future phases; net health only, no kill or survival bonus. Optional limbs/summons unscored. Final acknowledged one-life encounter state, not historical best; native success is separate.",
+            "lineage_contract": "Eater uses the conserved complete worm-segment lineage; splitting never refreshes HP. Brain uses required Creeper phase plus vulnerable core as one finite encounter budget; optional summons remain unscored. Destroyer counts one shared pool, never every segment. Prime/Skeletron arms are optional and carry no required-kill reward.",
+            "quality_policy": "Surviving with low HP is not penalized. Native life loss, time and potion use are diagnostics; task terminates at first player death, native boss despawn, budget or victory."
+          },
+          "report_separately": [
+            "native_success",
+            "calls",
+            "simulated_time",
+            "score_at_budget_checkpoints"
+          ],
+          "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+        },
+        "qualification": "integration_candidate; full encounter qualification pending"
+      },
+      "native_contract": {
+        "template_hp": {
+          "127": 53550
+        },
+        "eater_bodies": 70,
+        "brain_creepers": 20
+      }
+    }
+  ]
+}

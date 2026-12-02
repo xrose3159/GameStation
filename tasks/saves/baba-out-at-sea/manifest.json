@@ -1,0 +1,16 @@
+{
+  "schema": "gamebench-save-v1",
+  "task_id": "baba-out-at-sea-v1",
+  "kind": "native-profile-plus-original-level-bootstrap",
+  "starting_moves": 0,
+  "starting_won": false,
+  "files": {
+    "0ba.ba": "411db8aad04aa1072801f17c571cbd9836c15b33168de3cd968c7adc2e724e28",
+    "SettingsC.txt": "17b7f3763b6b7a08a7c8efb963eb55ce74e8a4f6bee1a8a1ce8bf117e846fe44",
+    "ba.ba": "44047e6c6e75bcc8810a3e88210e1822dc32966dc3496cd819264983fe67d791"
+  },
+  "original_level": "142level",
+  "original_level_sha256": "6e68bad35c3bbafcce0be90a88131e0b7ba622d767f410410dfe68274c3547b6",
+  "restore": "Copy native profile into isolated user data and select original 142level through setup-only firstlevel bootstrap; never mark puzzle complete.",
+  "original_level_metadata_sha256": "81561365fc83ce5e6f2db486f0568bbeb617356ad03ee16b14e45414f5ca90e7"
+}

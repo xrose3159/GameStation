@@ -1,0 +1,18 @@
+{
+  "task_id": "terraria-skeletron-expert-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "35": 8800
+    },
+    "eater_bodies": 70,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "9689d1899613d6b005fe61917093c16d47714f6214dfb853eee14e324d9bd1d9",
+    "world.wld": "d9aca446d135ded5d87b6a421424a6523726776a929f5cea3c44aaf2d1195fc1"
+  }
+}

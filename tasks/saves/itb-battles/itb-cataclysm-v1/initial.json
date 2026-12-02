@@ -1,0 +1,744 @@
+{
+  "power_start": 5,
+  "frames": 0,
+  "turn": 0,
+  "kills": 0,
+  "setup": {
+    "map": "sand5",
+    "island": 1,
+    "seed": 20261026,
+    "bonus": 6,
+    "difficulty": 2,
+    "mission": "Mission_Cataclysm"
+  },
+  "paused": true,
+  "team": 6,
+  "command": 0,
+  "blocks": 0,
+  "bonus": [
+    6
+  ],
+  "kill_target": 7,
+  "units": [
+    {
+      "y": 2,
+      "type": "Firefly1",
+      "health": 3,
+      "id": 11,
+      "x": 5,
+      "team": 6,
+      "frozen": false
+    },
+    {
+      "y": 5,
+      "type": "Scorpion1",
+      "health": 3,
+      "id": 13,
+      "x": 5,
+      "team": 6,
+      "frozen": false
+    },
+    {
+      "y": 4,
+      "type": "Jelly_Explode1",
+      "health": 2,
+      "id": 12,
+      "x": 6,
+      "team": 6,
+      "frozen": false
+    }
+  ],
+  "tiles": [
+    {
+      "y": 0,
+      "x": 0,
+      "building": false,
+      "acid": false,
+      "terrain": 4,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 1,
+      "x": 0,
+      "building": false,
+      "acid": false,
+      "terrain": 4,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 2,
+      "x": 0,
+      "building": false,
+      "acid": false,
+      "terrain": 4,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 3,
+      "x": 0,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 4,
+      "x": 0,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 5,
+      "x": 0,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 6,
+      "x": 0,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 7,
+      "x": 0,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 0,
+      "x": 1,
+      "building": false,
+      "acid": false,
+      "terrain": 4,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 1,
+      "x": 1,
+      "building": false,
+      "acid": false,
+      "terrain": 4,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 2,
+      "x": 1,
+      "building": true,
+      "acid": false,
+      "terrain": 1,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 3,
+      "x": 1,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 4,
+      "x": 1,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 5,
+      "x": 1,
+      "building": true,
+      "acid": false,
+      "terrain": 1,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 6,
+      "x": 1,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 7,
+      "x": 1,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 0,
+      "x": 2,
+      "building": false,
+      "acid": false,
+      "terrain": 4,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 1,
+      "x": 2,
+      "building": true,
+      "acid": false,
+      "terrain": 1,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 2,
+      "x": 2,
+      "building": true,
+      "acid": false,
+      "terrain": 1,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 3,
+      "x": 2,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 4,
+      "x": 2,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 5,
+      "x": 2,
+      "building": true,
+      "acid": false,
+      "terrain": 1,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 6,
+      "x": 2,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 7,
+      "x": 2,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 0,
+      "x": 3,
+      "building": false,
+      "acid": false,
+      "terrain": 4,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 1,
+      "x": 3,
+      "building": true,
+      "acid": false,
+      "terrain": 1,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 2,
+      "x": 3,
+      "building": true,
+      "acid": false,
+      "terrain": 1,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 3,
+      "x": 3,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 4,
+      "x": 3,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 5,
+      "x": 3,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 6,
+      "x": 3,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 7,
+      "x": 3,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 0,
+      "x": 4,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 1,
+      "x": 4,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 2,
+      "x": 4,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 3,
+      "x": 4,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 4,
+      "x": 4,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 5,
+      "x": 4,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 6,
+      "x": 4,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 7,
+      "x": 4,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 0,
+      "x": 5,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 1,
+      "x": 5,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 2,
+      "x": 5,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 3,
+      "x": 5,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 4,
+      "x": 5,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 5,
+      "x": 5,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 6,
+      "x": 5,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 7,
+      "x": 5,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 0,
+      "x": 6,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 1,
+      "x": 6,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 2,
+      "x": 6,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 3,
+      "x": 6,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 4,
+      "x": 6,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 5,
+      "x": 6,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 6,
+      "x": 6,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 7,
+      "x": 6,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 0,
+      "x": 7,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 1,
+      "x": 7,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 2,
+      "x": 7,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 3,
+      "x": 7,
+      "building": false,
+      "acid": false,
+      "terrain": 0,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 4,
+      "x": 7,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 5,
+      "x": 7,
+      "building": false,
+      "acid": false,
+      "terrain": 7,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 6,
+      "x": 7,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    },
+    {
+      "y": 7,
+      "x": 7,
+      "building": false,
+      "acid": false,
+      "terrain": 3,
+      "fire": false,
+      "smoke": false,
+      "frozen": false
+    }
+  ],
+  "power": 5,
+  "entry_identity": {
+    "map": "sand5",
+    "reset_turns": 1,
+    "sector": 0,
+    "difficulty": 2,
+    "island": 1,
+    "grid": 5,
+    "seed": 20261026,
+    "team": 6,
+    "advanced_content": 0,
+    "turn": 0,
+    "mission": "Mission_Cataclysm"
+  },
+  "player_turn": false,
+  "objectives": [
+    {
+      "earned": 0,
+      "text": "Bonus_Simple_Kill_Five",
+      "possible": 1,
+      "category": 0
+    }
+  ],
+  "sector": 1,
+  "difficulty": 2,
+  "invalid_restart": false,
+  "turn_limit": 3,
+  "busy": false,
+  "completed_turns": 0,
+  "ended": false,
+  "mechs": [
+    {
+      "id": 0,
+      "type": "PunchMech",
+      "alive": true,
+      "health": 3
+    },
+    {
+      "id": 1,
+      "type": "TankMech",
+      "alive": true,
+      "health": 3
+    },
+    {
+      "id": 2,
+      "type": "ArtiMech",
+      "alive": true,
+      "health": 2
+    }
+  ],
+  "mission": "Mission_Cataclysm"
+}

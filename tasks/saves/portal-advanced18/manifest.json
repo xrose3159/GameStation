@@ -1,0 +1,8 @@
+{
+  "task_id": "portal-advanced18-v1",
+  "type": "verified_native_map_bootstrap",
+  "files": {
+    "bootstrap.json": "44c7982e6e4e7220477e103c8bb1feeb9b0a2f6569ec159ec1252b97f44e4aee"
+  },
+  "note": "Requires fresh runtime entry, native clock and native exit verification; hashes alone do not prove readiness."
+}

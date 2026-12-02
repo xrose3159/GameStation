@@ -1,0 +1,18 @@
+{
+  "task_id": "terraria-destroyer-master-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "134": 153000
+    },
+    "eater_bodies": 70,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "b5aa55adc80b087c9f5c3d72209cd386d3737612482103ff65d033150e17ab34",
+    "world.wld": "5095f9868678f219a66478da913ff58a3e9f9d8f4699dfc1115b84487dcbec09"
+  }
+}

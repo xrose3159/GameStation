@@ -1,0 +1,29 @@
+--- a/src/vista/core/profiles.py
++++ b/src/vista/core/profiles.py
+@@ -131,7 +131,7 @@
+     evaluator: str
+ 
+     def __post_init__(self) -> None:
+-        if self.backend not in {"codex", "claude"}:
++        if self.backend not in {"codex", "claude", "api"}:
+             raise ValueError("Unsupported backend")
+         if not all(
+             (
+--- a/src/vista/core/runtime.py
++++ b/src/vista/core/runtime.py
+@@ -105,13 +105,14 @@
+         experiment: Experiment,
+         *,
+         artifact_dir: Path,
++        context_factory=None,
+     ) -> None:
+         self.session = session
+         self.experiment = experiment
+         self.submission = session.submission
+         from .support import TaskContext
+ 
+-        self.context = TaskContext(session.task, experiment.backend)
++        self.context = (context_factory or TaskContext)(session.task, experiment.backend)
+         support = tuple(
+             binding
+             for binding in self.context.tools

@@ -1,0 +1,2284 @@
+{
+  "schema": "rally-gradient-stages-v1",
+  "status": "integration_candidate",
+  "original_assembly_sha256": "74dc6a4d22dbc556cf8ce2ee2769365a6f13c53250c9a5c350f28f81e6373ae3",
+  "scenarios": [
+    {
+      "stage": "lassila",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 0,
+      "scene_constant": 12,
+      "road_primary": 0,
+      "road_secondary": 4,
+      "distance_km": 4.099999904632568,
+      "forward": true,
+      "route_length_m": 3521.408935546875,
+      "profile": "gradient-0-12-afternoon",
+      "scene": "Finland4",
+      "task_id": "art_of_rally-0-12-afternoon-v1",
+      "country": "Finland",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-0-12-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-0-12-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Finland / lassila / 下午",
+        "objective": "Drive the original Finland lassila forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 270 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1080,
+        "game_seconds": 270,
+        "entry": {
+          "type": "native_stage",
+          "stage": "lassila",
+          "scene": "Finland4",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-0-12-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-0-12-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "0-12",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-0-12-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Finland / lassila / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "lassila",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 0,
+          "scene_constant": 12,
+          "road_primary": 0,
+          "road_secondary": 4,
+          "distance_km": 4.099999904632568,
+          "forward": true,
+          "route_length_m": 3521.408935546875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-0-12-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-0-12-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1080,
+          "game_seconds": 270,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "0-12",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "noormarkku",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 0,
+      "scene_constant": 9,
+      "road_primary": 0,
+      "road_secondary": 3,
+      "distance_km": 3.200000047683716,
+      "forward": true,
+      "route_length_m": 2816.411376953125,
+      "profile": "gradient-0-9-afternoon",
+      "scene": "Finland1",
+      "task_id": "art_of_rally-0-9-afternoon-v1",
+      "country": "Finland",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-0-9-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-0-9-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Finland / noormarkku / 下午",
+        "objective": "Drive the original Finland noormarkku forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 240 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1000,
+        "game_seconds": 240,
+        "entry": {
+          "type": "native_stage",
+          "stage": "noormarkku",
+          "scene": "Finland1",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-0-9-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-0-9-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "0-9",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-0-9-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Finland / noormarkku / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "noormarkku",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 0,
+          "scene_constant": 9,
+          "road_primary": 0,
+          "road_secondary": 3,
+          "distance_km": 3.200000047683716,
+          "forward": true,
+          "route_length_m": 2816.411376953125
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-0-9-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-0-9-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1000,
+          "game_seconds": 240,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "0-9",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "lassila",
+      "car": "Car_Mini",
+      "weather": "Night",
+      "area": 0,
+      "scene_constant": 12,
+      "road_primary": 0,
+      "road_secondary": 4,
+      "distance_km": 4.099999904632568,
+      "forward": true,
+      "route_length_m": 3521.408935546875,
+      "profile": "gradient-0-12-night",
+      "scene": "Finland4",
+      "task_id": "art_of_rally-0-12-night-v1",
+      "country": "Finland",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-0-12-night/manifest.json",
+      "task": {
+        "id": "art_of_rally-0-12-night-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Finland / lassila / 夜间",
+        "objective": "Drive the original Finland lassila forward stage with the 1960s Car_Mini, Night. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 270 seconds.",
+        "difficulty": "uncalibrated-night-control",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1080,
+        "game_seconds": 270,
+        "entry": {
+          "type": "native_stage",
+          "stage": "lassila",
+          "scene": "Finland4",
+          "car": "Car_Mini",
+          "weather": "Night",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-0-12-night"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-0-12-night/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "lighting_control",
+          "pair_key": "0-12",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-0-12-night-design-v1",
+        "game": "art_of_rally",
+        "title": "Finland / lassila / 夜间",
+        "origin": "external",
+        "native": {
+          "stage": "lassila",
+          "car": "Car_Mini",
+          "weather": "Night",
+          "area": 0,
+          "scene_constant": 12,
+          "road_primary": 0,
+          "road_secondary": 4,
+          "distance_km": 4.099999904632568,
+          "forward": true,
+          "route_length_m": 3521.408935546875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环",
+          "低照度道路识别"
+        ],
+        "demand_hypothesis": "uncalibrated-night-control",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-0-12-night-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-0-12-night/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Night, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1080,
+          "game_seconds": 270,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "lighting_control",
+          "pair_key": "0-12",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "san gavino monreale",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 1,
+      "scene_constant": 16,
+      "road_primary": 0,
+      "road_secondary": 4,
+      "distance_km": 4.099999904632568,
+      "forward": true,
+      "route_length_m": 3473.90185546875,
+      "profile": "gradient-1-16-afternoon",
+      "scene": "Sardinia2",
+      "task_id": "art_of_rally-1-16-afternoon-v1",
+      "country": "Sardinia",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-1-16-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-1-16-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Sardinia / san gavino monreale / 下午",
+        "objective": "Drive the original Sardinia san gavino monreale forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 270 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1080,
+        "game_seconds": 270,
+        "entry": {
+          "type": "native_stage",
+          "stage": "san gavino monreale",
+          "scene": "Sardinia2",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-1-16-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-1-16-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "1-16",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-1-16-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Sardinia / san gavino monreale / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "san gavino monreale",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 1,
+          "scene_constant": 16,
+          "road_primary": 0,
+          "road_secondary": 4,
+          "distance_km": 4.099999904632568,
+          "forward": true,
+          "route_length_m": 3473.90185546875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-1-16-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-1-16-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1080,
+          "game_seconds": 270,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "1-16",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "gennamari",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 1,
+      "scene_constant": 18,
+      "road_primary": 0,
+      "road_secondary": 3,
+      "distance_km": 5.900000095367432,
+      "forward": true,
+      "route_length_m": 5638.2841796875,
+      "profile": "gradient-1-18-afternoon",
+      "scene": "Sardinia4",
+      "task_id": "art_of_rally-1-18-afternoon-v1",
+      "country": "Sardinia",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-1-18-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-1-18-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Sardinia / gennamari / 下午",
+        "objective": "Drive the original Sardinia gennamari forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 450 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1800,
+        "game_seconds": 450,
+        "entry": {
+          "type": "native_stage",
+          "stage": "gennamari",
+          "scene": "Sardinia4",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-1-18-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-1-18-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "1-18",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-1-18-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Sardinia / gennamari / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "gennamari",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 1,
+          "scene_constant": 18,
+          "road_primary": 0,
+          "road_secondary": 3,
+          "distance_km": 5.900000095367432,
+          "forward": true,
+          "route_length_m": 5638.2841796875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-1-18-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-1-18-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1800,
+          "game_seconds": 450,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "1-18",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "mount asama",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 2,
+      "scene_constant": 22,
+      "road_primary": 0,
+      "road_secondary": 4,
+      "distance_km": 5.099999904632568,
+      "forward": true,
+      "route_length_m": 5859.31591796875,
+      "profile": "gradient-2-22-afternoon",
+      "scene": "Japan2",
+      "task_id": "art_of_rally-2-22-afternoon-v1",
+      "country": "Japan",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-2-22-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-2-22-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Japan / mount asama / 下午",
+        "objective": "Drive the original Japan mount asama forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 450 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1800,
+        "game_seconds": 450,
+        "entry": {
+          "type": "native_stage",
+          "stage": "mount asama",
+          "scene": "Japan2",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-2-22-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-2-22-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "2-22",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-2-22-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Japan / mount asama / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "mount asama",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 2,
+          "scene_constant": 22,
+          "road_primary": 0,
+          "road_secondary": 4,
+          "distance_km": 5.099999904632568,
+          "forward": true,
+          "route_length_m": 5859.31591796875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-2-22-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-2-22-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1800,
+          "game_seconds": 450,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "2-22",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "nikko",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 2,
+      "scene_constant": 24,
+      "road_primary": 0,
+      "road_secondary": 4,
+      "distance_km": 6.0,
+      "forward": true,
+      "route_length_m": 5375.8203125,
+      "profile": "gradient-2-24-afternoon",
+      "scene": "Japan4",
+      "task_id": "art_of_rally-2-24-afternoon-v1",
+      "country": "Japan",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-2-24-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-2-24-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Japan / nikko / 下午",
+        "objective": "Drive the original Japan nikko forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 420 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1680,
+        "game_seconds": 420,
+        "entry": {
+          "type": "native_stage",
+          "stage": "nikko",
+          "scene": "Japan4",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-2-24-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-2-24-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "2-24",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-2-24-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Japan / nikko / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "nikko",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 2,
+          "scene_constant": 24,
+          "road_primary": 0,
+          "road_secondary": 4,
+          "distance_km": 6.0,
+          "forward": true,
+          "route_length_m": 5375.8203125
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-2-24-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-2-24-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1680,
+          "game_seconds": 420,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "2-24",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "mount asama",
+      "car": "Car_Mini",
+      "weather": "Night",
+      "area": 2,
+      "scene_constant": 22,
+      "road_primary": 0,
+      "road_secondary": 4,
+      "distance_km": 5.099999904632568,
+      "forward": true,
+      "route_length_m": 5859.31591796875,
+      "profile": "gradient-2-22-night",
+      "scene": "Japan2",
+      "task_id": "art_of_rally-2-22-night-v1",
+      "country": "Japan",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-2-22-night/manifest.json",
+      "task": {
+        "id": "art_of_rally-2-22-night-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Japan / mount asama / 夜间",
+        "objective": "Drive the original Japan mount asama forward stage with the 1960s Car_Mini, Night. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 450 seconds.",
+        "difficulty": "uncalibrated-night-control",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1800,
+        "game_seconds": 450,
+        "entry": {
+          "type": "native_stage",
+          "stage": "mount asama",
+          "scene": "Japan2",
+          "car": "Car_Mini",
+          "weather": "Night",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-2-22-night"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-2-22-night/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "lighting_control",
+          "pair_key": "2-22",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-2-22-night-design-v1",
+        "game": "art_of_rally",
+        "title": "Japan / mount asama / 夜间",
+        "origin": "external",
+        "native": {
+          "stage": "mount asama",
+          "car": "Car_Mini",
+          "weather": "Night",
+          "area": 2,
+          "scene_constant": 22,
+          "road_primary": 0,
+          "road_secondary": 4,
+          "distance_km": 5.099999904632568,
+          "forward": true,
+          "route_length_m": 5859.31591796875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环",
+          "低照度道路识别"
+        ],
+        "demand_hypothesis": "uncalibrated-night-control",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-2-22-night-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-2-22-night/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Night, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1800,
+          "game_seconds": 450,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "lighting_control",
+          "pair_key": "2-22",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "grunnfor",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 3,
+      "scene_constant": 31,
+      "road_primary": 3,
+      "road_secondary": 4,
+      "distance_km": 4.5,
+      "forward": true,
+      "route_length_m": 6016.26513671875,
+      "profile": "gradient-3-31-afternoon",
+      "scene": "Norway5",
+      "task_id": "art_of_rally-3-31-afternoon-v1",
+      "country": "Norway",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-3-31-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-3-31-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Norway / grunnfor / 下午",
+        "objective": "Drive the original Norway grunnfor forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 480 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1920,
+        "game_seconds": 480,
+        "entry": {
+          "type": "native_stage",
+          "stage": "grunnfor",
+          "scene": "Norway5",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-3-31-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-3-31-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "3-31",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-3-31-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Norway / grunnfor / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "grunnfor",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 3,
+          "scene_constant": 31,
+          "road_primary": 3,
+          "road_secondary": 4,
+          "distance_km": 4.5,
+          "forward": true,
+          "route_length_m": 6016.26513671875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-3-31-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-3-31-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1920,
+          "game_seconds": 480,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "3-31",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "stronstad",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 3,
+      "scene_constant": 29,
+      "road_primary": 2,
+      "road_secondary": 4,
+      "distance_km": 4.400000095367432,
+      "forward": true,
+      "route_length_m": 3944.40966796875,
+      "profile": "gradient-3-29-afternoon",
+      "scene": "Norway3",
+      "task_id": "art_of_rally-3-29-afternoon-v1",
+      "country": "Norway",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-3-29-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-3-29-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Norway / stronstad / 下午",
+        "objective": "Drive the original Norway stronstad forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 300 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1200,
+        "game_seconds": 300,
+        "entry": {
+          "type": "native_stage",
+          "stage": "stronstad",
+          "scene": "Norway3",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-3-29-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-3-29-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "3-29",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-3-29-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Norway / stronstad / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "stronstad",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 3,
+          "scene_constant": 29,
+          "road_primary": 2,
+          "road_secondary": 4,
+          "distance_km": 4.400000095367432,
+          "forward": true,
+          "route_length_m": 3944.40966796875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-3-29-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-3-29-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1200,
+          "game_seconds": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "3-29",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "hockweiler",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 4,
+      "scene_constant": 33,
+      "road_primary": 3,
+      "road_secondary": 4,
+      "distance_km": 4.199999809265137,
+      "forward": true,
+      "route_length_m": 3796.714599609375,
+      "profile": "gradient-4-33-afternoon",
+      "scene": "Germany1",
+      "task_id": "art_of_rally-4-33-afternoon-v1",
+      "country": "Germany",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-4-33-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-4-33-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Germany / hockweiler / 下午",
+        "objective": "Drive the original Germany hockweiler forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 300 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1200,
+        "game_seconds": 300,
+        "entry": {
+          "type": "native_stage",
+          "stage": "hockweiler",
+          "scene": "Germany1",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-4-33-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-4-33-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "4-33",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-4-33-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Germany / hockweiler / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "hockweiler",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 4,
+          "scene_constant": 33,
+          "road_primary": 3,
+          "road_secondary": 4,
+          "distance_km": 4.199999809265137,
+          "forward": true,
+          "route_length_m": 3796.714599609375
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-4-33-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-4-33-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1200,
+          "game_seconds": 300,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "4-33",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "gonnesweiler",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 4,
+      "scene_constant": 38,
+      "road_primary": 3,
+      "road_secondary": 4,
+      "distance_km": 6.699999809265137,
+      "forward": true,
+      "route_length_m": 6234.5322265625,
+      "profile": "gradient-4-38-afternoon",
+      "scene": "Germany6",
+      "task_id": "art_of_rally-4-38-afternoon-v1",
+      "country": "Germany",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-4-38-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-4-38-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Germany / gonnesweiler / 下午",
+        "objective": "Drive the original Germany gonnesweiler forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 480 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1920,
+        "game_seconds": 480,
+        "entry": {
+          "type": "native_stage",
+          "stage": "gonnesweiler",
+          "scene": "Germany6",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-4-38-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-4-38-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "4-38",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-4-38-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Germany / gonnesweiler / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "gonnesweiler",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 4,
+          "scene_constant": 38,
+          "road_primary": 3,
+          "road_secondary": 4,
+          "distance_km": 6.699999809265137,
+          "forward": true,
+          "route_length_m": 6234.5322265625
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-4-38-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-4-38-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1920,
+          "game_seconds": 480,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "4-38",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "lake nakuru",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 5,
+      "scene_constant": 44,
+      "road_primary": 1,
+      "road_secondary": 4,
+      "distance_km": 4.400000095367432,
+      "forward": true,
+      "route_length_m": 4375.19921875,
+      "profile": "gradient-5-44-afternoon",
+      "scene": "Kenya6",
+      "task_id": "art_of_rally-5-44-afternoon-v1",
+      "country": "Kenya",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-5-44-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-5-44-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Kenya / lake nakuru / 下午",
+        "objective": "Drive the original Kenya lake nakuru forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 330 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1320,
+        "game_seconds": 330,
+        "entry": {
+          "type": "native_stage",
+          "stage": "lake nakuru",
+          "scene": "Kenya6",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-5-44-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-5-44-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "5-44",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-5-44-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Kenya / lake nakuru / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "lake nakuru",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 5,
+          "scene_constant": 44,
+          "road_primary": 1,
+          "road_secondary": 4,
+          "distance_km": 4.400000095367432,
+          "forward": true,
+          "route_length_m": 4375.19921875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-5-44-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-5-44-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1320,
+          "game_seconds": 330,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "5-44",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "ndere island",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 5,
+      "scene_constant": 42,
+      "road_primary": 1,
+      "road_secondary": 4,
+      "distance_km": 5.599999904632568,
+      "forward": true,
+      "route_length_m": 5847.74853515625,
+      "profile": "gradient-5-42-afternoon",
+      "scene": "Kenya4",
+      "task_id": "art_of_rally-5-42-afternoon-v1",
+      "country": "Kenya",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-5-42-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-5-42-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Kenya / ndere island / 下午",
+        "objective": "Drive the original Kenya ndere island forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 450 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1800,
+        "game_seconds": 450,
+        "entry": {
+          "type": "native_stage",
+          "stage": "ndere island",
+          "scene": "Kenya4",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-5-42-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-5-42-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "5-42",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-5-42-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Kenya / ndere island / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "ndere island",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 5,
+          "scene_constant": 42,
+          "road_primary": 1,
+          "road_secondary": 4,
+          "distance_km": 5.599999904632568,
+          "forward": true,
+          "route_length_m": 5847.74853515625
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-5-42-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-5-42-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1800,
+          "game_seconds": 450,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "5-42",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "satonda island",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 6,
+      "scene_constant": 48,
+      "road_primary": 1,
+      "road_secondary": 4,
+      "distance_km": 2.5,
+      "forward": true,
+      "route_length_m": 2532.98388671875,
+      "profile": "gradient-6-48-afternoon",
+      "scene": "Indonesia3",
+      "task_id": "art_of_rally-6-48-afternoon-v1",
+      "country": "Indonesia",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-6-48-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-6-48-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Indonesia / satonda island / 下午",
+        "objective": "Drive the original Indonesia satonda island forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 240 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1000,
+        "game_seconds": 240,
+        "entry": {
+          "type": "native_stage",
+          "stage": "satonda island",
+          "scene": "Indonesia3",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-6-48-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-6-48-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "6-48",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-6-48-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Indonesia / satonda island / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "satonda island",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 6,
+          "scene_constant": 48,
+          "road_primary": 1,
+          "road_secondary": 4,
+          "distance_km": 2.5,
+          "forward": true,
+          "route_length_m": 2532.98388671875
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-6-48-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-6-48-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1000,
+          "game_seconds": 240,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "6-48",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    },
+    {
+      "stage": "oreng valley",
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "area": 6,
+      "scene_constant": 49,
+      "road_primary": 1,
+      "road_secondary": 4,
+      "distance_km": 4.300000190734863,
+      "forward": true,
+      "route_length_m": 4238.47705078125,
+      "profile": "gradient-6-49-afternoon",
+      "scene": "Indonesia4",
+      "task_id": "art_of_rally-6-49-afternoon-v1",
+      "country": "Indonesia",
+      "fixture_manifest": "tasks/saves/rally-gradient/gradient-6-49-afternoon/manifest.json",
+      "task": {
+        "id": "art_of_rally-6-49-afternoon-v1",
+        "game": "art_of_rally",
+        "origin": "external",
+        "title": "Indonesia / oreng valley / 下午",
+        "objective": "Drive the original Indonesia oreng valley forward stage with the 1960s Car_Mini, Afternoon. Standing start, native damage and recovery penalties, no stage restart. Simulation budget: 330 seconds.",
+        "difficulty": "uncalibrated-daylight",
+        "difficulty_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 14400,
+        "max_calls": 1320,
+        "game_seconds": 330,
+        "entry": {
+          "type": "native_stage",
+          "stage": "oreng valley",
+          "scene": "Indonesia4",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "forward": true,
+          "native_time_ms": 0,
+          "profile": "gradient-6-49-afternoon"
+        },
+        "score": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+        "implementation": "rally",
+        "fixture": {
+          "type": "generated_native_season",
+          "recipe": "integrations/native_rally/GamebenchRally.cs",
+          "snapshot": "private/setup-season.json",
+          "manifest": "tasks/saves/rally-gradient/gradient-6-49-afternoon/manifest.json",
+          "required": [
+            "season.json"
+          ]
+        },
+        "base_task_id": "rally-germany-mini-afternoon-v2",
+        "scoring_protocol": "rally-gradient-native-route-v1",
+        "qualification": "integration_candidate; full per-stage execution qualification pending",
+        "score_unit": "m/s",
+        "score_maximum": null,
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "6-49",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      },
+      "design": {
+        "id": "art_of_rally-6-49-afternoon-design-v1",
+        "game": "art_of_rally",
+        "title": "Indonesia / oreng valley / 下午",
+        "origin": "external",
+        "native": {
+          "stage": "oreng valley",
+          "car": "Car_Mini",
+          "weather": "Afternoon",
+          "area": 6,
+          "scene_constant": 49,
+          "road_primary": 1,
+          "road_secondary": 4,
+          "distance_km": 4.300000190734863,
+          "forward": true,
+          "route_length_m": 4238.47705078125
+        },
+        "skills": [
+          "视觉道路跟踪",
+          "速度与转向协调",
+          "起步与短程闭环"
+        ],
+        "demand_hypothesis": "uncalibrated-daylight",
+        "selection_reason": "14 条基础赛道为每国最短的两条原版正向赛段（2.5–6.7 km），统一 Afternoon、Mini 和正向；芬兰与日本各增加一条同赛道 Night 配对，用于分别报告光照影响。基础赛道比较与昼夜配对独立报告；长度仅表示持续控制负担，不等于弯道难度。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "rally",
+          "runtime_task_id": "art_of_rally-6-49-afternoon-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_native_season",
+            "recipe": "integrations/native_rally/GamebenchRally.cs",
+            "snapshot": "private/setup-season.json",
+            "manifest": "tasks/saves/rally-gradient/gradient-6-49-afternoon/manifest.json",
+            "required": [
+              "season.json"
+            ]
+          }
+        },
+        "start": "Original 1960s Car_Mini, Afternoon, forward, standing start before native countdown; original lighting/headlights, native damage and recovery penalties; no stage restarts.",
+        "budget": {
+          "max_calls": 1320,
+          "game_seconds": 330,
+          "wall_seconds": 14400
+        },
+        "scoring": {
+          "family": "rally_route",
+          "formula": "Score = effective forward route distance in meters / charged seconds. Distance = best valid route fraction × the measured native route length (start projection to finish), not the rounded catalog km. A valid finish is charged its native stage time (driving time + native penalties; the native clock already includes penalties, count it once). A run without a valid finish (terminal damage or simulation budget exhausted) is charged max(native penalized time, simulation budget), so crashing or stopping early never raises the score. Valid finish closes progress to 1. Untouched zero-distance entry scores 0; positive distance with zero native time is unavailable. Score unit: m/s, higher is better; no fixed score cap.",
+          "score_unit": "m/s",
+          "score_maximum": null,
+          "time_policy": "Valid finish: native driving time plus original penalties (already in the native clock; do not add them twice). No valid finish: max(that time, simulation budget).",
+          "route_contract": "Original sequential waypoint tracker with local arc-length projection; reverse/repeated route never adds credit; reset/out-of-bounds/teleport intervals add none. Start projection is zero. End not yet seen remains in denominator.",
+          "difficulty_note": "Surface codes/distance come from native catalog. Turn complexity and visibility labels remain unassigned rather than inferred from stage names."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state",
+        "experimental_design": {
+          "stratum": "daylight_base",
+          "pair_key": "6-49",
+          "controlled_factors": [
+            "car",
+            "forward",
+            "stage",
+            "damage",
+            "budget"
+          ],
+          "reporting": "Report 14-track daylight aggregate separately from within-track Night minus Afternoon contrasts; no pooled difficulty interpretation."
+        }
+      }
+    }
+  ],
+  "scoring_policy": "rally-effective-speed-v1",
+  "speed_policy": "rally-distance-over-penalized-time-v2",
+  "revision": "short-stages-20261027"
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "terraria-eye-classic-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "4": 2800
+    },
+    "eater_bodies": 65,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "4428d065f781ff18e3f66b2cff9a4f602391333f9302d83aad3869e8b9d023dd",
+    "world.wld": "52aca248dd06caf7670d2e05528ac24dbaa25fce0d80c66d6b19df58ec39f728"
+  }
+}

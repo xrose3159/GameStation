@@ -1,0 +1,9 @@
+{
+  "schema": "original-kingdom-loaded-contract-locks-v1",
+  "canonicalization": "json sort_keys=True separators=(comma,colon), UTF-8",
+  "sha256": {
+    "12": "65dce856ac8ab33a10ebadfa933903e0d7f540492ce770b4970192fe3c0587d9",
+    "13": "07155b023f2d6bcb865c378360a962bbfca7a43f5e92625f6e46e8548cd98bbe",
+    "14": "39d3d781f432bf4ffbf861e6409e9619253a5fa4d2282f789b0b5b5d2f019711"
+  }
+}

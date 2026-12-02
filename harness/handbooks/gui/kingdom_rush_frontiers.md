@@ -1,0 +1,13 @@
+本局是纯 GUI 评测。可操作工具只有 gui_input、observe 和 cancel；没有笔记或历史工具。手册其他段落若提到游戏专用操作名，那只是玩法说明，不是本局可调用接口。
+gui_input 必须给 {{explicit:observation_id、}}advance_ms 和 events。每个 event 给 at_ms、keys、buttons，表示从该时刻起完整的按住状态；空数组表示释放。首事件 at_ms=0，后续递增且小于 advance_ms。每次最多推进 5000ms，随后游戏暂停；模型思考不消耗游戏时间。
+示例点击：({{explicit:observation_id=当前ID, }}advance_ms=100, events=[{at_ms:0,keys:[],buttons:[1],x:640,y:360},{at_ms:50,keys:[],buttons:[]}])。按钮1左键、2中键、3右键；坐标是完整截图像素。可选wheel为滚轮格数（-10..10），正数向下，负数向上；比如在地图或牌库区域发送wheel=3向下滚动。最后的按住状态会跨回合保留；observe 推进时间时仍保持它，cancel 释放。要重按同一个键，先释放再按；不要假定按键自动重复。
+
+This is the original Kingdom Rush Frontiers campaign. Choose tower types for the enemies you see: archers and barracks inflict physical damage, mages counter physical armor, and artillery handles groups. Flying enemies need ranged defenses; artillery and barracks cannot replace anti-air coverage. Native abilities, tower specializations, enemy immunities and healing remain in force.
+
+Click the yellow marker on a holder to open its menu, then choose the visible button. A rubble holder first requires a paid clearing action. Click an existing tower to upgrade, specialize, buy skills, sell or move its rally point. All spending and refunds follow the native game. Menu button positions differ by tower type; inspect the screenshot after opening a menu.
+
+Click Alric's portrait at the lower left and then a valid road position to move him. Click an ability icon and then a valid target to cast. Reinforcements and meteor have native cooldowns; roads and enemy positions matter. Incoming-wave flags may be clicked to send a wave early. Escape cancels selection or opens the pause menu. The native pause menu stops combat; resume before requesting combat time. Follow the public task attempt policy. Expanded gradient tasks allow ONE attempt: do not restart or return to the campaign map. Native pause/resume and selection cancellation remain available.
+
+The viewport is1280×720. GUI coordinates are screenshot pixels. Infer motion from the public simulation clock. Network and inference waiting consume no simulation time. Each action explicitly advances at most5000ms, then pauses. The simulation, call and wall limits are supplied by the current public task and budget. The task also stops on native defeat/victory. A zero-time observe gives another view without changing the game.
+
+Scoring uses the net HP removed from the fixed original waves; healing can reduce progress, and repeated damage, overkill, gold and calling a wave cannot farm points. Native victory receives completion credit and remaining-life quality. Both tracks currently use the same native GUI capability surface and private scorer.

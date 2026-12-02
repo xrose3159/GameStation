@@ -1,0 +1,38 @@
+name: benchmark-checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.11']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install -e '.[dev]'
+      # The default selection needs no original game binary and no GPU.
+      - run: python -m pytest -m 'not slow and not games'
+      - run: python -m integrations.run_bank list > /dev/null
+      - run: python scripts/install_games.py --list
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the model-only runtime image
+        run: docker build -f docker/Dockerfile -t gamebench:ci .
+      # No game is bundled, so the image can only report its help and verify
+      # that the installer, Mono and Portal runtime checks ran at build time.
+      - run: docker run --rm gamebench:ci help
+      # osu!lazer is the one client baked into the image.
+      - run: docker run --rm gamebench:ci verify --game osu

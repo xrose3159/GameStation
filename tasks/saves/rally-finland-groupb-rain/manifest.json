@@ -1,0 +1,9 @@
+{
+  "schema": "gamebench-save-v1",
+  "task_id": "rally-finland-groupb-rain-v1",
+  "kind": "native-serialized-season",
+  "files": {
+    "season.json": "32a218f5dc9e807be5d50cf7d859d1527b9689f6ac52a272ac6e5cce3704391e"
+  },
+  "restore": "Deserialize the fixed original-game Season, validate stage/car/weather, then call native LoadFirstStage; no driving during setup."
+}

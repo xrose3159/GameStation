@@ -1,0 +1,254 @@
+{
+  "version": "terraria-mechanical-candidate-v1",
+  "original_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "selection": "Original three mechanical bosses; fixed world, arena, armor, weapon, ammo, consumables and budget. Only summoning item and target identity vary. Difficulty comparability not established.",
+  "scenarios": [
+    {
+      "scenario": "twins",
+      "task": {
+        "id": "terraria-master-twins-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "\u6cf0\u62c9\u745e\u4e9a\uff1a\u5927\u5e08\u53cc\u5b50\u9b54\u773c",
+        "objective": "\u5728\u56fa\u5b9a\u5927\u5e08\u4e16\u754c\u3001\u56fa\u5b9a\u673a\u68b0\u524d\u88c5\u5907\u4e0e\u7ade\u6280\u573a\u4e2d\uff0c\u4e8e\u5f53\u591c\u51fb\u8d25\u53cc\u5b50\u9b54\u773c\uff1b\u4e00\u6b21\u751f\u547d\u3002",
+        "difficulty": "hard-designed",
+        "difficulty_reason": "\u53cc\u76ee\u6807\u4e8c\u9636\u6bb5Boss\u3001\u7a7a\u4e2d\u8d70\u4f4d\u3001\u5f39\u5e55\u89c4\u907f\u548c\u6709\u9650\u836f\u6c34\u7ba1\u7406\u3002",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 7200,
+        "max_calls": 2000,
+        "game_seconds": 540,
+        "entry": {
+          "type": "external_save",
+          "difficulty": "master",
+          "time": "19:30",
+          "bosses_alive": [],
+          "player_hp": 400,
+          "loadout_tier": "pre-mechanical",
+          "one_life": true,
+          "summoning_item": "Mechanical Eye x1",
+          "bosses_defeated_before_start": [],
+          "version": "1.4.5.6",
+          "world_seed": "20261014",
+          "hardmode": true,
+          "arena": "441 tiles wide; three lit platform layers, 15 tiles apart",
+          "loadout": {
+            "weapon": "Clockwork Assault Rifle",
+            "armor": [
+              "Adamantite Mask",
+              "Adamantite Breastplate",
+              "Adamantite Leggings"
+            ],
+            "accessories": [
+              "Frozen Wings",
+              "Frostspark Boots",
+              "Ranger Emblem",
+              "Obsidian Shield",
+              "Charm of Myths",
+              "Star Veil",
+              "Worm Scarf"
+            ],
+            "ammo": "Crystal Bullet x3000",
+            "healing": "Greater Healing Potion x5",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1",
+              "Endurance Potion x1"
+            ]
+          }
+        },
+        "score": "\u8fdb\u5c5570\u5206\uff1a\u53cc\u5b50\u6bcf\u53ea\u7684\u6709\u6548HP\u524a\u51cf\u6bd4\u4f8b\u00d725\u5206\uff0c\u539f\u751f\u51fb\u6740\u6bcf\u53ea\u518d10\u5206\u3002540\u6e38\u620f\u79d2\u5185\u4e00\u6b21\u751f\u547d\u51fb\u6740\u7b2c\u4e00\u5bf9\u53cc\u5b50\u52a020\u5b8c\u6210\u5206\uff1b\u5b8c\u6210\u540e\u52a010\u00d7(0.5\u00d7\u5269\u4f59HP/400+0.5\u00d7max(0,1-\u7528\u65f6/540))\u5206\u3002\u6d88\u5931\u4e0d\u7b97\u51fb\u6740\u3001\u56de\u8840\u91cd\u590d\u4f24\u5bb3\u4e0d\u5237\u5206\u3002",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-master-twins/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ],
+          "status": "generated_native"
+        },
+        "base_task_id": "terraria-master-twins-v1"
+      },
+      "summoning_item_type": 544,
+      "summoning_item_name": "Mechanical Eye",
+      "core_npcs": [
+        {
+          "name": "Retinazer",
+          "type": 125
+        },
+        {
+          "name": "Spazmatism",
+          "type": 126
+        }
+      ],
+      "auxiliary_npc_types": [],
+      "qualified": false
+    },
+    {
+      "scenario": "destroyer",
+      "task": {
+        "id": "terraria-master-destroyer-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "Terraria: Master The Destroyer",
+        "objective": "Defeat The Destroyer at night in the fixed Master world, pre-mechanical ranged loadout and arena, within 540 game seconds and one life.",
+        "difficulty": "hard-designed",
+        "difficulty_reason": "Original mechanical boss with distinct attacks; comparable difficulty remains a hypothesis requiring native references and repeated model evidence.",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 7200,
+        "max_calls": 2000,
+        "game_seconds": 540,
+        "entry": {
+          "type": "external_save",
+          "difficulty": "master",
+          "time": "19:30",
+          "bosses_alive": [],
+          "player_hp": 400,
+          "loadout_tier": "pre-mechanical",
+          "one_life": true,
+          "summoning_item": "Mechanical Worm x1",
+          "bosses_defeated_before_start": [],
+          "version": "1.4.5.6",
+          "world_seed": "20261014",
+          "hardmode": true,
+          "arena": "441 tiles wide; three lit platform layers, 15 tiles apart",
+          "loadout": {
+            "weapon": "Clockwork Assault Rifle",
+            "armor": [
+              "Adamantite Mask",
+              "Adamantite Breastplate",
+              "Adamantite Leggings"
+            ],
+            "accessories": [
+              "Frozen Wings",
+              "Frostspark Boots",
+              "Ranger Emblem",
+              "Obsidian Shield",
+              "Charm of Myths",
+              "Star Veil",
+              "Worm Scarf"
+            ],
+            "ammo": "Crystal Bullet x3000",
+            "healing": "Greater Healing Potion x5",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1",
+              "Endurance Potion x1"
+            ]
+          }
+        },
+        "score": "50 points for depletion of the unique native boss health pool(s), 20 for actual core kills, 20 for completing at night within 540 game seconds on one life, and up to 10 for remaining HP and simulation time, awarded only on success.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-master-destroyer/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ],
+          "status": "generated_native"
+        },
+        "base_task_id": "terraria-master-twins-v1"
+      },
+      "summoning_item_type": 556,
+      "summoning_item_name": "Mechanical Worm",
+      "core_npcs": [
+        {
+          "name": "TheDestroyer",
+          "type": 134
+        }
+      ],
+      "auxiliary_npc_types": [
+        135,
+        136,
+        139
+      ],
+      "qualified": false
+    },
+    {
+      "scenario": "prime",
+      "task": {
+        "id": "terraria-master-prime-v1",
+        "game": "terraria",
+        "origin": "external",
+        "title": "Terraria: Master Skeletron Prime",
+        "objective": "Defeat Skeletron Prime at night in the fixed Master world, pre-mechanical ranged loadout and arena, within 540 game seconds and one life.",
+        "difficulty": "hard-designed",
+        "difficulty_reason": "Original mechanical boss with distinct attacks; comparable difficulty remains a hypothesis requiring native references and repeated model evidence.",
+        "clock": "decision_pause_60hz",
+        "wall_seconds": 7200,
+        "max_calls": 2000,
+        "game_seconds": 540,
+        "entry": {
+          "type": "external_save",
+          "difficulty": "master",
+          "time": "19:30",
+          "bosses_alive": [],
+          "player_hp": 400,
+          "loadout_tier": "pre-mechanical",
+          "one_life": true,
+          "summoning_item": "Mechanical Skull x1",
+          "bosses_defeated_before_start": [],
+          "version": "1.4.5.6",
+          "world_seed": "20261014",
+          "hardmode": true,
+          "arena": "441 tiles wide; three lit platform layers, 15 tiles apart",
+          "loadout": {
+            "weapon": "Clockwork Assault Rifle",
+            "armor": [
+              "Adamantite Mask",
+              "Adamantite Breastplate",
+              "Adamantite Leggings"
+            ],
+            "accessories": [
+              "Frozen Wings",
+              "Frostspark Boots",
+              "Ranger Emblem",
+              "Obsidian Shield",
+              "Charm of Myths",
+              "Star Veil",
+              "Worm Scarf"
+            ],
+            "ammo": "Crystal Bullet x3000",
+            "healing": "Greater Healing Potion x5",
+            "buffs": [
+              "Ironskin Potion x1",
+              "Regeneration Potion x1",
+              "Swiftness Potion x1",
+              "Endurance Potion x1"
+            ]
+          }
+        },
+        "score": "50 points for depletion of the unique native boss health pool(s), 20 for actual core kills, 20 for completing at night within 540 game seconds on one life, and up to 10 for remaining HP and simulation time, awarded only on success.",
+        "implementation": "native_terraria",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-master-prime/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld"
+          ],
+          "status": "generated_native"
+        },
+        "base_task_id": "terraria-master-twins-v1"
+      },
+      "summoning_item_type": 557,
+      "summoning_item_name": "Mechanical Skull",
+      "core_npcs": [
+        {
+          "name": "SkeletronPrime",
+          "type": 127
+        }
+      ],
+      "auxiliary_npc_types": [
+        128,
+        129,
+        130,
+        131
+      ],
+      "qualified": false
+    }
+  ]
+}

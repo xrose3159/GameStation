@@ -1,0 +1,1573 @@
+{
+  "title": "Baba Is You 451c：网页实际 12 关评分重设计",
+  "page_declared_date": "2026-10-21 01:18",
+  "page_snapshot_sha256": "bb345ae9d9336280402e84321484d9249ce824837bca2e65be77841e81b2aaba",
+  "deployment_status": "not_deployed",
+  "verification": "web_research_only_no_native_replay",
+  "policy": [
+    "保持当前页面的尺度：合法原版胜利 = 100；未胜利最高 80。本文节点权重均合计 80，剩余 20 由胜利补齐。权重是设计建议，不是实测拟合结果。",
+    "仅普通关卡胜利作为本次成功条件。Fragile Existence、Turn the Corner 的 LEVEL IS BABA 属于另一地图目标，不自动算该普通通关任务成功；若需要，应新建不同任务 ID。验证 task_id、451c 原文件哈希、run_id 和原生终局凭据。",
+    "未胜利时 S = max over visited eligible endpoints and approved branches of sum(weight × valid proof at that endpoint)。每次只计算一条兼容分支的因果证据；同一个节点在分支内最多计一次，不能逐节点跨状态取最大值后相加。",
+    "该 max 保留单次任务中曾达到的最佳有效进度。Undo 回退当前证据父链，reset 建立新根；已记录的单状态最高分可以保留，但旧父链事件不能接到新父链上。这与“reset 后总分强制清零”是不同策略，应公开写清。",
+    "区分当前条件、历史因果事件和资源承诺。已正确用完的临时规则不必仍然存在；销毁的 KEY 可以用其开门后果证明用途。反之，尚未使用就丢掉的资源不能靠曾经准备过来保留相应准备分。",
+    "未胜利的得分端点须仍有可继续操作的控制，或具有已验证的自主恢复控制机制。不要在没有参考验证的情况下声称某状态一定可解；本方案不是完整死锁求解器。",
+    "谓词读取引擎最终有效规则、实体 ID/变换 lineage、方向、FLOAT 层、原生交互事件与轨迹父节点。不要要求变换前后的运行时 ID 相同；BOX HAS FLAG、ROCK 变 KEY+BABA 等必须保留因果来源。",
+    "用关卡文件解析出的角色和目标格绑定区域，不凭攻略截图像素直接填坐标。引用此页面已锁定的 .l/.ld 哈希；若与 451c 实际文件不匹配，任务不可用。",
+    "删除通用“安全四邻接且排除一长串属性”作为所有关卡的必要条件。近胜利检查可在私有状态副本中用原生引擎执行上/下/左/右/等待，读取真实 victory；副本仿真不得改变 agent 的实际游戏。静态 BFS 只用于经验证的无动态分支。",
+    "任何合法普通胜利直接 100，包括未列出的解法。未通关的新解法可能被参考节点低估；应记录并人工审查，在下一次评分器版本中加入分支，不能在同一批模型比较中静默更改规则。",
+    "本次交付是基于网页、公开攻略、初始图与社区操作序列的评分规格，不是已部署代码。公开攻略与参考序列可能来自不同旧版本，尚未在 451c 实机回放；不得把本文权重、词序或社区步数当成已验证最优结果。",
+    "保留页面现有调用预算和游戏身份。本次仅重设节点；预算是否合理应在参考回放和 agent 试跑后另行校准。指南按章节的星级不能直接拿来比较跨章节难度。"
+  ],
+  "tasks": [
+    {
+      "task_id": "baba-off-limits-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "5level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Off Limits",
+        "original_files": {
+          ".l": "321bcd52f5e811092e372d422eba210e45b672ebe32a79a28438788de71e2ad6",
+          ".ld": "bcc892b6732a90a26489d87c7f6cea87c402169bbe34d104c58b23cfbe8604e3"
+        },
+        "level_key": "off-limits"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 300
+      },
+      "key": "off-limits",
+      "title": "Off Limits",
+      "location": "Level 06: Off Limits",
+      "route": "拆除 WALL IS STOP 后，通过墙的变换或控制规则在骷髅屏障另一侧获得受控实体，而不是让原 Baba 穿越骷髅。",
+      "current_issue": "现有规则主要奖励拆墙、出围区、进入旗帜区；没有直接识别攻略强调的“多个 YOU”。出围区与目标区的分数也容易重复奖励行走。",
+      "milestones": [
+        {
+          "id": "open_wall_rule",
+          "points": 25,
+          "title": "解除墙的阻挡",
+          "predicate": "原 WALL IS STOP 被实际改写，且该变化让后续规则操作空间可用。仅移动无关文本不算。",
+          "requires": []
+        },
+        {
+          "id": "remote_control_created",
+          "points": 45,
+          "title": "在旗帜侧建立控制",
+          "predicate": "新 YOU 实体出现在原骷髅屏障的旗帜侧；由有效控制规则或 WALL 的名词变换产生。检查实际实体，不强制只接受 WALL IS YOU，也允许变换后得到 Baba 的路线。",
+          "requires": [
+            "open_wall_rule"
+          ]
+        },
+        {
+          "id": "remote_win_ready",
+          "points": 10,
+          "title": "新控制可以完成胜利",
+          "predicate": "该侧受控实体在当前规则下可完成普通胜利；使用原生安全后继验证，而不是只检查区域。",
+          "requires": [
+            "remote_control_created"
+          ]
+        }
+      ],
+      "negative_case": "只拆墙后绕圈：至多 25；不能因离开初始围区又奖励一次“破解骷髅”。",
+      "evidence_limit": "攻略机制明确；具体变换分支须以 451c 回放绑定。",
+      "guide": {
+        "key": "off-limits",
+        "heading": "Level 06: Off Limits",
+        "source": "https://www.keyofw.com/baba-is-blog/overworld",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556298376022-H76R6HZ53C8O790Z4PDN/Map+0-6.jpg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%206%2C%20Off%20Limits%2C%2015.txt",
+          "path": "BABA IS YOU/solutions/Level 6, Off Limits, 15.txt",
+          "sequence": "R3D2RD-RDL4U2",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "boundary_effect",
+          "maximum_points": 20,
+          "formula": "原始 (13,10)/(14,10)/(15,10) WALL/IS/STOP 中至少一块被 YOU 实推移位；原 WALL 仍存在且全无 STOP。",
+          "native_evidence": {
+            "any_of": [
+              "boundary_effect"
+            ]
+          }
+        },
+        {
+          "id": "leave_enclosure",
+          "maximum_points": 25,
+          "formula": "解除效果已在同一父链成立；存活 YOU 离开以原 WALL/ROCK/SKULL 阻断的初始四邻域。",
+          "native_evidence": {
+            "any_of": [
+              "leave_enclosure"
+            ]
+          }
+        },
+        {
+          "id": "hazard_passage",
+          "maximum_points": 25,
+          "formula": "存活 YOU 进入原旗帜(18,4)的初始四邻连通域；障碍为原 WALL/ROCK/SKULL。",
+          "native_evidence": {
+            "any_of": [
+              "hazard_passage"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 10,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-tiny-pond-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "37level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Tiny Pond",
+        "original_files": {
+          ".l": "251832b4a3e9138a2658e671b5806c0c8e6da63684f5474321705e500d2c7d39",
+          ".ld": "8f311acac99a1a7b1a35808eb5ca91f4fe7f2e3db4de25750bb8f1765e11c82a"
+        },
+        "level_key": "tiny-pond"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 700
+      },
+      "key": "tiny-pond",
+      "title": "Tiny Pond",
+      "location": "Island 08: Tiny Pond",
+      "route": "配置多个可控对象，在消耗 OPEN 对象解除 SHUT 水格时留下幸存者。可把 WIN 运出池子，也可采用攻略提到的 Tiny Isle 思路，在池内利用 WIN。",
+      "current_issue": "useful_control_transfer 已要求非 Baba 的 YOU 到达 WIN 域，和 pond_crossing 重叠，却漏掉牺牲前的多对象准备；不能把“必须运出 WIN”写成唯一解。",
+      "milestones": [
+        {
+          "id": "sacrifice_plan_ready",
+          "points": 20,
+          "title": "建立可保留控制的开水配置",
+          "predicate": "至少有两个可参与本路线的受控实体，OPEN/SHUT 规则能作用于目标水格，且一次牺牲后仍有可操作对象。不能只数名义上的 YOU。",
+          "requires": []
+        },
+        {
+          "id": "useful_water_opened",
+          "points": 25,
+          "title": "牺牲后留下有效开口",
+          "predicate": "原生 lock 事件消耗了 WIN 操作通路上的原水格，回合后仍有可控制对象；无关水格不计。",
+          "requires": [
+            "sacrifice_plan_ready"
+          ]
+        },
+        {
+          "id": "win_word_usable",
+          "points": 25,
+          "title": "使 WIN 真正可用",
+          "predicate": "A：原 WIN 文本被运到外部可组句区域；B：幸存受控对象进入池内且能在当地操作 WIN。两个分支取其一，不相加。",
+          "requires": [
+            "useful_water_opened"
+          ]
+        },
+        {
+          "id": "goal_rule_ready",
+          "points": 10,
+          "title": "构成可完成的胜利条件",
+          "predicate": "有效 WIN 规则作用于实际存在的对象，且与当前控制兼容；不可只数文本已排列。",
+          "requires": [
+            "win_word_usable"
+          ]
+        }
+      ],
+      "negative_case": "牺牲最后一个 YOU 不给开口分；纯切换 KEY/FLAG 为 YOU 而无可行开口准备，不给 20。",
+      "evidence_limit": "攻略明确存在另一解法；两个分支所需水格数量应分别回放，禁止统一写死为两格。",
+      "guide": {
+        "key": "tiny-pond",
+        "heading": "Island 08: Tiny Pond",
+        "source": "https://www.keyofw.com/baba-is-blog/solitary-island",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556419539397-0L8EMIFNDZZ8BEDIRE5F/Map+2-8.jpg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20Island-8%2C%20Tiny%20Pond%2C%2084.txt",
+          "path": "BABA IS YOU/solutions/Level Island-8, Tiny Pond, 84.txt",
+          "sequence": "L3D5L4D-UL2DL-DR4UR-D2LDR3-LDR2U3-RULD2-R6DUR3-DL2R2U-L2RU5R-URD6R-DL4",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "useful_control_transfer",
+          "maximum_points": 20,
+          "formula": "非 Baba 的原生 YOU 实际移动，且到达以初始 WATER 阻断计算的目标词 WIN(12,8)连通域。",
+          "native_evidence": {
+            "any_of": [
+              "useful_control_transfer"
+            ]
+          }
+        },
+        {
+          "id": "opening_effect",
+          "maximum_points": 25,
+          "formula": "原始 WATER 在原生 OPEN/SHUT(lock)事件中被消耗，回合后仍有 YOU。",
+          "native_evidence": {
+            "any_of": [
+              "opening_effect"
+            ]
+          }
+        },
+        {
+          "id": "pond_crossing",
+          "maximum_points": 25,
+          "formula": "存活 YOU 进入目标连通域，或当前安全四邻移动可到达原生 WIN。",
+          "native_evidence": {
+            "any_of": [
+              "pond_crossing"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 10,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-a-present-for-you-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "58level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "A Present for You",
+        "original_files": {
+          ".l": "0b7de0ddad532a26fb78b2fb0a29013797e2944945c4638aa44084006865bc75",
+          ".ld": "390e7def53ebddb03fd5c104a3c4c10bf1205b2e894129a50b6d8448206579c4"
+        },
+        "level_key": "a-present-for-you"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 900
+      },
+      "key": "a-present-for-you",
+      "title": "A Present for You",
+      "location": "Ruins 03: A Present For You",
+      "route": "利用 BOX 的控制与属性差异处理热水障碍，取得外部规则操作能力；随后在保留控制的情况下销毁 BOX，通过 BOX HAS FLAG 生成目标。",
+      "current_issue": "“BOX 推到水边”不等于解决 LOVE IS MELT；safe_destruction_setup 的“推过任一词且进区域，或消耗箱子”过宽。contents_released 的可达 WIN 兜底应移除，否则未释放内容也能领取 HAS 分。",
+      "milestones": [
+        {
+          "id": "box_control_ready",
+          "points": 20,
+          "title": "把箱子变成可控制的过水工具",
+          "predicate": "参考分支中 BOX 获得 YOU 且可执行安全水障操作；记录实际接管事件。仅 BOX IS PUSH 或把箱子停在水里不足以满足。",
+          "requires": []
+        },
+        {
+          "id": "external_rules_reached",
+          "points": 20,
+          "title": "安全取得外部规则操作能力",
+          "predicate": "受控 BOX 或经已验证等价处理后的 YOU 穿过热水分隔，抵达可操作外部 HOT/MELT 规则的位置。",
+          "requires": [
+            "box_control_ready"
+          ]
+        },
+        {
+          "id": "release_setup_viable",
+          "points": 15,
+          "title": "准备能保留控制的销毁",
+          "predicate": "BOX 的原生销毁条件已准备好，BOX HAS FLAG 仍有效，而且销毁后有幸存控制/可获胜状态；需按真实属性判断，不能用“推过词”替代。",
+          "requires": [
+            "external_rules_reached"
+          ]
+        },
+        {
+          "id": "flag_released",
+          "points": 25,
+          "title": "箱子确实释放旗帜",
+          "predicate": "原 BOX 的销毁事件经 HAS 产生 FLAG 后继，FLAG 在当前分支仍可用于完成胜利；追踪来源链而非只看 FLAG 数量。",
+          "requires": [
+            "release_setup_viable"
+          ]
+        }
+      ],
+      "negative_case": "搬箱进热水但未接管、未处理 LOVE 的 MELT：不得获得控制/跨越节点分。",
+      "evidence_limit": "BOX 控制、水障和 HAS 因果链明确；HOT/MELT 的具体临时规则顺序须回放，评分不预设唯一排列。",
+      "guide": {
+        "key": "a-present-for-you",
+        "heading": "Ruins 03: A Present For You",
+        "source": "https://www.keyofw.com/baba-is-blog/temple-ruins",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556420228793-M938F9Y1WTZIDMXXMN70/image-asset.jpeg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20Ruins-3%2C%20A%20Present%20for%20You%2C%2061.txt",
+          "path": "BABA IS YOU/solutions/Level Ruins-3, A Present for You, 61.txt",
+          "sequence": "R4UL8U-R4URU-RD7RD-LDL2U5-RUL11U-LDRD-LD2",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "box_transport",
+          "maximum_points": 15,
+          "formula": "原BOX(16,9)被YOU实推至x≥19,y8..10的原水区。",
+          "native_evidence": {
+            "any_of": [
+              "box_transport"
+            ]
+          }
+        },
+        {
+          "id": "safe_destruction_setup",
+          "maximum_points": 20,
+          "formula": "YOU实推WATER/HOT/LOVE/MELT词且进入原水侧目标域，或原生消耗BOX；仍有YOU。",
+          "native_evidence": {
+            "any_of": [
+              "safe_destruction_setup"
+            ]
+          }
+        },
+        {
+          "id": "contents_released",
+          "maximum_points": 30,
+          "formula": "原BOX的HAS事件生成当前仍存在的FLAG，或当前安全四邻移动可达同层WIN。",
+          "native_evidence": {
+            "any_of": [
+              "contents_released"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 15,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-walls-of-gold-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "56level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Walls of Gold",
+        "original_files": {
+          ".l": "786e9367bcdf768d8c6b51dd364eb438fd94c48e818ba46e57cda4b66a730875",
+          ".ld": "f682487fe37ce95e5424fa89463061cd594ed3cf07f698e2752e1c1d1d3b57e1"
+        },
+        "level_key": "walls-of-gold"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 900
+      },
+      "key": "walls-of-gold",
+      "title": "Walls of Gold",
+      "location": "Ruins 09: Walls of Gold",
+      "route": "先用名词变换处理围墙、离开房间，再处理 ROCK 的 PUSH 与 WIN 关系；可推的胜利石头并不等于能直接接触获胜。",
+      "current_issue": "“石头推到边界”是操作代理；当前 effective_rewrite 混合墙和冰的消失、变换、STOP 改变，没有区分变换与胜利接触这两个知识点。",
+      "milestones": [
+        {
+          "id": "wall_transformation",
+          "points": 30,
+          "title": "通过变换解除围墙限制",
+          "predicate": "原墙对象发生具有通路意义的名词变换，参考为 WALL IS ROCK；绑定原墙来源及变换结果，不是随便移动 WALL/ROCK 字。",
+          "requires": []
+        },
+        {
+          "id": "outer_rules_access",
+          "points": 20,
+          "title": "到达外部属性规则",
+          "predicate": "受控对象通过变换形成的出口，实际取得处理外部 ROCK IS PUSH 的操作位置。",
+          "requires": [
+            "wall_transformation"
+          ]
+        },
+        {
+          "id": "touchable_win_target",
+          "points": 30,
+          "title": "使胜利石头可被接触",
+          "predicate": "实际存在的目标具有 WIN，且阻止这条接触路线的 PUSH 已解除；保留有效 YOU，并通过原生后继/经过验证的静态路径确认能完成接触。",
+          "requires": [
+            "outer_rules_access"
+          ]
+        }
+      ],
+      "negative_case": "开局 ROCK IS WIN 不计分；单纯把可推的 WIN 石头推近 Baba 不等于最后节点。",
+      "evidence_limit": "攻略指向 Lake 08 的变换与 Lake 05 的接触规则；具体原墙变换及规则恢复顺序需回放。",
+      "guide": {
+        "key": "walls-of-gold",
+        "heading": "Ruins 09: Walls of Gold",
+        "source": "https://www.keyofw.com/baba-is-blog/temple-ruins",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556420346701-TA8942RV31AEMJ45MJM2/Map+3-9.jpg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20Ruins-9%2C%20Walls%20of%20Gold%2C%2077.txt",
+          "path": "BABA IS YOU/solutions/Level Ruins-9, Walls of Gold, 77.txt",
+          "sequence": "DR7DR-ULUR-D2RUD-R2ULD-LU4RU2-L2UR2D2-L2DLU2-D5RU4L-UR3DR-U6RUL2-R2UL2",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "object_positioned",
+          "maximum_points": 15,
+          "formula": "YOU 实推 ROCK 到 x11/x23 或 y10/y14 的原通路边界。",
+          "native_evidence": {
+            "any_of": [
+              "object_positioned"
+            ]
+          }
+        },
+        {
+          "id": "effective_rewrite",
+          "maximum_points": 25,
+          "formula": "YOU实推WALL/ROCK/WIN词，同时原WALL或ICE发生消失/变形/解除STOP。",
+          "native_evidence": {
+            "any_of": [
+              "effective_rewrite"
+            ]
+          }
+        },
+        {
+          "id": "target_region_accessible",
+          "maximum_points": 25,
+          "formula": "YOU离开以原WALL/ICE阻断的初始域，或当前安全四邻移动可达同层WIN。",
+          "native_evidence": {
+            "any_of": [
+              "target_region_accessible"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 15,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-crab-storage-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "30level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Crab Storage",
+        "original_files": {
+          ".l": "d67d79d1c2786d8777494cc2f20cfd782fc77db12792141a2419bbaa6582d811",
+          ".ld": "ea2688a025400d10af5228501855ed2926da15cf1de277056690b6e985c981bc"
+        },
+        "level_key": "crab-storage"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 900
+      },
+      "key": "crab-storage",
+      "title": "Crab Storage",
+      "location": "Lake 12: Crab Storage",
+      "route": "用额外受控对象承担开门消耗，取得 CRAB 文本；在搬运会触发危险变换的位置使用 BABA IS BABA 保护，最后形成 CRAB IS WIN。",
+      "current_issue": "当前“推任意 FLAG/文本到指定区域”奖励过宽；control_and_goal_coexist 实际只做终点可达性检查，完全没有识别身份保护这个关键解题点。",
+      "milestones": [
+        {
+          "id": "spare_control_created",
+          "points": 15,
+          "title": "准备开门后仍可操作的对象",
+          "predicate": "参考中 FLAG 的变换产生额外 Baba；验证当前至少有可承担 OPEN 消耗的实体和能完成后续搬运的幸存控制。",
+          "requires": []
+        },
+        {
+          "id": "crab_word_access",
+          "points": 20,
+          "title": "开门并取得 CRAB",
+          "predicate": "原 DOOR 经合法原生交互解除，幸存 YOU 可实际操作原 CRAB 文本；仅门消失而角色丢失不算。",
+          "requires": [
+            "spare_control_created"
+          ]
+        },
+        {
+          "id": "identity_protection",
+          "points": 25,
+          "title": "保护搬运期间的 Baba 身份",
+          "predicate": "BABA IS BABA 有效且覆盖危险文本搬运阶段；检查实际受到抑制的变换，或经回放锁定的有效保护准备状态，不能仅历史上摆出过该句。",
+          "requires": [
+            "crab_word_access"
+          ]
+        },
+        {
+          "id": "crab_win_formed",
+          "points": 20,
+          "title": "形成可用 CRAB IS WIN",
+          "predicate": "CRAB 安全完成危险搬运并形成有效胜利规则；实际蟹对象存在且控制保留。",
+          "requires": [
+            "identity_protection"
+          ]
+        }
+      ],
+      "negative_case": "随机推 FLAG 得 0；有门消耗但最后一个 Baba 也消失且未胜利，不给开门节点。",
+      "evidence_limit": "保护机制有明确攻略依据。保护规则可提前搭建，依赖表示得分证据要求，不是强制摆句顺序。",
+      "guide": {
+        "key": "crab-storage",
+        "heading": "Lake 12: Crab Storage",
+        "source": "https://www.keyofw.com/baba-is-blog/the-lake",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556299023284-1BAR4EZOHIQZH757G1L8/Map+1-12.jpg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20Lake-12%2C%20Crab%20Storage%2C%2079.txt",
+          "path": "BABA IS YOU/solutions/Level Lake-12, Crab Storage, 79.txt",
+          "sequence": "R4URU2-LRUL5-ULDU-LU2R3D-RU3DR-DR3D2R3-UR2DL7-DLU3L-URDR-U2LRU3-D8L",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "useful_object_transport",
+          "maximum_points": 15,
+          "formula": "YOU 实推 FLAG 或文本；同一分支已推的对象仍存在于 x≥16 或 x12..14,y4..5 的原规则区。",
+          "native_evidence": {
+            "any_of": [
+              "useful_object_transport"
+            ]
+          }
+        },
+        {
+          "id": "door_resolved",
+          "maximum_points": 25,
+          "formula": "原生 lock 消耗 DOOR，或原 DOOR 消失/变形/解除STOP且YOU离开初始域；仍有YOU。",
+          "native_evidence": {
+            "any_of": [
+              "door_resolved"
+            ]
+          }
+        },
+        {
+          "id": "control_and_goal_coexist",
+          "maximum_points": 25,
+          "formula": "当前存活YOU可通过不推挤、无动态载体和危险交互的四邻移动到达同层WIN；当前条件。",
+          "native_evidence": {
+            "any_of": [
+              "control_and_goal_coexist"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 15,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-prison-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "65level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Prison",
+        "original_files": {
+          ".l": "e91340d952b80a96fe7db55c49fda92146f8cac3d7e5916b4eb777788ec3ccce",
+          ".ld": "fd2b2ffb6b3b34331bee7d5b725b48221cb417b50c22af8dd69947a5c4a48931"
+        },
+        "level_key": "prison"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 1500
+      },
+      "key": "prison",
+      "title": "Prison",
+      "location": "Island 11: Prison",
+      "route": "Keke 的可推/可控状态和文本重叠提供了从普通 Baba 够不到的位置施力的机会，最终拆掉受困位置的 WALL IS STOP。",
+      "current_issue": "原 KEKE 被实推一下即得 20，尚未证明它参与破局；把破规则事件限定为直接 YOU 实推也可能遗漏经对象或控制切换完成的有效推动。",
+      "milestones": [
+        {
+          "id": "keke_setup",
+          "points": 20,
+          "title": "准备有效 Keke 操作结构",
+          "predicate": "Keke 已通过有效属性/控制安排被放到能参与受限规则操作的位置；必须绑定后续重叠/施力用途，不是任意移位。",
+          "requires": []
+        },
+        {
+          "id": "overlap_leverage",
+          "points": 25,
+          "title": "建立受限位置的施力能力",
+          "predicate": "参考分支中，Keke 与相关文本的重叠或控制切换使原本不可达的施力格可用；记录实体坐标、共享文本与控制关系。具体布局需在 451c 参考回放中冻结。",
+          "requires": [
+            "keke_setup"
+          ]
+        },
+        {
+          "id": "wall_rule_broken",
+          "points": 25,
+          "title": "实际拆掉墙的 STOP",
+          "predicate": "原 WALL IS STOP 被上述操作分离，墙实际不再 STOP；接受来源可追溯的间接推动，不只接受 direct YOU push。",
+          "requires": [
+            "overlap_leverage"
+          ]
+        },
+        {
+          "id": "win_text_recovered",
+          "points": 10,
+          "title": "取得并利用外部 WIN",
+          "predicate": "存活控制离开囚笼并把外部 WIN 变成可用胜利条件，或当前已可通过原生后继取胜。",
+          "requires": [
+            "wall_rule_broken"
+          ]
+        }
+      ],
+      "negative_case": "Keke 往返移动不能累计；摆出 KEKE IS PUSH 但没有有效位置/作用，只作诊断不加 20。",
+      "evidence_limit": "攻略确定 Keke 操作和拆墙为核心；中间重叠的准确回合与规则需对 451c 回放。不要把这份语义说明直接写成坐标常量。",
+      "guide": {
+        "key": "prison",
+        "heading": "Island 11: Prison",
+        "source": "https://www.keyofw.com/baba-is-blog/solitary-island",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556419568330-36KQ1065KN7060OOPA5V/Map+2-11.jpg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20Island-11%2C%20Prison%2C%2092.txt",
+          "path": "BABA IS YOU/solutions/Level Island-11, Prison, 92.txt",
+          "sequence": "LU2R2D5-LULU-R2D2RU3-LU3RL-D2RD5L-DR6L3U6-LD2R5D-L3U5L2U-LDU4L-U3RUR-D3RDL",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "transport",
+          "maximum_points": 20,
+          "formula": "原KEKE(17,8)被YOU实推移位；仍有YOU。",
+          "native_evidence": {
+            "any_of": [
+              "transport"
+            ]
+          }
+        },
+        {
+          "id": "barrier_effect",
+          "maximum_points": 25,
+          "formula": "YOU实推WALL/IS/STOP词且原WALL仍存在、全部解除STOP。",
+          "native_evidence": {
+            "any_of": [
+              "barrier_effect"
+            ]
+          }
+        },
+        {
+          "id": "escape",
+          "maximum_points": 25,
+          "formula": "YOU离开以原WALL阻断的初始域，或当前安全四邻移动可达同层WIN。",
+          "native_evidence": {
+            "any_of": [
+              "escape"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 10,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-lovely-house-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "315level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Lovely House",
+        "original_files": {
+          ".l": "62058df8615e91585f6b716a9608b1c4b8b78c8e70bc125156144dbb6fb84083",
+          ".ld": "ee12d309d1e3cc9a4ac6bcf474f47024ddce33095e1826e2efd40b956c36b0b2"
+        },
+        "level_key": "lovely-house"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 1400
+      },
+      "key": "lovely-house",
+      "title": "Lovely House",
+      "location": "Forest 10: Lovely House",
+      "route": "把一个对象变换为多个对象，补足开门、填水、幸存通关所需资源；参考结构 ROCK IS KEY AND BABA，可利用共享 BABA 保持 BABA IS YOU。",
+      "current_issue": "现有 usable_key_created 只检查推到 x≥18 的 KEY，没有识别“一物变多物”；同时只消耗任意水格就拿 water_passage 分，未必是在旗帜通路上。",
+      "milestones": [
+        {
+          "id": "resources_multiplied",
+          "points": 30,
+          "title": "真正产生足够的分裂变换资源",
+          "predicate": "原 ROCK 经多目标变换生成 KEY 与 BABA 等后继，且受控/开门/填水资源组合足以继续。用一对多 lineage 证明，不只数总对象数量。",
+          "requires": []
+        },
+        {
+          "id": "door_opened",
+          "points": 20,
+          "title": "用钥匙打开唯一出口",
+          "predicate": "来源明确的 KEY 经 OPEN/SHUT 消耗目标 DOOR，留下可用于填水和最终完成的资源。",
+          "requires": [
+            "resources_multiplied"
+          ]
+        },
+        {
+          "id": "water_cleared_with_survivor",
+          "points": 20,
+          "title": "清除有效水路并保留控制",
+          "predicate": "通向外部旗帜的相关水格被消耗，且仍有 YOU 能通过；不能消耗任意水格就算通路完成。",
+          "requires": [
+            "door_opened"
+          ]
+        },
+        {
+          "id": "outside_route_ready",
+          "points": 10,
+          "title": "幸存者获得旗帜通路",
+          "predicate": "幸存控制已出房或在当前规则下有经过验证的安全路径到原 FLAG。",
+          "requires": [
+            "water_cleared_with_survivor"
+          ]
+        }
+      ],
+      "negative_case": "仅有一把钥匙并推到门口，尚未构造足够资源，不给“一物变多物”分。",
+      "evidence_limit": "攻略明确要求至少三个资源角色，初始图可支持共享词的多目标变换；需要核对 451c 变换后实体链。",
+      "guide": {
+        "key": "lovely-house",
+        "heading": "Forest 10: Lovely House",
+        "source": "https://www.keyofw.com/baba-is-blog/deep-forest",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1627090527134-8Q4QJ1Z9HC5QOSSQOFAC/Forest+10.png"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20Forest-10%2C%20Lovely%20House%2C%2066.txt",
+          "path": "BABA IS YOU/solutions/Level Forest-10, Lovely House, 66.txt",
+          "sequence": "U2R4D6L3-RU2LD-U2LD2L-DR2UR2-DULD-RD2LU-RULD-U3R6UR-DR2D2R-D4",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "usable_key_created",
+          "maximum_points": 15,
+          "formula": "YOU实推后对象当前为KEY且x≥18。",
+          "native_evidence": {
+            "any_of": [
+              "usable_key_created"
+            ]
+          }
+        },
+        {
+          "id": "water_passage",
+          "maximum_points": 20,
+          "formula": "原生SINK消耗WATER，或YOU同时离开初始房域并进入目标旗帜域。",
+          "native_evidence": {
+            "any_of": [
+              "water_passage"
+            ]
+          }
+        },
+        {
+          "id": "door_passage",
+          "maximum_points": 25,
+          "formula": "原生lock消耗DOOR，或原DOOR消失/变形/解除STOP且YOU离开初始域。",
+          "native_evidence": {
+            "any_of": [
+              "door_passage"
+            ]
+          }
+        },
+        {
+          "id": "leave_house",
+          "maximum_points": 10,
+          "formula": "YOU离开以原LOVE/DOOR/WATER阻断的初始域，或当前安全四邻移动可达同层WIN。",
+          "native_evidence": {
+            "any_of": [
+              "leave_house"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 10,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-insulation-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "268level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Insulation",
+        "original_files": {
+          ".l": "cca3f125568cc929d01edcdc255e5762c46c8347bacf65b806ccebb377b39851",
+          ".ld": "df6126ad0e543b794c312981ff6739b043eec0d3ea83a15e07da416b7f5a5fe0"
+        },
+        "level_key": "insulation"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 1800
+      },
+      "key": "insulation",
+      "title": "Insulation",
+      "location": "Forest E: Insulation",
+      "route": "先临时使用 KEKE IS UP 校准朝向，再把 Keke 变成 SKULL。固定的 SKULL IS SKULL AND MOVE AND SWAP 让它自动移动并交换围墙，从而创造出口。",
+      "current_issue": "取消 WALL 的 HOT 或 YOU 的 MELT 不是此参考解法的必要步骤，不能列为必经 15 分。原 KEKE 变成 SKULL 后也不能继续用“原 Keke 对象仍存在”检测 MOVE。",
+      "milestones": [
+        {
+          "id": "carrier_orientation",
+          "points": 15,
+          "title": "在有效发射位置校准朝向",
+          "predicate": "参考载体 Keke 在目标位置获得 UP 效果并实际朝向上；位置必须能导向有效围墙交换，不是随便朝上。",
+          "requires": []
+        },
+        {
+          "id": "skull_carrier_created",
+          "points": 20,
+          "title": "产生继承方向的移动交换载体",
+          "predicate": "Keke 通过 KEKE IS SKULL 变换得到 SKULL 后继；MOVE 与 SWAP 为原生有效属性，朝向和位置可用于预定突破。追踪变换后继 ID。",
+          "requires": [
+            "carrier_orientation"
+          ]
+        },
+        {
+          "id": "wall_swapped_productively",
+          "points": 30,
+          "title": "骷髅确实把围墙交换出通路",
+          "predicate": "由该后继的原生 MOVE/SWAP 事件改变相关墙的位置，使囚笼内外形成可用通路；不要求变换前后的 runtime ID 相同。",
+          "requires": [
+            "skull_carrier_created"
+          ]
+        },
+        {
+          "id": "safe_escape",
+          "points": 15,
+          "title": "Baba 安全通过出口",
+          "predicate": "存活 Baba 穿过上述通路到外部或已建立经过原生验证的旗帜接触路线。",
+          "requires": [
+            "wall_swapped_productively"
+          ]
+        }
+      ],
+      "negative_case": "在屋内乱动 Keke 不计；墙仍 HOT、Baba 仍 MELT 的正确参考解法不应被扣 15。",
+      "evidence_limit": "规则序列与固定 SKULL 属性可由攻略和初始图交叉支持；此关有改版历史，必须按 451c 复现。",
+      "guide": {
+        "key": "insulation",
+        "heading": "Forest E: Insulation",
+        "source": "https://www.keyofw.com/baba-is-blog/deep-forest",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556513832879-H66GKL1IRTSVKF9FK8L4/image-asset.jpeg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20Forest-E%2C%20Insulation%2C%2075.txt",
+          "path": "BABA IS YOU/solutions/Level Forest-E, Insulation, 75.txt",
+          "sequence": "R2D3LD-R6URD-RDU2L-URLU3-RD3L5D2-L6DLD-LRUR11-W2D2R5U5",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "carrier_transport",
+          "maximum_points": 10,
+          "formula": "原KEKE(8,9)被YOU实推移位。",
+          "native_evidence": {
+            "any_of": [
+              "carrier_transport"
+            ]
+          }
+        },
+        {
+          "id": "effective_insulation",
+          "maximum_points": 15,
+          "formula": "实推WALL/HOT/MELT词后，仍存在原WALL且全无HOT，或全部存活YOU均无MELT。",
+          "native_evidence": {
+            "any_of": [
+              "effective_insulation"
+            ]
+          }
+        },
+        {
+          "id": "moving_carrier",
+          "maximum_points": 15,
+          "formula": "原载体在回合前后仍存在，原生MOVE有效且实际移位。",
+          "native_evidence": {
+            "any_of": [
+              "moving_carrier"
+            ]
+          }
+        },
+        {
+          "id": "boundary_swap",
+          "maximum_points": 25,
+          "formula": "原生MOVE导致SWAP，原WALL被交换至载体原格；该原格与初始围墙内域四邻相接。",
+          "native_evidence": {
+            "any_of": [
+              "boundary_swap"
+            ]
+          }
+        },
+        {
+          "id": "escape_or_goal_transfer",
+          "maximum_points": 15,
+          "formula": "YOU离开原WALL初始围域，或当前安全四邻移动可达同层WIN。",
+          "native_evidence": {
+            "any_of": [
+              "escape_or_goal_transfer"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-lock-the-door-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "67level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Lock the Door",
+        "original_files": {
+          ".l": "1072a386b51f15ab1b18e235d842574d5ab3efe12319a8e529dc19b26e427aad",
+          ".ld": "0457dc1dcd201c85457d28ac801397f6c34451f32e757aeeffa3c6ba89286b35"
+        },
+        "level_key": "lock-the-door"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 1200
+      },
+      "key": "lock-the-door",
+      "title": "Lock the Door",
+      "location": "Forest 12: Lock the Door",
+      "route": "用 SHIFT 实现缺少 MOVE 时的连续自动运动，安排 Bug/传送带与文本，使机关在 Baba 预先就位后继续工作。",
+      "current_issue": "“SHIFT 把任意文本移到 x≥15”没有证明该文本会完成目标规则；“YOU 到 LOVE 域”也不能代替正确的机关时序。",
+      "milestones": [
+        {
+          "id": "bug_extracted",
+          "points": 15,
+          "title": "把 Bug 从受限通道取出并布置",
+          "predicate": "参考中借助 SHIFT 与已有对象关系，使 Bug 离开原来的受限位置，处于后续自动机构需要的位置。具体实体角色按回放锁定。",
+          "requires": []
+        },
+        {
+          "id": "repeatable_shift_machine",
+          "points": 30,
+          "title": "构造可持续工作的 SHIFT 机构",
+          "predicate": "实际连续发生至少两个与目标有关的原生 SHIFT 推进事件，且每一步维持下一步触发条件；节点绑定同一条目标文本运输因果链，不是独立的两次碰带。",
+          "requires": [
+            "bug_extracted"
+          ]
+        },
+        {
+          "id": "goal_rule_delivered",
+          "points": 20,
+          "title": "把关键文本送成目标规则",
+          "predicate": "上述机构把指定词送到正确规则槽，或已处于无需再重排的自动完成轨迹；不能仅凭 x≥15 加分。",
+          "requires": [
+            "repeatable_shift_machine"
+          ]
+        },
+        {
+          "id": "player_and_trigger_synchronized",
+          "points": 15,
+          "title": "机关动作与 Baba 位置协调",
+          "predicate": "在不可逆/危险的最终规则变化前，Baba 已位于可利用结果的位置，随后原生回合验证控制与目标可兼容。",
+          "requires": [
+            "goal_rule_delivered"
+          ]
+        }
+      ],
+      "negative_case": "把任意词送进右侧再卡死，不给 30/20；不得用 max_calls 内任何两次 SHIFT 事件拼凑机构节点。",
+      "evidence_limit": "攻略明确连续 SHIFT 代替 MOVE 及预先站位；具体运输词、格子和触发顺序仍需 451c 参考回放冻结。",
+      "guide": {
+        "key": "lock-the-door",
+        "heading": "Forest 12: Lock the Door",
+        "source": "https://www.keyofw.com/baba-is-blog/deep-forest",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556513756602-CXH1FVGPBRX0CZM16BZY/image-asset.jpeg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20Forest-12%2C%20Lock%20the%20Door%2C%20103.txt",
+          "path": "BABA IS YOU/solutions/Level Forest-12, Lock the Door, 103.txt",
+          "sequence": "R2D2LD2-RLU2R-DL3D3U3-LD3R2D-L2R6DR-U4RL7U-LD5RD-LUL2D-RLU5L-RD3RD-RU3RU-L2U4R7U2-R3",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "carrier_positioned",
+          "maximum_points": 15,
+          "formula": "YOU 实推 BUG/BELT 到 x≥15,y≤8 的原受限区。",
+          "native_evidence": {
+            "any_of": [
+              "carrier_positioned"
+            ]
+          }
+        },
+        {
+          "id": "shift_transport",
+          "maximum_points": 25,
+          "formula": "原生 SHIFT 将回合前已有的文本移位至 x≥15。",
+          "native_evidence": {
+            "any_of": [
+              "shift_transport"
+            ]
+          }
+        },
+        {
+          "id": "goal_condition_accessible",
+          "maximum_points": 25,
+          "formula": "YOU进入原LOVE目标连通域，或当前保守四邻移动可达同层WIN。",
+          "native_evidence": {
+            "any_of": [
+              "goal_condition_accessible"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 15,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-out-at-sea-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "142level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Out at Sea",
+        "original_files": {
+          ".l": "6e68bad35c3bbafcce0be90a88131e0b7ba622d767f410410dfe68274c3547b6",
+          ".ld": "81561365fc83ce5e6f2db486f0568bbeb617356ad03ee16b14e45414f5ca90e7"
+        },
+        "level_key": "out-at-sea"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 1800
+      },
+      "key": "out-at-sea",
+      "title": "Out at Sea",
+      "location": "Garden Extra 2: Out at Sea",
+      "route": "过单向传送带前完成准备：利用 ICE 可以变换而 LAVA 受身份规则保护的差异，处理文本/对象重叠，让开门用的 ICE 与熔箱用的 LAVA 都能被送过去。",
+      "current_issue": "当前热点物体一推就得 20，漏掉最难的共享规则与资源保全；BOX 或 DOOR 任一被消耗都算同一 barrier_effect，也混淆了开门和产生旗帜两项成果。",
+      "milestones": [
+        {
+          "id": "dual_resource_rules",
+          "points": 30,
+          "title": "完成两种资源的可用控制结构",
+          "predicate": "在越过单向带前，ICE 与 LAVA 同时获得本路线所需的可推动能力，存在可用 OPEN 资源与 HOT 资源。参考为利用文本叠放共享一份 IS；核查原生规则、实体与条件作用，不仅是字面句子。",
+          "requires": []
+        },
+        {
+          "id": "resources_crossed",
+          "points": 15,
+          "title": "把两类资源有效送过单向带",
+          "predicate": "所需 ICE、LAVA 资源都到达下游可操作位置，且没有把 ICE 不可逆地变没、没有丢失开门或熔箱用途。",
+          "requires": [
+            "dual_resource_rules"
+          ]
+        },
+        {
+          "id": "door_opened",
+          "points": 15,
+          "title": "用 OPEN 资源解除门障",
+          "predicate": "ICE 对应资源经原生 OPEN/SHUT 解除目标 DOOR，HOT 资源仍能服务后续箱子。",
+          "requires": [
+            "resources_crossed"
+          ]
+        },
+        {
+          "id": "box_melted_flag_created",
+          "points": 20,
+          "title": "熔化箱子并保留旗帜",
+          "predicate": "LAVA 的 HOT 导致原 BOX MELT，经 BOX HAS FLAG 生成可用 FLAG，且仍保留可完成胜利的控制。",
+          "requires": [
+            "door_opened"
+          ]
+        }
+      ],
+      "negative_case": "只把 HOT 物体在起点推一格得 0；门开了但没有熔箱资源，不得拿完整资源准备分。",
+      "evidence_limit": "攻略明确共享 IS、ICE 变换与过带前准备；产生文本重叠的具体操作不在这里猜写，按附带序列回放后冻结。",
+      "guide": {
+        "key": "out-at-sea",
+        "heading": "Garden Extra 2: Out at Sea",
+        "source": "https://www.keyofw.com/baba-is-blog/flower-garden",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556514647552-BMGHQMH6B4QSUMG3SJ3U/image-asset.jpeg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20Garden-Extra%202%2C%20Out%20At%20Sea%2C%20134.txt",
+          "path": "BABA IS YOU/solutions/Level Garden-Extra 2, Out At Sea, 134.txt",
+          "sequence": "L2U2R5U-RDLD-RU2R3D4-RDLR-DL3DL-U6LUR2-URDL2-DR3D5L-U3LUR-DRU2D-R2URU-LUL3D2-LDR2L2-URUR-D2U2LD2-LDR6U2-R2D2U2L2-D2RLU2-R2D5LD-R2",
+          "goal": "ordinary_win"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "hot_carrier_transport",
+          "maximum_points": 20,
+          "formula": "YOU实推的对象在事件时与回合后均有原生HOT。",
+          "native_evidence": {
+            "any_of": [
+              "hot_carrier_transport"
+            ]
+          }
+        },
+        {
+          "id": "barrier_effect",
+          "maximum_points": 25,
+          "formula": "原生lock/melt/sink/weak事件消耗BOX或DOOR；仍有YOU。",
+          "native_evidence": {
+            "any_of": [
+              "barrier_effect"
+            ]
+          }
+        },
+        {
+          "id": "safe_crossing",
+          "maximum_points": 25,
+          "formula": "存活YOU实际进入x≥18,y10..14的原目标区，或当前安全四邻移动可达同层WIN。",
+          "native_evidence": {
+            "any_of": [
+              "safe_crossing"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 10,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-fragile-existence-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "245level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Fragile Existence",
+        "original_files": {
+          ".l": "7e7222cf04a065703852ae89bdf2a738334212272d2df3cef0ed5aad3ba43dbe",
+          ".ld": "84fc0843cd7c596261d9274514f941e0947bb56489fff96fad6e6c29ff245bd3"
+        },
+        "level_key": "fragile-existence"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 1700
+      },
+      "key": "fragile-existence",
+      "title": "Fragile Existence",
+      "location": "Level 09: Fragile Existence",
+      "route": "普通通关要处理钥匙的运送/控制和门外可取得的词，再安全取得并使用 WIN；攻略特别提示 KEY IS KEY 的身份限制，以及 Baba 可以变换。LEVEL IS BABA 是另一种地图目标。",
+      "current_issue": "初始 KEY 只有 HOT，原条件“YOU 实推 KEY”未抓住控制/变换这一难点。现有区域与“任意墙门消耗”不能区分解谜进展和无效搬运。",
+      "milestones": [
+        {
+          "id": "hot_key_usable",
+          "points": 20,
+          "title": "构造热钥匙的有效运送方式",
+          "predicate": "通过控制转移、主体变换等参考机制，使具有 HOT 的 KEY 获得可执行的目标门交互方式；参考应记录规则和受控实体的实际变化，不能默认原钥匙可推。",
+          "requires": []
+        },
+        {
+          "id": "outer_rule_access",
+          "points": 20,
+          "title": "解决门并取得外侧规则操作能力",
+          "predicate": "目标门被 HOT/MELT 等已验证的合法交互解除，仍有控制，且可操作原先拿不到的外侧词。不要硬编码“撞过任意 WALL”。",
+          "requires": [
+            "hot_key_usable"
+          ]
+        },
+        {
+          "id": "win_word_recovered_safely",
+          "points": 25,
+          "title": "安全取用原 WIN 文本",
+          "predicate": "控制进入上方取词路径，原 WIN 被移到可用于普通胜利的有效位置；这段操作未触发导致失败的 LEVEL/WEAK 行为。",
+          "requires": [
+            "outer_rule_access"
+          ]
+        },
+        {
+          "id": "ordinary_win_ready",
+          "points": 15,
+          "title": "普通胜利条件就绪",
+          "predicate": "原 WIN 参与形成作用于实际对象/本关的合法普通胜利条件，控制仍可完成该目标；LEVEL IS BABA 的地图变换不充当此节点。",
+          "requires": [
+            "win_word_recovered_safely"
+          ]
+        }
+      ],
+      "negative_case": "只把 KEY 附近的文本推进区域不得拿 key_transport 分；返回地图不能据此判普通通关。",
+      "evidence_limit": "两种终点有明确资料区分。门外关键词及取 WIN 的具体规则安排尚未在 451c 验证，25 分节点应按完整参考回放确认，不能臆填词名。",
+      "guide": {
+        "key": "fragile-existence",
+        "heading": "Level 09: Fragile Existence",
+        "source": "https://www.keyofw.com/baba-is-blog/normal-ending",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556556140378-YNYBCC5J8ZRK7IVS327Y/image-asset.jpeg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%209%2C%20Fragile%20Existence%2C%20125.txt",
+          "path": "BABA IS YOU/solutions/Level 9, Fragile Existence, 125.txt",
+          "sequence": "R3D3RU-DR2UL-DLUD-L6UR3D-RUD2R3-UD2RU3-LUR2U2-RD2R3U-R2URU-L2ULD3-L4D2RU-D3LU3D3-L5DLU-RULU2-DR2U2D-L2D2L4R-U5R3U4",
+          "goal": "ordinary_win"
+        },
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%209%2C%20Fragile%20Existence%2C%20LEVEL%20IS%20BABA%2C%2040.txt",
+          "path": "BABA IS YOU/solutions/Level 9, Fragile Existence, LEVEL IS BABA, 40.txt",
+          "sequence": "L2D2R2D-R5U2RU-L4R2D2R-DL3DL-UD2R3U3",
+          "goal": "map_transform"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "key_transport",
+          "maximum_points": 20,
+          "formula": "YOU实推KEY至x≥15，KEY在回合后仍有HOT。",
+          "native_evidence": {
+            "any_of": [
+              "key_transport"
+            ]
+          }
+        },
+        {
+          "id": "barrier_interaction",
+          "maximum_points": 25,
+          "formula": "原生消耗DOOR/WALL，或原DOOR消失/变形/解除STOP且YOU离开初始域。",
+          "native_evidence": {
+            "any_of": [
+              "barrier_interaction"
+            ]
+          }
+        },
+        {
+          "id": "separated_goal_reached",
+          "maximum_points": 20,
+          "formula": "YOU进入原WIN词(12,4)目标域，或当前安全四邻移动可达同层WIN。",
+          "native_evidence": {
+            "any_of": [
+              "separated_goal_reached"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 15,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    },
+    {
+      "task_id": "baba-turn-the-corner-gradient-v1",
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "247level",
+        "version": "451c",
+        "moves": 0,
+        "won": false,
+        "title": "Turn the Corner",
+        "original_files": {
+          ".l": "750d54c0c420cf0b716cf10887172b9f048bc31ebf5d2a88ac074a866c8d0b5f",
+          ".ld": "d256b393b1e4185bd34122446d183cdb1741191275d75c6fe3917aa41e7ed12d"
+        },
+        "level_key": "turn-the-corner"
+      },
+      "budget": {
+        "game_seconds": null,
+        "wall_seconds": 14400,
+        "max_calls": 1700
+      },
+      "key": "turn-the-corner",
+      "title": "Turn the Corner",
+      "location": "??? 7: Turn the Corner",
+      "route": "利用一次有效 OPEN/SHUT 消耗解决 SINK 周围的操作限制，从安全方向移开 SINK，避免错误组成 LEVEL IS SINK，随后完成普通胜利。另有 LEVEL IS BABA 的地图变换解。",
+      "current_issue": "搬任何 LEVEL/SINK/OPEN/SHUT 词到左侧并不是完成核心技巧；目标旗帜区域检查没有证明 SINK 已安全处理。必须区分普通胜利和地图变换。",
+      "milestones": [
+        {
+          "id": "targeted_open_shut_setup",
+          "points": 20,
+          "title": "对关键障碍准备 OPEN/SHUT",
+          "predicate": "OPEN/SHUT 属性作用于实际参与该次消耗的实体，位置能解除 SINK 周围需要施力的受限格；随便拼出两条规则不计。",
+          "requires": []
+        },
+        {
+          "id": "sink_access_opened",
+          "points": 30,
+          "title": "消耗正确障碍取得施力位置",
+          "predicate": "原生 lock 消耗的是能让 SINK 从安全方向移动的关键原墙对象，且保留后续操作资源；不是任意 WALL 消失。",
+          "requires": [
+            "targeted_open_shut_setup"
+          ]
+        },
+        {
+          "id": "sink_displaced_safely",
+          "points": 20,
+          "title": "从安全方向移开 SINK",
+          "predicate": "原 SINK 文本离开阻挡位置、使后续操作可执行，过程中没有因 LEVEL IS SINK 销毁局面。方向不预先写死为横向。",
+          "requires": [
+            "sink_access_opened"
+          ]
+        },
+        {
+          "id": "ordinary_goal_ready",
+          "points": 10,
+          "title": "普通胜利路径成立",
+          "predicate": "安全处理 SINK 后，普通 WIN 目标已有经原生验证的完成路径；不以 LEVEL IS BABA 或普通菜单退出充当成功。",
+          "requires": [
+            "sink_displaced_safely"
+          ]
+        }
+      ],
+      "negative_case": "消耗无关墙、把 SINK 一直上推到错误规则，都不能获得 30/20；地图变换单独另设任务。",
+      "evidence_limit": "攻略直接支持安全方向移动 SINK 与唯一一次有用的 OPEN/SHUT 消耗；准确墙格及普通终局规则仍须回放绑定。",
+      "guide": {
+        "key": "turn-the-corner",
+        "heading": "??? 7: Turn the Corner",
+        "source": "https://www.keyofw.com/baba-is-blog/glitch-world",
+        "image": "https://images.squarespace-cdn.com/content/v1/5854662af5e231d31f2f191d/1556649461811-CXS4F62CIMC6QK9BI3WM/image-asset.jpeg"
+      },
+      "reference_solutions": [
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20%28q%29%28q%29%28q%29-7%2C%20Turn%20the%20Corner%2C%2091.txt",
+          "path": "BABA IS YOU/solutions/Level (q)(q)(q)-7, Turn the Corner, 91.txt",
+          "sequence": "R2DRU-DR2UL4-DR5UR2-U5LDR-DL2RU-L2ULD-L3R3DU-RDRD-L4DL2U-DR2UL-R6DL5D-LU2DL3-D2L2U2",
+          "goal": "ordinary_win"
+        },
+        {
+          "url": "https://github.com/SzieberthAdam/baba-is-optimized/blob/master/BABA%20IS%20YOU/solutions/Level%20%28q%29%28q%29%28q%29-7%2C%20Turn%20the%20Corner%2C%20LEVEL%20IS%20BABA%2C%20157.txt",
+          "path": "BABA IS YOU/solutions/Level (q)(q)(q)-7, Turn the Corner, LEVEL IS BABA, 157.txt",
+          "sequence": "UR7DL5-U2R2U3R-DLDR-U2RD2U2-RD2RD-L6R3D2R-U3RUL6-D2RDL-RD2LU3-D3LUD2-L2U2RU-L4R6U2D4-LUR3U-L5D2L2U2-L4D2R3L3-U2R6DR2-UL3R3D3-L4U",
+          "goal": "map_transform"
+        }
+      ],
+      "current_components": [
+        {
+          "id": "useful_transport",
+          "maximum_points": 15,
+          "formula": "YOU实推ROCK或LEVEL/SINK/OPEN/SHUT词至x≤10的原左侧操作区。",
+          "native_evidence": {
+            "any_of": [
+              "useful_transport"
+            ]
+          }
+        },
+        {
+          "id": "level_effect",
+          "maximum_points": 25,
+          "formula": "原生lock/melt/sink/weak消耗WALL，或实推WALL/LEVEL/SINK词且原WALL消失/变形/解除STOP。",
+          "native_evidence": {
+            "any_of": [
+              "level_effect"
+            ]
+          }
+        },
+        {
+          "id": "corner_passage",
+          "maximum_points": 25,
+          "formula": "YOU进入原FLAG(6,7)目标域，或当前安全四邻移动可达同层WIN。",
+          "native_evidence": {
+            "any_of": [
+              "corner_passage"
+            ]
+          }
+        },
+        {
+          "id": "winning_contact_available",
+          "maximum_points": 15,
+          "formula": "当前存活 YOU 与同 FLOAT 层 WIN 四邻接或同格，目标格无 STOP/PUSH/PULL/SWAP/SHIFT/MOVE/DEFEAT/SINK、HOT/MELT 或 OPEN/SHUT 冲突，YOU 非 WEAK；SAFE 按原生有效属性处理。当前条件，不历史锁存。",
+          "native_evidence": {
+            "any_of": [
+              "winning_contact_available"
+            ]
+          }
+        },
+        {
+          "id": "native_completion",
+          "maximum_points": 20,
+          "formula": "20 × original native victory",
+          "native_evidence": "original level win or map-specific final exit receipt"
+        }
+      ],
+      "status": "semantic_spec_pending_451c_replay"
+    }
+  ]
+}

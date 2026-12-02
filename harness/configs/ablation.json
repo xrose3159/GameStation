@@ -1,0 +1,13 @@
+{
+  "schema": "gamebench-harness-comparison-v1",
+  "games": ["spire", "polytrack", "osu"],
+  "variants": ["baseline", "vista_memory", "full", "no_memory", "no_structured", "no_async"],
+  "seeds": ["20261013"],
+  "same_model_and_profile_required": true,
+  "same_per_game_budgets_required": true,
+  "paired_trials_required": true,
+  "max_output_tokens": {"spire": 2048, "polytrack": 512, "osu": 256},
+  "native_speed": 1,
+  "model_evaluation_performed": false,
+  "interpretation": "vista_memory is the local API memory adaptation, not official VISTA. Report raw original-game results, latency, token usage, skipped inputs, and source hashes; do not pool with the six-game action-time suite."
+}

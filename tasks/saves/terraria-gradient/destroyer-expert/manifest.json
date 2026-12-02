@@ -1,0 +1,18 @@
+{
+  "task_id": "terraria-destroyer-expert-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "134": 120000
+    },
+    "eater_bodies": 70,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "607efb091acf9da9b6e03c1f1d8ecef4ba5ee5a67ba05f619ba36937cb6c6c8f",
+    "world.wld": "a59e3280ee1c659e162ddba41e35b1e09cd676b6f54f29a54d9d2289317b56dc"
+  }
+}

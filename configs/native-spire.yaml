@@ -1,0 +1,36 @@
+# Separate exploratory protocol. Never added to the six-game aggregate.
+protocol: native-spire-a20-fullrun-v0.1
+seed: '20261013'
+character: IRONCLAD
+ascension: 20
+goal: act3_complete
+profile: fully-unlocked-a20-v1
+opening: neow
+settle_seconds: 0.8
+max_requests: 3000
+max_actions: 3000
+max_wall_seconds: 21600
+request_timeout_seconds: 90
+history_images: 3
+profiles:
+  - id: astra
+    model: gpt-6-astra
+    transport: responses
+    base_url_env: GLM_BASE_URL
+    api_key_env: GLM_API_KEY
+    request_options: {max_output_tokens: 32768}
+  - id: qwen37-plus
+    model: qwen3.7-plus
+    base_url_env: QWEN_BASE_URL
+    api_key_env: QWEN_API_KEY
+    request_options: {temperature: 0, max_tokens: 32768}
+  - id: glm53-flashx
+    model: glm-5.3-flashx
+    base_url_env: GLM_BASE_URL
+    api_key_env: GLM_API_KEY
+    request_options: {temperature: 0, max_tokens: 32768}
+  - id: opus46
+    model: claude-opus-4-6
+    base_url_env: GLM_BASE_URL
+    api_key_env: GLM_API_KEY
+    request_options: {temperature: 0, max_tokens: 32768}

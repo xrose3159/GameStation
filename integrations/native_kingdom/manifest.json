@@ -1,0 +1,185 @@
+{
+  "version": "4.2.33",
+  "installer_sha256": "4e3a825e1d31ed4b5439372b4046f0bcf36de52d1f6582d5d0c4f7ec504abfa8",
+  "executable": {
+    "path": "game/Kingdom Rush Frontiers",
+    "bytes": 430474040,
+    "sha256": "df770cedc51b66d27b188ba9212f0031cf1a67bd77944e97b96c6cd2af789a9a",
+    "zip_crc32": "7e03e9be"
+  },
+  "engine_prefix_bytes": 20213,
+  "engine_prefix_sha256": "721de4fd547c0f9dfa68ae7f839036624f27540a1b5c8c3e173806dae0678686",
+  "seed": 20261019,
+  "levels": {
+    "12": {
+      "name": "The Underpass",
+      "zh": "地下迷宫",
+      "initial_gold": 1200,
+      "wave_groups": 15
+    },
+    "13": {
+      "name": "Beresad's Lair",
+      "zh": "贝莱赛德的巢穴",
+      "initial_gold": 1500,
+      "wave_groups": 15
+    },
+    "14": {
+      "name": "The Dark Descent",
+      "zh": "黑暗深处",
+      "initial_gold": 1700,
+      "wave_groups": 15
+    },
+    "1": {
+      "name": "Hammerhold",
+      "zh": "战锤要塞",
+      "initial_gold": 300,
+      "wave_groups": 6
+    },
+    "2": {
+      "name": "Sandhawk Hamlet",
+      "zh": "沙漠之鹰",
+      "initial_gold": 520,
+      "wave_groups": 8
+    },
+    "3": {
+      "name": "Sape Oasis",
+      "zh": "沙中绿洲",
+      "initial_gold": 520,
+      "wave_groups": 10
+    },
+    "4": {
+      "name": "Dunes of Despair",
+      "zh": "绝望沙丘",
+      "initial_gold": 600,
+      "wave_groups": 14
+    },
+    "5": {
+      "name": "Buccaneer's Den",
+      "zh": "海盗老巢",
+      "initial_gold": 800,
+      "wave_groups": 15
+    },
+    "6": {
+      "name": "Nazeru's Gates",
+      "zh": "纳泽鲁之门",
+      "initial_gold": 1000,
+      "wave_groups": 14
+    },
+    "8": {
+      "name": "Snapvine Bridge",
+      "zh": "断藤大桥",
+      "initial_gold": 1150,
+      "wave_groups": 15
+    },
+    "10": {
+      "name": "Ma'qwa Urqu",
+      "zh": "马克瓦尔可",
+      "initial_gold": 1250,
+      "wave_groups": 15
+    },
+    "11": {
+      "name": "Temple of Saqra",
+      "zh": "萨科拉神庙",
+      "initial_gold": 1400,
+      "wave_groups": 15
+    },
+    "7": {
+      "name": "Crimson Valley",
+      "zh": "Crimson Valley",
+      "initial_gold": 800,
+      "wave_groups": 15
+    },
+    "9": {
+      "name": "Lost Jungle",
+      "zh": "Lost Jungle",
+      "initial_gold": 1000,
+      "wave_groups": 15
+    },
+    "15": {
+      "name": "Emberspike Depths",
+      "zh": "Emberspike Depths",
+      "initial_gold": 1900,
+      "wave_groups": 15
+    },
+    "16": {
+      "name": "Port Tortuga",
+      "zh": "Port Tortuga",
+      "initial_gold": 900,
+      "wave_groups": 15
+    },
+    "18": {
+      "name": "The Sunken Citadel",
+      "zh": "The Sunken Citadel",
+      "initial_gold": 1700,
+      "wave_groups": 15
+    },
+    "19": {
+      "name": "Bonesburg",
+      "zh": "Bonesburg",
+      "initial_gold": 900,
+      "wave_groups": 15
+    },
+    "21": {
+      "name": "Dusk Chateau",
+      "zh": "Dusk Chateau",
+      "initial_gold": 1300,
+      "wave_groups": 15
+    }
+  },
+  "status": "Expanded entry inventory; full native qualification is retained only for original levels 12/13/14. Expanded scenarios are candidates.",
+  "native_scheduler_policy": "same-tick wave coroutines in original creation order; native bodies and data unchanged",
+  "bundled_libraries": {
+    "libSDL2-2.0.so.0": {
+      "bytes": 1227376,
+      "sha256": "d9daa176c912faef10769e23efed4b0daebbd7abbbcb8fa586c5aaadb4ecea6f"
+    },
+    "libfreetype.so.6": {
+      "bytes": 650808,
+      "sha256": "13b4c830a4d40fba06f31bb3ec809a281a39acd25b9d5782979f07a522b713dd"
+    },
+    "liblove.so.0": {
+      "bytes": 24458189,
+      "sha256": "ff6b3c2cf946b19bcb93280f92128b38b9690febc7e944c0f60a4162e80b7033"
+    },
+    "libluajit-5.1.so.2": {
+      "bytes": 456176,
+      "sha256": "e616fccd04ab53e3b15cce27c6abfe6de269a37961c5c05db15c947d60c03497"
+    },
+    "libmodplug.so.1": {
+      "bytes": 319328,
+      "sha256": "2e01a17c7f92afc1ea3214d88052d704114a72c8862f44f10a1db1c399188035"
+    },
+    "libmpg123.so.0": {
+      "bytes": 311192,
+      "sha256": "a69634510d763af11c50ba6040c5f1f6a75ce80d1e5e17d41ee03089d16c0283"
+    },
+    "libogg.so.0": {
+      "bytes": 25848,
+      "sha256": "a15631047e439759a80278c9c95c52fb927430a88dbe65167e725b8598d694eb"
+    },
+    "libopenal.so.1": {
+      "bytes": 364256,
+      "sha256": "bf0f1b36d14d148ac5ef2931ad2d28eaac10eceae383ddc8daf9d3e7f172b8b7"
+    },
+    "libphysfs.so.1": {
+      "bytes": 170112,
+      "sha256": "1e07c90bec8391d570b8f6e17923a1cf1f82ffb9008eb9e0a919212ec5292f5c"
+    },
+    "libtheoradec.so.1": {
+      "bytes": 113024,
+      "sha256": "f1b8245d89140edb4c4bfd45b4189daaa434d7479f05e38dc40ff8aab7349131"
+    },
+    "libvorbis.so.0": {
+      "bytes": 183064,
+      "sha256": "823a9b7fa760787c3e751fe48adf03496939f02bc12a6a180e2cb58ab36aa1f2"
+    },
+    "libvorbisfile.so.3": {
+      "bytes": 35312,
+      "sha256": "4d2f42b431b4b0cd4d38859dd34a8f201bbe6dc6d1ae93feed3cd61e6b7a35b2"
+    }
+  },
+  "native_entry_hashes": {
+    "conf.lua": "9ebeb3ee4dda7aab2672e94f7142fd9b7d7f8115b9e30a385702ce54ed03dfe9",
+    "main.lua": "7deb7b1cb9eef3f38a005cfc5bf5ab2bc742c2b0ca6f8eefb5c5ffecd24d4677"
+  }
+}

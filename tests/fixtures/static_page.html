@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Bench Smoke Page</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  #stage {
+    width: 1280px; height: 720px;
+    background: #f0f4f8;
+    font-family: sans-serif;
+    position: relative;
+  }
+  #info { position: absolute; top: 20px; left: 20px; font-size: 24px; }
+  #counter { font-weight: bold; }
+  #lastkey { font-weight: bold; }
+  #btn {
+    position: absolute; top: 340px; left: 560px;
+    width: 160px; height: 60px; font-size: 24px;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="info">clicks: <span id="counter">0</span> lastkey: <span id="lastkey">-</span></div>
+  <button id="btn">点我</button>
+</div>
+<script>
+  window.__smoke = { clicks: 0, lastKey: null, drags: [] };
+  document.getElementById('btn').addEventListener('click', () => {
+    window.__smoke.clicks += 1;
+    document.getElementById('counter').textContent = window.__smoke.clicks;
+  });
+  window.addEventListener('keydown', (e) => {
+    window.__smoke.lastKey = e.key;
+    document.getElementById('lastkey').textContent = e.key;
+  });
+  window.addEventListener('mouseup', (e) => {
+    window.__smoke.drags.push([e.clientX, e.clientY]);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+{
+  "task_id": "portal-testchmb_a_14-gradient-v1",
+  "map": "testchmb_a_14",
+  "tickrate": 60,
+  "warmup_native_ticks": 300,
+  "spawn_entity": [
+    1472.0,
+    -192.0,
+    289.0
+  ],
+  "settled_entry": null,
+  "entry_candidate": true,
+  "portal_gun": "Original OnNewGame outputs, unmodified; primary-entry qualification pending",
+  "observer": {
+    "source_bsp_sha256": "27287b9897e465ec3aa5b5e44c36031e508ca14f90361263ee8e2c2391331979",
+    "instrumented_bsp_sha256": "f2586304fe8adb6d1b490bfbd744d0c11461c4c150b7eec5b4ec283aaf1f0526",
+    "map": "testchmb_a_14",
+    "version": "portal-native-output-ledger-v2",
+    "native_trigger_contracts": {
+      "cube_acquired": {
+        "hammerid": "20250",
+        "event": "OnPlayerPickup",
+        "contract": {
+          "classname": "prop_physics",
+          "spawnflags": "256",
+          "targetname": "box",
+          "origin": "2683.75 896 1963.75",
+          "model": "models/props/metal_box.mdl"
+        },
+        "observer": "original_output"
+      },
+      "button_player_223933": {
+        "hammerid": "223933",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "1",
+          "targetname": "floor_button_trigger_player_lab4",
+          "origin": "803 674.98 1167.44",
+          "model": "*6",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_player_223933_released": {
+        "hammerid": "223933",
+        "event": "OnEndTouchAll",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "1",
+          "targetname": "floor_button_trigger_player_lab4",
+          "origin": "803 674.98 1167.44",
+          "model": "*6",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_box_223936": {
+        "hammerid": "223936",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "76",
+          "filtername": "filter_boxes",
+          "targetname": "floor_button_trigger_box_lab4",
+          "origin": "803 674.98 1168.15",
+          "model": "*7",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_box_223936_released": {
+        "hammerid": "223936",
+        "event": "OnEndTouchAll",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "76",
+          "filtername": "filter_boxes",
+          "targetname": "floor_button_trigger_box_lab4",
+          "origin": "803 674.98 1168.15",
+          "model": "*7",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "cube_receiver": {
+        "hammerid": "45440",
+        "event": "OnTrigger",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_combine_ballpermit_alt",
+          "targetname": "ball_trap_10",
+          "origin": "3424.32 2357.34 840",
+          "model": "*24",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "main_room": {
+        "hammerid": "118829",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1",
+          "targetname": "start_spinning_launchers",
+          "origin": "1472 1120 1464",
+          "model": "*31",
+          "StartDisabled": "0"
+        },
+        "observer": "passive_brush"
+      },
+      "exit_access": {
+        "hammerid": "249870",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1",
+          "origin": "-1296 -384 3392",
+          "model": "*45",
+          "StartDisabled": "0"
+        },
+        "observer": "passive_brush"
+      },
+      "native_exit": {
+        "hammerid": "271621",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1",
+          "targetname": "a14_a15_trigger_elevator_close",
+          "origin": "-1548 -384 3386.5",
+          "model": "*58",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "finale_entry": {
+        "hammerid": "732293",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_autosave",
+          "model": "*109"
+        },
+        "observer": "passive_brush"
+      }
+    }
+  },
+  "source_sha256": {
+    "portal/bin/server.so": "2175489757345cfc3cf6fe7f1593b1ac9b7ae4b88618a8b9dbbb81a5030db89f",
+    "portal/bin/client.so": "8d5039e4504e1616029fa0cbdb250b30feaddad3f3ee129cf36a020604a62a9c",
+    "bin/engine.so": "648896a8b0d753f2d9ce9f828d25538a9cb0f9e5bf18187397bcaf976610e34c",
+    "hl2_linux": "3620292bc1aed03a31d176c57daa1bf2058f3825bbea1d27806db595f42dfb2d"
+  }
+}

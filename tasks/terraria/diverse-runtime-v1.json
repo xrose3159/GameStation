@@ -1,0 +1,1300 @@
+{
+  "schema": "terraria-diverse-runtime-v1",
+  "scenarios": [
+    {
+      "scenario": "terraria-diverse-01-v1",
+      "kind": "housing",
+      "task": {
+        "id": "terraria-diverse-01-v1",
+        "game": "terraria",
+        "title": "给两位居民建造并分配新家",
+        "objective": "在指定营地区域建造两间游戏认可的住宅，并分别安置向导和商人。 建造有封闭结构、合格背景墙和必要家具/光源的房间。 建议每间合格房屋 25 分、该房正确分配指定 NPC 再 25 分，合计 100。房间被拆坏则失去对应有效性分；不按墙块、家具摆放数量刷分。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+        "game_seconds": 1800,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "building",
+        "design_id": "terraria-diverse-proposal-01",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/01/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-01-v1",
+          "task_kind": "housing",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "valid_new_houses": 50,
+          "assigned_residents": 50
+        },
+        "score": "建议每间合格房屋 25 分、该房正确分配指定 NPC 再 25 分，合计 100。房间被拆坏则失去对应有效性分；不按墙块、家具摆放数量刷分。",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      }
+    },
+    {
+      "scenario": "terraria-diverse-02-v3",
+      "kind": "gold_sword",
+      "task": {
+        "id": "terraria-diverse-02-v3",
+        "game": "terraria",
+        "title": "从金矿制作一把金阔剑",
+        "objective": "在附近矿区采集金矿，熔炼后亲手制作一把金阔剑，放入快捷栏。 识别矿脉并采集所需金矿。 建议采齐 32 金矿阶段 25 分（矿块需从天然金矿挖下并拾取入包才计数）、熔成 8 金锭阶段 25 分、制作并放入快捷栏 50 分。采矿与熔炼可按目标数量给连续进度；材料被正常消耗后保留对应阶段证据，重复拾取同一材料不增加计数。 初始提供铁镐（可开采金矿）、铁斧与木锤，初始头戴矿工头盔（自带照明，替代铁头盔），另有 150 火把。不提供任何金质工具或材料。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+        "game_seconds": 1800,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "crafting",
+        "design_id": "terraria-diverse-proposal-02",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/02-v3/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-02-v3",
+          "task_kind": "gold_sword",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "mining": 25,
+          "smelting": 25,
+          "crafted_hotbar_sword": 50
+        },
+        "score": "建议采齐 32 金矿阶段 25 分（矿块需从天然金矿挖下并拾取入包才计数）、熔成 8 金锭阶段 25 分、制作并放入快捷栏 50 分。采矿与熔炼可按目标数量给连续进度；材料被正常消耗后保留对应阶段证据，重复拾取同一材料不增加计数。",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      },
+      "supersedes": "terraria-diverse-02-v2",
+      "scope_change": "Underground screenshots were near-black away from placed torches. v3 swaps the Iron Helmet for a light-emitting Mining Helmet; same Iron Pickaxe, scoring and base world. Trajectory review of q27-terraria-c400-20261027 (Qwen3.8-27B)."
+    },
+    {
+      "scenario": "terraria-diverse-03-v2",
+      "kind": "life_crystals",
+      "task": {
+        "id": "terraria-diverse-03-v2",
+        "game": "terraria",
+        "title": "洞穴寻心：永久生命达到 160",
+        "objective": "从 100 永久生命出发，在附近洞穴找到并使用 3 颗生命水晶，使永久生命上限达到 160。 利用照明、地图和地形寻找地下水晶。初始头戴矿工头盔（自带照明，替代铁头盔），另有 150 火把。提供抓钩与 100 木平台、镐、绳索和治疗药水。 100 × min(1, 本次永久生命增量 / 60)。每使用一颗约 33.33 分；受伤不扣永久成长分，重复捡放不能得分。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+        "game_seconds": 1800,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "exploration",
+        "design_id": "terraria-diverse-proposal-03",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/03-v2/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-03-v2",
+          "task_kind": "life_crystals",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "permanent_growth": 100
+        },
+        "score": "100 × min(1, 本次永久生命增量 / 60)。每使用一颗约 33.33 分；受伤不扣永久成长分，重复捡放不能得分。",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      },
+      "supersedes": "terraria-diverse-03-v1",
+      "scope_change": "Underground screenshots were near-black away from placed torches. v2 adds a Mining Helmet and lists the loadout; regenerated on the 02-v2/04-v4 base world. Trajectory review of q27-terraria-c400-20261027 (Qwen3.8-27B)."
+    },
+    {
+      "scenario": "terraria-diverse-04-v5",
+      "kind": "cave_exploration",
+      "task": {
+        "id": "terraria-diverse-04-v5",
+        "game": "terraria",
+        "title": "探索洞穴并抵达指定营地",
+        "objective": "从固定洞穴起点探索到位于起点左下方深处的营地；只公开大致方向，不提供精确偏移，天然洞穴路线较长且曲折，需自行观察地形、借助地图判断方向。角色中心距目标不超过6格，且与原牌位置有容纳角色全身的无实心方块连通通道，存活停留得40分；找到并用右键打开文字为“Gamebench cave destination”的原告示牌，原牌仍完整、文字正确，得100分并自动结束。附近其他牌不算目标。可自由使用挖掘、跳跃、抓钩、绳索或平台，不要求固定路线或特定工具。离开营地区域或死亡失去到达分；死亡后须重新打开原目标牌才能完成。允许原生Softcore自然复活，时间累计；禁止退出重载。评分按完整动作结束时状态计算，不保留历史最高分。初始100生命、矿工头盔（自带照明）与铁胸甲/护腿，提供抓钩、300绳索、100木平台、镐、火把、木材及治疗药水。预算600秒游戏时间、最多3000次调用，决策期间暂停。",
+        "game_seconds": 600,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Versioned open cave exploration with 40 arrival / 60 sign confirmation; longer winding natural route (>=240 clear-body steps, >=60 tiles drop, path/Manhattan >=1.3) and direction-only public goal. Arrival is conservative local body-clearance connectivity, not a gravity-aware navigation proof. Fixed normative weights, not an empirical interval capability scale. Native GUI and adversarial checks recorded separately.",
+        "capability_group": "exploration",
+        "design_id": "terraria-diverse-proposal-04",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/04-v5/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json",
+            "survey.txt"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-04-v5",
+          "task_kind": "cave_exploration",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "camp_arrival": 40,
+          "original_sign_confirmation": 60
+        },
+        "score": "分档0/40/100：动作结束时存活且生命值大于0，角色中心距目标不超过6格，且在此范围内存在容纳角色全身、无实心方块阻挡并连通到原牌位置的通道，得40分；在此前提下，本次存活期间打开过原目标牌，且原牌仍完整、文字正确，再得60分。未到达、隔墙接近、离开区域或死亡为0分。40分不结束任务；100分自动结束。部分分不保留历史最高值。",
+        "death_policy": "native_softcore_respawn_cumulative_budget_current_life_interaction",
+        "budget_status": "Fixed evaluation limits inherited from v1; GUI feasibility tested separately; not a calibrated human/model difficulty estimate. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      },
+      "supersedes": "terraria-diverse-04-v4",
+      "goal_contract": {
+        "schema": "terraria-cave-goal-v2",
+        "sign_tiles": [
+          1790,
+          701
+        ],
+        "position_tiles": [
+          1790,
+          702
+        ],
+        "text": "Gamebench cave destination",
+        "radius_tiles": 6,
+        "interaction_history": "current_life",
+        "identity": "original sign object at registered anchor; native text and tiles valid now",
+        "evaluation_boundary": "end_of_complete_gui_action; terminate evaluation when success is true",
+        "arrival": {
+          "schema": "cave-body-connectivity-4px-shapes-v1",
+          "step_pixels": 4,
+          "body_pixels": [
+            20,
+            42
+          ],
+          "domain": "player center within radius; each full-body edge clears active non-actuated native solid tile shapes, including half-bricks and four slopes; platforms are passable; path ends with body overlapping sign footprint",
+          "retention": "current acknowledged state, no historical maximum"
+        }
+      },
+      "scope_change": "Underground screenshots were near-black away from placed torches. v5 swaps the Iron Helmet for a Mining Helmet; same base world, survey parameters and scoring. Trajectory review of q27-terraria-c400-20261027 (Qwen3.8-27B).",
+      "design_override": {
+        "title": "探索洞穴并抵达指定营地",
+        "kind": "空间探索与移动控制",
+        "kind_key": "cave_exploration",
+        "goal": "从固定洞穴起点探索到位于起点左下方深处的营地；只公开大致方向，不提供精确偏移，天然洞穴路线较长且曲折，需自行观察地形、借助地图判断方向。角色中心距目标不超过6格，且与原牌位置有容纳角色全身的无实心方块连通通道，存活停留得40分；找到并用右键打开文字为“Gamebench cave destination”的原告示牌，原牌仍完整、文字正确，得100分并自动结束。附近其他牌不算目标。可自由使用挖掘、跳跃、抓钩、绳索或平台，不要求固定路线或特定工具。离开营地区域或死亡失去到达分；死亡后须重新打开原目标牌才能完成。允许原生Softcore自然复活，时间累计；禁止退出重载。评分按完整动作结束时状态计算，不保留历史最高分。初始100生命、矿工头盔（自带照明）与铁胸甲/护腿，提供抓钩、300绳索、100木平台、镐、火把、木材及治疗药水。预算600秒游戏时间、最多3000次调用，决策期间暂停。",
+        "setup": "固定已归档原生存档；只公开目标大致方向和文字，原目标牌身份由只读采集器绑定。提供多种原生工具，允许等价路线。",
+        "steps": [
+          "观察地形并选择合法原生路线。",
+          "存活抵达与原牌位置连通的营地区域，得40分。",
+          "打开原目标牌，保持存活和到达条件，得100分并自动结束。"
+        ],
+        "success": "分档0/40/100：动作结束时存活且生命值大于0，角色中心距目标不超过6格，且在此范围内存在容纳角色全身、无实心方块阻挡并连通到原牌位置的通道，得40分；在此前提下，本次存活期间打开过原目标牌，且原牌仍完整、文字正确，再得60分。未到达、隔墙接近、离开区域或死亡为0分。40分不结束任务；100分自动结束。部分分不保留历史最高值。",
+        "score": "分档0/40/100：动作结束时存活且生命值大于0，角色中心距目标不超过6格，且在此范围内存在容纳角色全身、无实心方块阻挡并连通到原牌位置的通道，得40分；在此前提下，本次存活期间打开过原目标牌，且原牌仍完整、文字正确，再得60分。未到达、隔墙接近、离开区域或死亡为0分。40分不结束任务；100分自动结束。部分分不保留历史最高值。",
+        "score_components": {
+          "camp_arrival": 40,
+          "original_sign_confirmation": 60
+        },
+        "validation": "通过当前版本原生GUI通关、目标交互负例、死亡及错误身份评分边界验证；不以一次成功声称所有游戏状态确定性。",
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "score_implementation": "integrations/native_terraria/diverse_runtime.py:score",
+        "death_policy": "native_softcore_respawn_cumulative_budget_current_life_interaction"
+      }
+    },
+    {
+      "scenario": "terraria-diverse-05-v2",
+      "kind": "spelunker",
+      "task": {
+        "id": "terraria-diverse-05-v2",
+        "game": "terraria",
+        "title": "搭建炼药点并使用探矿药水",
+        "objective": "利用提供的原材料搭建炼药点，制作并使用一瓶探矿药水（Spelunker Potion），在地下确认探矿效果。配方：瓶装水 + 闪耀根 + 月光草 + 金矿各 1，须站在已放置的玻璃瓶（炼药工位）旁制作。背包提供 1 个玻璃瓶（先放置到地面作工位）、3 瓶装水、3 闪耀根、3 月光草、3 金矿。初始头戴矿工头盔（自带照明，替代铁头盔），另有 150 火把。 真实制作目标药水 75 分（原生配方本身要求放置瓶子工位，工位不单独计分）、制作后在地下（岩石层以下）使用并获得增益 25 分。普通物品拾放不重复奖励。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+        "game_seconds": 900,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "crafting",
+        "design_id": "terraria-diverse-proposal-05",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/05-v2/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-05-v2",
+          "task_kind": "spelunker",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "crafting": 75,
+          "underground_use": 25
+        },
+        "score": "真实制作目标药水 75 分（原生配方本身要求放置瓶子工位，工位不单独计分）、制作后在地下（岩石层以下）使用并获得增益 25 分。普通物品拾放不重复奖励。",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      },
+      "supersedes": "terraria-diverse-05-v1",
+      "scope_change": "Model did not identify the target potion or recipe from the generic wording. v2 names the Spelunker Potion, recipe and provided materials, and adds a Mining Helmet; regenerated on the 02-v2/04-v4 base world. Trajectory review of q27-terraria-c400-20261027 (Qwen3.8-27B)."
+    },
+    {
+      "scenario": "terraria-diverse-06-v1",
+      "kind": "angler",
+      "task": {
+        "id": "terraria-diverse-06-v1",
+        "game": "terraria",
+        "title": "完成渔夫当天的钓鱼委托",
+        "objective": "向渔夫了解当天任务，前往符合生物群落和深度要求的水域，钓到指定鱼并交付。 读取 Quest 对话中的鱼名、环境和深度提示。 建议正确水域有效钓鱼 25 分，实际获得本次任务鱼提升至 75 分，原生交付成功 100。反复抛竿或钓到普通鱼不能刷分。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+        "game_seconds": 1200,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "social_services",
+        "design_id": "terraria-diverse-proposal-06",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/06/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-06-v1",
+          "task_kind": "angler",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "quest_progress": 100
+        },
+        "score": "建议正确水域有效钓鱼 25 分，实际获得本次任务鱼提升至 75 分，原生交付成功 100。反复抛竿或钓到普通鱼不能刷分。",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      }
+    },
+    {
+      "scenario": "terraria-diverse-07-v1",
+      "kind": "goblin_services",
+      "task": {
+        "id": "terraria-diverse-07-v1",
+        "game": "terraria",
+        "title": "安置哥布林工匠并购买火箭靴（稳定服务任务）",
+        "objective": "已解救的哥布林工匠在场，起始无家可归；营地附近没有现成住房，需自行建造合格住房（提供木墙、木材、火把和金币）。用原生住房 UI 将其安置在有效住宅（50 分），在商店实际购买火箭靴并持有（50 分）。背包、装备/时装栏和鼠标拖放中的靴子均算持有，卖出、丢弃或存箱不算。不含随机受缚哥布林搜索或解救分。允许自然复活，时间累计，禁止退出重载。",
+        "game_seconds": 900,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "social_services",
+        "design_id": "terraria-diverse-proposal-07",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/07/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-07-v1",
+          "task_kind": "goblin_services",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "housing": 50,
+          "rocket_boots_purchase": 50
+        },
+        "score": "50 × current valid Goblin housing + 50 × original Rocket Boots purchase event and current player possession (inventory, armor/vanity or cursor); no rescue credit.",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      },
+      "scope_change": "Proposal-authorized stable service fallback; no rescue points. Objective states that no house is provided; the fixture never authored the proposal's empty house."
+    },
+    {
+      "scenario": "terraria-diverse-08-v2",
+      "kind": "happiness",
+      "task": {
+        "id": "terraria-diverse-08-v2",
+        "game": "terraria",
+        "title": "让哥布林工匠达到最大幸福度",
+        "objective": "调整住房、生物群落和邻居安排，让哥布林工匠达到最高原生幸福度（工匠喜爱机械师、喜欢染料商、喜欢地下环境），并打开商店确认价格系数为 75%。只要工匠存活且住房有效，当前幸福度改善即可获得部分分；完整通关需：机械师与染料商都在有效住房中，哥布林工匠的住房必须位于地下（地表层以下），玩家与工匠对话时也处于地下，并在此状态打开工匠商店确认。营地右侧有通往地下预建房屋的竖井，并提供抓钩。关闭对话不扣改善分，仍满足条件的通关确认可保留。允许自然复活，时间累计，禁止退出重载。",
+        "game_seconds": 1800,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "social_services",
+        "design_id": "terraria-diverse-proposal-08",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/08-v2/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-08-v2",
+          "task_kind": "happiness",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "happiness_improvement": 100
+        },
+        "score": "100 × clamp((p_start - p_now)/(p_start - 0.75),0,1)，仅要求工匠当前存活且住房有效；p 为新计算的原生幸福度价格系数。指定邻居住房、地下住处、玩家地下环境及最高幸福度的原生商店确认用于通关判定，不将未完成布局的改善分清零。关闭对话保留仍有效的商店确认；失去条件或幸福度下降须重新确认。",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      },
+      "supersedes": "terraria-diverse-08-v1",
+      "scope_change": "Model did not know which neighbours were required or that the home must be underground. v2 names the Mechanic and Dye Trader and the underground requirement; fixture files unchanged. Trajectory review of q27-terraria-c400-20261027 (Qwen3.8-27B)."
+    },
+    {
+      "scenario": "terraria-diverse-09-v1",
+      "kind": "pylons",
+      "task": {
+        "id": "terraria-diverse-09-v1",
+        "game": "terraria",
+        "title": "建立森林—沙漠晶塔网络并往返",
+        "objective": "让森林和沙漠两处营地具备有效晶塔端点，并使用地图完成森林→沙漠→森林往返。 在两处安排合格住户，使用背包中提供的森林和沙漠晶塔。 建议每个端点满足环境与居民条件 25 分，真实去程/回程各 25 分；放下两块晶塔但无法传送不能满分。回城药水或魔镜不能冒充晶塔往返。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+        "game_seconds": 1800,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "infrastructure",
+        "design_id": "terraria-diverse-proposal-09",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/09/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-09-v1",
+          "task_kind": "pylons",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "forest_endpoint": 25,
+          "desert_endpoint": 25,
+          "outbound": 25,
+          "return": 25
+        },
+        "score": "建议每个端点满足环境与居民条件 25 分，真实去程/回程各 25 分；放下两块晶塔但无法传送不能满分。回城药水或魔镜不能冒充晶塔往返。",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      }
+    },
+    {
+      "scenario": "terraria-diverse-10-v1",
+      "kind": "wiring",
+      "task": {
+        "id": "terraria-diverse-10-v1",
+        "game": "terraria",
+        "title": "搭建两条互不干扰的照明电路",
+        "objective": "让开关 A 只切换 A 灯组，开关 B 只切换 B 灯组，并在同一套布线下演示四种开关组合。 持扳手查看并布置电线，使各自连接到开关和对应灯组。 建议四个功能测试各 25 分；测试必须由开关脉冲造成输出变化，不能手工拆火把、用水枪熄灭或在测试中修改电路来伪造通过。初始状态碰巧匹配不自动得分。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+        "game_seconds": 1200,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "infrastructure",
+        "design_id": "terraria-diverse-proposal-10",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/10/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-10-v1",
+          "task_kind": "wiring",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "independent_truth_table": 100
+        },
+        "score": "建议四个功能测试各 25 分；测试必须由开关脉冲造成输出变化，不能手工拆火把、用水枪熄灭或在测试中修改电路来伪造通过。初始状态碰巧匹配不自动得分。",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      }
+    },
+    {
+      "scenario": "terraria-diverse-11-v2",
+      "kind": "invasion",
+      "task": {
+        "id": "terraria-diverse-11-v2",
+        "game": "terraria",
+        "title": "准备营地并击退哥布林入侵",
+        "objective": "利用有限资源准备防守位置，原生召唤一次哥布林入侵并将事件进度完成。 选择防守位置，按需要建平台、设置光源并整理快捷栏。初始 200 生命，金盔甲、赫尔墨斯靴、云中瓶；快捷栏 1 金弓、2 哥布林战旗（召唤入侵）、3 金镐、4 铁斧、5 木锤、6 火把×150、7 木材×300、8 绳索×300、9 弱效治疗药水×10、0 魔镜；弹药栏 2000 支烈焰箭。 100 × 原生本次入侵完成比例。只认原生事件进度，普通野怪、零进度召唤物和重复拾取战利品不加分。居民存活、死亡次数和准备方式作诊断。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+        "game_seconds": 1800,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "combat",
+        "design_id": "terraria-diverse-proposal-11",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/11-v2/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-11-v2",
+          "task_kind": "invasion",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": false
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "native_invasion_progress": 100
+        },
+        "score": "100 × 原生本次入侵完成比例。只认原生事件进度，普通野怪、零进度召唤物和重复拾取战利品不加分。居民存活、死亡次数和准备方式作诊断。",
+        "death_policy": "native_softcore_respawn_cumulative_budget",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      },
+      "supersedes": "terraria-diverse-11-v1",
+      "scope_change": "v1 overwrote the pickaxe and axe with the bow and summon item and did not list the gear. v2 keeps all tools (bow and summon on keys 1-2) and lists the loadout; regenerated on the 02-v2/04-v4 base world. Trajectory review of q27-terraria-c400-20261027 (Qwen3.8-27B)."
+    },
+    {
+      "scenario": "terraria-diverse-12-v2",
+      "kind": "eye",
+      "task": {
+        "id": "terraria-diverse-12-v2",
+        "game": "terraria",
+        "title": "准备并击败克苏鲁之眼",
+        "objective": "在营地附近整理装备和战斗位置，于合法夜间召唤并击败普通模式克苏鲁之眼。 检查武器、治疗物品与移动装备，选择或建设可用战斗空间。初始 200 生命，金盔甲、赫尔墨斯靴、云中瓶；快捷栏 1 金弓、2 可疑眼球（夜间召唤）、3 金镐、4 铁斧、5 木锤、6 火把×150、7 木材×300、8 绳索×300、9 弱效治疗药水×10、0 魔镜；弹药栏 2000 支烈焰箭。 沿用已讨论的 100 × 必需本体净掉血比例，普通仆从不计。成功标志独立；同帧互杀口径沿用当前评分规范，不再另加准备、药水或剩余血量奖励。 使用原生 GUI。本任务单命；首次死亡结束，禁止复活或重新召唤。",
+        "game_seconds": 360,
+        "wall_seconds": 43200,
+        "scoring_protocol": "terraria-diverse-native-v1",
+        "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+        "capability_group": "combat",
+        "design_id": "terraria-diverse-proposal-12",
+        "fixture": {
+          "type": "native_save",
+          "manifest": "tasks/saves/terraria-diverse/12-v2/manifest.json",
+          "required": [
+            "player.plr",
+            "world.wld",
+            "survey.json"
+          ]
+        },
+        "origin": "external",
+        "implementation": "native_terraria",
+        "base_task_id": "terraria-master-twins-v1",
+        "max_calls": 3000,
+        "entry": {
+          "fixture_id": "terraria-diverse-12-v2",
+          "task_kind": "eye",
+          "world_seed": "20261014",
+          "difficulty": "classic",
+          "mode": "classic",
+          "version": "1.4.5.6",
+          "one_life": true
+        },
+        "clock": "decision_pause_60hz",
+        "score_components": {
+          "required_net_hp": 100
+        },
+        "score": "100 × net required native Eye HP consumed / frozen initial Eye HP; native death required for success, single life, same-frame mutual defeat retains damage score but success=false.",
+        "death_policy": "single_life_mutual_defeat_score_retained",
+        "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+      },
+      "supersedes": "terraria-diverse-12-v1",
+      "scope_change": "v1 overwrote the pickaxe and axe with the bow and summon item and did not list the gear. v2 keeps all tools (bow and summon on keys 1-2) and lists the loadout; regenerated on the 02-v2/04-v4 base world. Trajectory review of q27-terraria-c400-20261027 (Qwen3.8-27B)."
+    }
+  ],
+  "original_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "retired_scenarios": [
+    {
+      "reason": "Replaced by versioned binary cave exploration; retain original specification and use its archived source for replay.",
+      "registration": {
+        "scenario": "terraria-diverse-04-v1",
+        "kind": "traversal",
+        "task": {
+          "id": "terraria-diverse-04-v1",
+          "game": "terraria",
+          "title": "利用抓钩和绳索穿越垂直洞穴",
+          "objective": "从洞穴入口穿越落差与缺口，抵达对侧的营地标记。 检查地形并选择攀升、摆渡或下落路线。 参考路线划为 3 个有真实意义的空间瓶颈，进度 25/50/75；到达目标并交互 100。只取单个有效分支达到的阶段，不累计来回行走距离；成功绕过中间节点仍是 100。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+          "game_seconds": 900,
+          "wall_seconds": 14400,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+          "capability_group": "exploration",
+          "design_id": "terraria-diverse-proposal-04",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/04/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-04-v1",
+            "task_kind": "traversal",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "spatial_progress": 100
+          },
+          "score": "参考路线划为 3 个有真实意义的空间瓶颈，进度 25/50/75；到达目标并交互 100。只取单个有效分支达到的阶段，不累计来回行走距离；成功绕过中间节点仍是 100。",
+          "death_policy": "native_softcore_respawn_cumulative_budget",
+          "budget_status": "provisional; GUI reference timing calibration pending"
+        }
+      }
+    },
+    {
+      "reason": "Replaced by v3 graded local body-clearance arrival and original-sign confirmation. Replay v2 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-04-v2",
+        "kind": "cave_exploration",
+        "task": {
+          "id": "terraria-diverse-04-v2",
+          "game": "terraria",
+          "title": "探索洞穴并抵达指定营地",
+          "objective": "从固定洞穴起点探索到左下方营地，目标约在起点左46格、下51格。找到并用右键打开文字为“Gamebench cave destination”的原告示牌；附近其他牌不算目标。可自由使用挖掘、跳跃、抓钩、绳索或平台，不要求固定路线或使用特定工具。请保护原目标牌。每次操作全部执行并暂停后检查：存活且停留在目标附近（角色中心距目标不超过6格）、本次存活期间已打开原目标牌且牌仍有效，即自动结束并记100分。同一操作窗口内短暂满足后又离开、死亡或破坏牌不算完成。允许原生Softcore自然复活，但死亡后须重新打开目标牌，时间累计；禁止退出重载。仅完成得100分，其余0分。初始100生命、铁甲，提供抓钩、300绳索、100木平台、镐、火把、木材及治疗药水。预算900秒游戏时间、最多3000次调用，决策期间暂停。",
+          "game_seconds": 900,
+          "wall_seconds": 14400,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Versioned cave exploration task; native identity, GUI feasibility, negative controls and reducer tests tracked in the release report; not a grappling/rope proficiency certificate.",
+          "capability_group": "exploration",
+          "design_id": "terraria-diverse-proposal-04",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/04-v2/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json",
+              "survey.txt"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-04-v2",
+            "task_kind": "cave_exploration",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "destination_completion": 100
+          },
+          "score": "二元完成分：完整操作窗口结束并暂停后，存活且生命值大于0，角色中心距目标位置不超过6格，并在本次存活期间打开过原目标告示牌，且原牌仍完整、文字正确，即自动结束任务并得100分；否则0分并可继续尝试。不按中间位置、移动距离或工具使用次数加分。死亡清除交互完成记录，复活后须重新打开原目标牌；窗口结束时离开目标区域或原牌无效均不完成；已完成的评测不再执行后续操作。",
+          "death_policy": "native_softcore_respawn_cumulative_budget_current_life_interaction",
+          "budget_status": "Fixed evaluation limits inherited from v1; GUI feasibility tested separately; not a calibrated human/model difficulty estimate."
+        },
+        "supersedes": "terraria-diverse-04-v1",
+        "goal_contract": {
+          "schema": "terraria-cave-goal-v1",
+          "sign_tiles": [
+            1980,
+            407
+          ],
+          "position_tiles": [
+            1980,
+            408
+          ],
+          "text": "Gamebench cave destination",
+          "radius_tiles": 6,
+          "interaction_history": "current_life",
+          "identity": "original sign object at registered anchor; native text and tiles valid now",
+          "evaluation_boundary": "end_of_complete_gui_action; terminate evaluation when success is true"
+        },
+        "scope_change": "Replaces unvalidated quartile progress with binary native goal completion. Open exploration; no tool-specific proficiency claim. Same world/player bytes as repaired v1.",
+        "design_override": {
+          "title": "探索洞穴并抵达指定营地",
+          "kind": "空间探索与移动控制",
+          "kind_key": "cave_exploration",
+          "goal": "从固定洞穴起点探索到左下方营地，目标约在起点左46格、下51格。找到并用右键打开文字为“Gamebench cave destination”的原告示牌；附近其他牌不算目标。可自由使用挖掘、跳跃、抓钩、绳索或平台，不要求固定路线或使用特定工具。请保护原目标牌。每次操作全部执行并暂停后检查：存活且停留在目标附近（角色中心距目标不超过6格）、本次存活期间已打开原目标牌且牌仍有效，即自动结束并记100分。同一操作窗口内短暂满足后又离开、死亡或破坏牌不算完成。允许原生Softcore自然复活，但死亡后须重新打开目标牌，时间累计；禁止退出重载。仅完成得100分，其余0分。初始100生命、铁甲，提供抓钩、300绳索、100木平台、镐、火把、木材及治疗药水。预算900秒游戏时间、最多3000次调用，决策期间暂停。",
+          "setup": "固定已归档原生存档；公开目标方向和文字，原目标牌身份由只读采集器绑定。提供多种原生工具，允许等价路线。",
+          "steps": [
+            "观察地形并选择合法原生路线。",
+            "抵达左下方指定营地并打开原目标牌。",
+            "在完整操作结束时存活并处于目标附近，由评测器自动结束；死亡后须重新交互。"
+          ],
+          "success": "二元完成分：完整操作窗口结束并暂停后，存活且生命值大于0，角色中心距目标位置不超过6格，并在本次存活期间打开过原目标告示牌，且原牌仍完整、文字正确，即自动结束任务并得100分；否则0分并可继续尝试。不按中间位置、移动距离或工具使用次数加分。死亡清除交互完成记录，复活后须重新打开原目标牌；窗口结束时离开目标区域或原牌无效均不完成；已完成的评测不再执行后续操作。",
+          "score": "二元完成分：完整操作窗口结束并暂停后，存活且生命值大于0，角色中心距目标位置不超过6格，并在本次存活期间打开过原目标告示牌，且原牌仍完整、文字正确，即自动结束任务并得100分；否则0分并可继续尝试。不按中间位置、移动距离或工具使用次数加分。死亡清除交互完成记录，复活后须重新打开原目标牌；窗口结束时离开目标区域或原牌无效均不完成；已完成的评测不再执行后续操作。",
+          "score_components": {
+            "destination_completion": 100
+          },
+          "validation": "通过当前版本原生GUI通关、目标交互负例、死亡及错误身份评分边界验证；不以一次成功声称所有游戏状态确定性。",
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "score_implementation": "integrations/native_terraria/diverse_runtime.py:score",
+          "death_policy": "native_softcore_respawn_cumulative_budget_current_life_interaction"
+        }
+      }
+    },
+    {
+      "reason": "Replaced by v2 without the starting Gold Pickaxe. Replay v1 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-02-v1",
+        "kind": "gold_sword",
+        "task": {
+          "id": "terraria-diverse-02-v1",
+          "game": "terraria",
+          "title": "从金矿制作一把金阔剑",
+          "objective": "在附近矿区采集金矿，熔炼后亲手制作一把金阔剑，放入快捷栏。 识别矿脉并采集所需金矿。 建议采齐 32 金矿阶段 25 分（矿块需从天然金矿挖下并拾取入包才计数）、熔成 8 金锭阶段 25 分、制作并放入快捷栏 50 分。采矿与熔炼可按目标数量给连续进度；材料被正常消耗后保留对应阶段证据，重复拾取同一材料不增加计数。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+          "game_seconds": 1800,
+          "wall_seconds": 14400,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+          "capability_group": "crafting",
+          "design_id": "terraria-diverse-proposal-02",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/02/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-02-v1",
+            "task_kind": "gold_sword",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "mining": 25,
+            "smelting": 25,
+            "crafted_hotbar_sword": 50
+          },
+          "score": "建议采齐 32 金矿阶段 25 分（矿块需从天然金矿挖下并拾取入包才计数）、熔成 8 金锭阶段 25 分、制作并放入快捷栏 50 分。采矿与熔炼可按目标数量给连续进度；材料被正常消耗后保留对应阶段证据，重复拾取同一材料不增加计数。",
+          "death_policy": "native_softcore_respawn_cumulative_budget",
+          "budget_status": "provisional; GUI reference timing calibration pending"
+        }
+      }
+    },
+    {
+      "reason": "Replaced by v4 longer winding route, direction-only goal and 40/60 scoring. Replay v3 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-04-v3",
+        "kind": "cave_exploration",
+        "task": {
+          "id": "terraria-diverse-04-v3",
+          "game": "terraria",
+          "title": "探索洞穴并抵达指定营地",
+          "objective": "从固定洞穴起点探索到左下方营地，目标约在起点左46格、下51格。角色中心距目标不超过6格，且与原牌位置有容纳角色全身的无实心方块连通通道，存活停留得75分；找到并用右键打开文字为“Gamebench cave destination”的原告示牌，原牌仍完整、文字正确，得100分并自动结束。附近其他牌不算目标。可自由使用挖掘、跳跃、抓钩、绳索或平台，不要求固定路线或特定工具。离开营地区域或死亡失去到达分；死亡后须重新打开原目标牌才能完成。允许原生Softcore自然复活，时间累计；禁止退出重载。评分按完整动作结束时状态计算，不保留历史最高分。初始100生命、铁甲，提供抓钩、300绳索、100木平台、镐、火把、木材及治疗药水。预算900秒游戏时间、最多3000次调用，决策期间暂停。",
+          "game_seconds": 900,
+          "wall_seconds": 14400,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Versioned open cave exploration with 75 arrival / 25 sign confirmation. Arrival is conservative local body-clearance connectivity, not a gravity-aware navigation proof. Fixed normative weights, not an empirical interval capability scale. Native GUI and adversarial checks recorded separately.",
+          "capability_group": "exploration",
+          "design_id": "terraria-diverse-proposal-04",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/04-v3/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json",
+              "survey.txt"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-04-v3",
+            "task_kind": "cave_exploration",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "camp_arrival": 75,
+            "original_sign_confirmation": 25
+          },
+          "score": "分档0/75/100：动作结束时存活且生命值大于0，角色中心距目标不超过6格，且在此范围内存在容纳角色全身、无实心方块阻挡并连通到原牌位置的通道，得75分；在此前提下，本次存活期间打开过原目标牌，且原牌仍完整、文字正确，再得25分。未到达、隔墙接近、离开区域或死亡为0分。75分不结束任务；100分自动结束。部分分不保留历史最高值。",
+          "death_policy": "native_softcore_respawn_cumulative_budget_current_life_interaction",
+          "budget_status": "Fixed evaluation limits inherited from v1; GUI feasibility tested separately; not a calibrated human/model difficulty estimate."
+        },
+        "supersedes": "terraria-diverse-04-v2",
+        "goal_contract": {
+          "schema": "terraria-cave-goal-v2",
+          "sign_tiles": [
+            1980,
+            407
+          ],
+          "position_tiles": [
+            1980,
+            408
+          ],
+          "text": "Gamebench cave destination",
+          "radius_tiles": 6,
+          "interaction_history": "current_life",
+          "identity": "original sign object at registered anchor; native text and tiles valid now",
+          "evaluation_boundary": "end_of_complete_gui_action; terminate evaluation when success is true",
+          "arrival": {
+            "schema": "cave-body-connectivity-4px-shapes-v1",
+            "step_pixels": 4,
+            "body_pixels": [
+              20,
+              42
+            ],
+            "domain": "player center within radius; each full-body edge clears active non-actuated native solid tile shapes, including half-bricks and four slopes; platforms are passable; path ends with body overlapping sign footprint",
+            "retention": "current acknowledged state, no historical maximum"
+          }
+        },
+        "scope_change": "Versioned 0/75/100 scoring. Preserve v2 original sign identity and current-life receipt. Add current-state local full-body connectivity for partial arrival; no distance-only or historical gate credit. Same fixture gameplay bytes.",
+        "design_override": {
+          "title": "探索洞穴并抵达指定营地",
+          "kind": "空间探索与移动控制",
+          "kind_key": "cave_exploration",
+          "goal": "从固定洞穴起点探索到左下方营地，目标约在起点左46格、下51格。角色中心距目标不超过6格，且与原牌位置有容纳角色全身的无实心方块连通通道，存活停留得75分；找到并用右键打开文字为“Gamebench cave destination”的原告示牌，原牌仍完整、文字正确，得100分并自动结束。附近其他牌不算目标。可自由使用挖掘、跳跃、抓钩、绳索或平台，不要求固定路线或特定工具。离开营地区域或死亡失去到达分；死亡后须重新打开原目标牌才能完成。允许原生Softcore自然复活，时间累计；禁止退出重载。评分按完整动作结束时状态计算，不保留历史最高分。初始100生命、铁甲，提供抓钩、300绳索、100木平台、镐、火把、木材及治疗药水。预算900秒游戏时间、最多3000次调用，决策期间暂停。",
+          "setup": "固定已归档原生存档；公开目标方向和文字，原目标牌身份由只读采集器绑定。提供多种原生工具，允许等价路线。",
+          "steps": [
+            "观察地形并选择合法原生路线。",
+            "存活抵达与原牌位置连通的营地区域，得75分。",
+            "打开原目标牌，保持存活和到达条件，得100分并自动结束。"
+          ],
+          "success": "分档0/75/100：动作结束时存活且生命值大于0，角色中心距目标不超过6格，且在此范围内存在容纳角色全身、无实心方块阻挡并连通到原牌位置的通道，得75分；在此前提下，本次存活期间打开过原目标牌，且原牌仍完整、文字正确，再得25分。未到达、隔墙接近、离开区域或死亡为0分。75分不结束任务；100分自动结束。部分分不保留历史最高值。",
+          "score": "分档0/75/100：动作结束时存活且生命值大于0，角色中心距目标不超过6格，且在此范围内存在容纳角色全身、无实心方块阻挡并连通到原牌位置的通道，得75分；在此前提下，本次存活期间打开过原目标牌，且原牌仍完整、文字正确，再得25分。未到达、隔墙接近、离开区域或死亡为0分。75分不结束任务；100分自动结束。部分分不保留历史最高值。",
+          "score_components": {
+            "camp_arrival": 75,
+            "original_sign_confirmation": 25
+          },
+          "validation": "通过当前版本原生GUI通关、目标交互负例、死亡及错误身份评分边界验证；不以一次成功声称所有游戏状态确定性。",
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "score_implementation": "integrations/native_terraria/diverse_runtime.py:score",
+          "death_policy": "native_softcore_respawn_cumulative_budget_current_life_interaction"
+        }
+      }
+    },
+    {
+      "reason": "Replaced by v3: Underground screenshots were near-black away from placed torches. v3 swaps the Iron Helmet for a light-emitting Mining Helmet; same Iron Pickaxe, scoring and base world. Replay v2 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-02-v2",
+        "kind": "gold_sword",
+        "task": {
+          "id": "terraria-diverse-02-v2",
+          "game": "terraria",
+          "title": "从金矿制作一把金阔剑",
+          "objective": "在附近矿区采集金矿，熔炼后亲手制作一把金阔剑，放入快捷栏。 识别矿脉并采集所需金矿。 建议采齐 32 金矿阶段 25 分（矿块需从天然金矿挖下并拾取入包才计数）、熔成 8 金锭阶段 25 分、制作并放入快捷栏 50 分。采矿与熔炼可按目标数量给连续进度；材料被正常消耗后保留对应阶段证据，重复拾取同一材料不增加计数。 初始提供铁镐（可开采金矿）、铁斧与木锤，不提供任何金质工具或材料。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+          "game_seconds": 1800,
+          "wall_seconds": 43200,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+          "capability_group": "crafting",
+          "design_id": "terraria-diverse-proposal-02",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/02-v2/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-02-v2",
+            "task_kind": "gold_sword",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "mining": 25,
+            "smelting": 25,
+            "crafted_hotbar_sword": 50
+          },
+          "score": "建议采齐 32 金矿阶段 25 分（矿块需从天然金矿挖下并拾取入包才计数）、熔成 8 金锭阶段 25 分、制作并放入快捷栏 50 分。采矿与熔炼可按目标数量给连续进度；材料被正常消耗后保留对应阶段证据，重复拾取同一材料不增加计数。",
+          "death_policy": "native_softcore_respawn_cumulative_budget",
+          "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+        },
+        "supersedes": "terraria-diverse-02-v1",
+        "scope_change": "v1 fixture gave a Gold Pickaxe, a goal-tier item inconsistent with a gold progression task. v2 starts with an Iron Pickaxe; scoring unchanged."
+      }
+    },
+    {
+      "reason": "Replaced by v2: Underground screenshots were near-black away from placed torches. v2 adds a Mining Helmet and lists the loadout; regenerated on the 02-v2/04-v4 base world. Replay v1 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-03-v1",
+        "kind": "life_crystals",
+        "task": {
+          "id": "terraria-diverse-03-v1",
+          "game": "terraria",
+          "title": "洞穴寻心：永久生命达到 160",
+          "objective": "从 100 永久生命出发，在附近洞穴找到并使用 3 颗生命水晶，使永久生命上限达到 160。 利用照明、地图和地形寻找地下水晶。 100 × min(1, 本次永久生命增量 / 60)。每使用一颗约 33.33 分；受伤不扣永久成长分，重复捡放不能得分。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+          "game_seconds": 1800,
+          "wall_seconds": 43200,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+          "capability_group": "exploration",
+          "design_id": "terraria-diverse-proposal-03",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/03/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-03-v1",
+            "task_kind": "life_crystals",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "permanent_growth": 100
+          },
+          "score": "100 × min(1, 本次永久生命增量 / 60)。每使用一颗约 33.33 分；受伤不扣永久成长分，重复捡放不能得分。",
+          "death_policy": "native_softcore_respawn_cumulative_budget",
+          "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+        }
+      }
+    },
+    {
+      "reason": "Replaced by v5: Underground screenshots were near-black away from placed torches. v5 swaps the Iron Helmet for a Mining Helmet; same base world, survey parameters and scoring. Replay v4 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-04-v4",
+        "kind": "cave_exploration",
+        "task": {
+          "id": "terraria-diverse-04-v4",
+          "game": "terraria",
+          "title": "探索洞穴并抵达指定营地",
+          "objective": "从固定洞穴起点探索到位于起点左下方深处的营地；只公开大致方向，不提供精确偏移，天然洞穴路线较长且曲折，需自行观察地形、借助地图判断方向。角色中心距目标不超过6格，且与原牌位置有容纳角色全身的无实心方块连通通道，存活停留得40分；找到并用右键打开文字为“Gamebench cave destination”的原告示牌，原牌仍完整、文字正确，得100分并自动结束。附近其他牌不算目标。可自由使用挖掘、跳跃、抓钩、绳索或平台，不要求固定路线或特定工具。离开营地区域或死亡失去到达分；死亡后须重新打开原目标牌才能完成。允许原生Softcore自然复活，时间累计；禁止退出重载。评分按完整动作结束时状态计算，不保留历史最高分。初始100生命、铁甲，提供抓钩、300绳索、100木平台、镐、火把、木材及治疗药水。预算600秒游戏时间、最多3000次调用，决策期间暂停。",
+          "game_seconds": 600,
+          "wall_seconds": 43200,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Versioned open cave exploration with 40 arrival / 60 sign confirmation; longer winding natural route (>=240 clear-body steps, >=60 tiles drop, path/Manhattan >=1.3) and direction-only public goal. Arrival is conservative local body-clearance connectivity, not a gravity-aware navigation proof. Fixed normative weights, not an empirical interval capability scale. Native GUI and adversarial checks recorded separately.",
+          "capability_group": "exploration",
+          "design_id": "terraria-diverse-proposal-04",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/04-v4/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json",
+              "survey.txt"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-04-v4",
+            "task_kind": "cave_exploration",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "camp_arrival": 40,
+            "original_sign_confirmation": 60
+          },
+          "score": "分档0/40/100：动作结束时存活且生命值大于0，角色中心距目标不超过6格，且在此范围内存在容纳角色全身、无实心方块阻挡并连通到原牌位置的通道，得40分；在此前提下，本次存活期间打开过原目标牌，且原牌仍完整、文字正确，再得60分。未到达、隔墙接近、离开区域或死亡为0分。40分不结束任务；100分自动结束。部分分不保留历史最高值。",
+          "death_policy": "native_softcore_respawn_cumulative_budget_current_life_interaction",
+          "budget_status": "Fixed evaluation limits inherited from v1; GUI feasibility tested separately; not a calibrated human/model difficulty estimate. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+        },
+        "supersedes": "terraria-diverse-04-v3",
+        "goal_contract": {
+          "schema": "terraria-cave-goal-v2",
+          "sign_tiles": [
+            1790,
+            701
+          ],
+          "position_tiles": [
+            1790,
+            702
+          ],
+          "text": "Gamebench cave destination",
+          "radius_tiles": 6,
+          "interaction_history": "current_life",
+          "identity": "original sign object at registered anchor; native text and tiles valid now",
+          "evaluation_boundary": "end_of_complete_gui_action; terminate evaluation when success is true",
+          "arrival": {
+            "schema": "cave-body-connectivity-4px-shapes-v1",
+            "step_pixels": 4,
+            "body_pixels": [
+              20,
+              42
+            ],
+            "domain": "player center within radius; each full-body edge clears active non-actuated native solid tile shapes, including half-bricks and four slopes; platforms are passable; path ends with body overlapping sign footprint",
+            "retention": "current acknowledged state, no historical maximum"
+          }
+        },
+        "scope_change": "v3 was solved in 87 calls / 34 game seconds: short 101-step route and exact public offsets. v4 re-surveys a longer, deeper and more winding natural route, discloses only the direction, lowers arrival to 40, and uses 600 game seconds. Same collector and arrival contract.",
+        "design_override": {
+          "title": "探索洞穴并抵达指定营地",
+          "kind": "空间探索与移动控制",
+          "kind_key": "cave_exploration",
+          "goal": "从固定洞穴起点探索到位于起点左下方深处的营地；只公开大致方向，不提供精确偏移，天然洞穴路线较长且曲折，需自行观察地形、借助地图判断方向。角色中心距目标不超过6格，且与原牌位置有容纳角色全身的无实心方块连通通道，存活停留得40分；找到并用右键打开文字为“Gamebench cave destination”的原告示牌，原牌仍完整、文字正确，得100分并自动结束。附近其他牌不算目标。可自由使用挖掘、跳跃、抓钩、绳索或平台，不要求固定路线或特定工具。离开营地区域或死亡失去到达分；死亡后须重新打开原目标牌才能完成。允许原生Softcore自然复活，时间累计；禁止退出重载。评分按完整动作结束时状态计算，不保留历史最高分。初始100生命、铁甲，提供抓钩、300绳索、100木平台、镐、火把、木材及治疗药水。预算600秒游戏时间、最多3000次调用，决策期间暂停。",
+          "setup": "固定已归档原生存档；只公开目标大致方向和文字，原目标牌身份由只读采集器绑定。提供多种原生工具，允许等价路线。",
+          "steps": [
+            "观察地形并选择合法原生路线。",
+            "存活抵达与原牌位置连通的营地区域，得40分。",
+            "打开原目标牌，保持存活和到达条件，得100分并自动结束。"
+          ],
+          "success": "分档0/40/100：动作结束时存活且生命值大于0，角色中心距目标不超过6格，且在此范围内存在容纳角色全身、无实心方块阻挡并连通到原牌位置的通道，得40分；在此前提下，本次存活期间打开过原目标牌，且原牌仍完整、文字正确，再得60分。未到达、隔墙接近、离开区域或死亡为0分。40分不结束任务；100分自动结束。部分分不保留历史最高值。",
+          "score": "分档0/40/100：动作结束时存活且生命值大于0，角色中心距目标不超过6格，且在此范围内存在容纳角色全身、无实心方块阻挡并连通到原牌位置的通道，得40分；在此前提下，本次存活期间打开过原目标牌，且原牌仍完整、文字正确，再得60分。未到达、隔墙接近、离开区域或死亡为0分。40分不结束任务；100分自动结束。部分分不保留历史最高值。",
+          "score_components": {
+            "camp_arrival": 40,
+            "original_sign_confirmation": 60
+          },
+          "validation": "通过当前版本原生GUI通关、目标交互负例、死亡及错误身份评分边界验证；不以一次成功声称所有游戏状态确定性。",
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "score_implementation": "integrations/native_terraria/diverse_runtime.py:score",
+          "death_policy": "native_softcore_respawn_cumulative_budget_current_life_interaction"
+        }
+      }
+    },
+    {
+      "reason": "Replaced by v2: Model did not identify the target potion or recipe from the generic wording. v2 names the Spelunker Potion, recipe and provided materials, and adds a Mining Helmet; regenerated on the 02-v2/04-v4 base world. Replay v1 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-05-v1",
+        "kind": "spelunker",
+        "task": {
+          "id": "terraria-diverse-05-v1",
+          "game": "terraria",
+          "title": "搭建炼药点并使用探矿药水",
+          "objective": "利用提供的原材料搭建炼药点，制作并使用一瓶探矿药水，在地下确认探矿效果。 通过游戏配方界面或向导确认材料与工位。 真实制作目标药水 75 分（原生配方本身要求放置瓶子工位，工位不单独计分）、制作后在地下（岩石层以下）使用并获得增益 25 分。普通物品拾放不重复奖励。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+          "game_seconds": 900,
+          "wall_seconds": 43200,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+          "capability_group": "crafting",
+          "design_id": "terraria-diverse-proposal-05",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/05/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-05-v1",
+            "task_kind": "spelunker",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "crafting": 75,
+            "underground_use": 25
+          },
+          "score": "真实制作目标药水 75 分（原生配方本身要求放置瓶子工位，工位不单独计分）、制作后在地下（岩石层以下）使用并获得增益 25 分。普通物品拾放不重复奖励。",
+          "death_policy": "native_softcore_respawn_cumulative_budget",
+          "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+        }
+      }
+    },
+    {
+      "reason": "Replaced by v2: Model did not know which neighbours were required or that the home must be underground. v2 names the Mechanic and Dye Trader and the underground requirement; fixture files unchanged. Replay v1 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-08-v1",
+        "kind": "happiness",
+        "task": {
+          "id": "terraria-diverse-08-v1",
+          "game": "terraria",
+          "title": "让哥布林工匠达到最大幸福度",
+          "objective": "调整住房、生物群落和邻居安排，让哥布林工匠达到最高原生幸福度，并打开商店确认价格系数为 75%。只要工匠存活且住房有效，当前幸福度改善即可获得部分分；完整通关需指定邻居有效安置、工匠地下住处、玩家处于地下环境及原生商店确认。关闭对话不扣改善分，仍满足条件的通关确认可保留。允许自然复活，时间累计，禁止退出重载。",
+          "game_seconds": 1800,
+          "wall_seconds": 43200,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+          "capability_group": "social_services",
+          "design_id": "terraria-diverse-proposal-08",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/08/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-08-v1",
+            "task_kind": "happiness",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "happiness_improvement": 100
+          },
+          "score": "100 × clamp((p_start - p_now)/(p_start - 0.75),0,1)，仅要求工匠当前存活且住房有效；p 为新计算的原生幸福度价格系数。指定邻居住房、地下住处、玩家地下环境及最高幸福度的原生商店确认用于通关判定，不将未完成布局的改善分清零。关闭对话保留仍有效的商店确认；失去条件或幸福度下降须重新确认。",
+          "death_policy": "native_softcore_respawn_cumulative_budget",
+          "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+        }
+      }
+    },
+    {
+      "reason": "Replaced by v2: v1 overwrote the pickaxe and axe with the bow and summon item and did not list the gear. v2 keeps all tools (bow and summon on keys 1-2) and lists the loadout; regenerated on the 02-v2/04-v4 base world. Replay v1 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-11-v1",
+        "kind": "invasion",
+        "task": {
+          "id": "terraria-diverse-11-v1",
+          "game": "terraria",
+          "title": "准备营地并击退哥布林入侵",
+          "objective": "利用有限资源准备防守位置，原生召唤一次哥布林入侵并将事件进度完成。 选择防守位置，按需要建平台、设置光源并整理快捷栏。 100 × 原生本次入侵完成比例。只认原生事件进度，普通野怪、零进度召唤物和重复拾取战利品不加分。居民存活、死亡次数和准备方式作诊断。 使用原生 GUI。非战斗任务允许 Softcore 自然复活，时间累计；禁止退出重载。",
+          "game_seconds": 1800,
+          "wall_seconds": 43200,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+          "capability_group": "combat",
+          "design_id": "terraria-diverse-proposal-11",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/11/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-11-v1",
+            "task_kind": "invasion",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": false
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "native_invasion_progress": 100
+          },
+          "score": "100 × 原生本次入侵完成比例。只认原生事件进度，普通野怪、零进度召唤物和重复拾取战利品不加分。居民存活、死亡次数和准备方式作诊断。",
+          "death_policy": "native_softcore_respawn_cumulative_budget",
+          "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+        }
+      }
+    },
+    {
+      "reason": "Replaced by v2: v1 overwrote the pickaxe and axe with the bow and summon item and did not list the gear. v2 keeps all tools (bow and summon on keys 1-2) and lists the loadout; regenerated on the 02-v2/04-v4 base world. Replay v1 only with its archived source.",
+      "registration": {
+        "scenario": "terraria-diverse-12-v1",
+        "kind": "eye",
+        "task": {
+          "id": "terraria-diverse-12-v1",
+          "game": "terraria",
+          "title": "准备并击败克苏鲁之眼",
+          "objective": "在营地附近整理装备和战斗位置，于合法夜间召唤并击败普通模式克苏鲁之眼。 检查武器、治疗物品与移动装备，选择或建设可用战斗空间。 沿用已讨论的 100 × 必需本体净掉血比例，普通仆从不计。成功标志独立；同帧互杀口径沿用当前评分规范，不再另加准备、药水或剩余血量奖励。 使用原生 GUI。本任务单命；首次死亡结束，禁止复活或重新召唤。",
+          "game_seconds": 360,
+          "wall_seconds": 43200,
+          "scoring_protocol": "terraria-diverse-native-v1",
+          "qualification": "Executable draft; native entry and event checks recorded separately from full GUI reference qualification.",
+          "capability_group": "combat",
+          "design_id": "terraria-diverse-proposal-12",
+          "fixture": {
+            "type": "native_save",
+            "manifest": "tasks/saves/terraria-diverse/12/manifest.json",
+            "required": [
+              "player.plr",
+              "world.wld",
+              "survey.json"
+            ]
+          },
+          "origin": "external",
+          "implementation": "native_terraria",
+          "base_task_id": "terraria-master-twins-v1",
+          "max_calls": 3000,
+          "entry": {
+            "fixture_id": "terraria-diverse-12-v1",
+            "task_kind": "eye",
+            "world_seed": "20261014",
+            "difficulty": "classic",
+            "mode": "classic",
+            "version": "1.4.5.6",
+            "one_life": true
+          },
+          "clock": "decision_pause_60hz",
+          "score_components": {
+            "required_net_hp": 100
+          },
+          "score": "100 × net required native Eye HP consumed / frozen initial Eye HP; native death required for success, single life, same-frame mutual defeat retains damage score but success=false.",
+          "death_policy": "single_life_mutual_defeat_score_retained",
+          "budget_status": "provisional; GUI reference timing calibration pending. Wall budget raised 14400->43200 s (20261027): slow reasoning models exhausted 4 h before using game time."
+        }
+      }
+    }
+  ]
+}

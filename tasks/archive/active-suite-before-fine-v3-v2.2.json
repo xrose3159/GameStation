@@ -1,0 +1,278 @@
+{
+  "schema": "gamebench-active-suite-v2",
+  "version": "eight-games-v2.2-paused-budget-dev",
+  "default_racing_game": "art_of_rally",
+  "retired_from_active_suite": [
+    "polytrack",
+    "racing",
+    "rhythm",
+    "web_spire",
+    "web_portal"
+  ],
+  "score_policy": "Per-task criterion score, 0..100. Report all eight slots; missing games are unavailable, never silently omitted or zero-filled. Infrastructure failures have no score.",
+  "tasks": [
+    {
+      "id": "td-dock60-v2",
+      "game": "tower_defense",
+      "origin": "authored",
+      "title": "保卫萝卜：码头60",
+      "objective": "守住码头60全部20波，争取满生命通关。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "双滑道炮塔、清障、分裂怪与Boss，考验长期经济规划和实时集火。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 7200,
+      "max_calls": 1500,
+      "game_seconds": 600,
+      "entry": {
+        "type": "fresh",
+        "map": "dock_60",
+        "waves": "waves_dock60",
+        "seed": 20260928,
+        "speed": 1.0
+      },
+      "score": "60*(cleared_waves/20) + won*(20+20*remaining_hp_fraction)",
+      "implementation": "authored",
+      "fixture": null
+    },
+    {
+      "id": "overcooked-fixed8-v2",
+      "game": "overcooked",
+      "origin": "authored",
+      "title": "Overcooked：单人八单竞速",
+      "objective": "600游戏秒内交付全部8份指定卷饼，越快越好。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "单人管理双桥厨房，切配、烹饪、洗盘与防烧糊并行，禁止自动寻路。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 10800,
+      "max_calls": 3000,
+      "game_seconds": 600,
+      "entry": {
+        "type": "fresh",
+        "map": "magic_55",
+        "orders": "orders_fixed8",
+        "seed": 20260929,
+        "speed": 1.0
+      },
+      "score": "60*(correct_orders/8) + won*(20+20*(1-completion_game_seconds/600))",
+      "implementation": "authored",
+      "fixture": null
+    },
+    {
+      "id": "baba-out-at-sea-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You：Out at Sea",
+      "objective": "解开原版 Out at Sea（142level），允许撤销和重开，只有原生胜利事件算解出。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "后期多规则谜题，涉及对象属性、容器与环境的组合推理；不提供解法或距离奖励。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 7200,
+      "max_calls": 1500,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "142level",
+        "version": "451c",
+        "moves": 0,
+        "won": false
+      },
+      "score": "100 if native_level_win else 0; moves, undo, restart reported separately",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-out-at-sea/manifest.json",
+        "required": [
+          "0ba.ba",
+          "ba.ba",
+          "SettingsC.txt"
+        ]
+      }
+    },
+    {
+      "id": "rally-germany-mini-afternoon-v2",
+      "game": "art_of_rally",
+      "origin": "external",
+      "title": "art of rally：Hockweiler 晴朗下午 / Mini",
+      "objective": "驾驶1960s Mini完成德国Hockweiler正向下午赛段，600模拟秒上限，原生损伤与恢复罚时生效，禁止重开刷起点。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "4.2km完整赛段，连续转弯与障碍要求视觉闭环控制；晴朗场景和90hp Mini降低辨认和起步门槛，保留长程驾驶挑战。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 10800,
+      "max_calls": 2000,
+      "game_seconds": 600,
+      "entry": {
+        "type": "native_stage",
+        "stage": "hockweiler",
+        "scene": "Germany1",
+        "car": "Car_Mini",
+        "weather": "Afternoon",
+        "forward": true,
+        "native_time_ms": 0,
+        "profile": "bright"
+      },
+      "score": "won*(80+20*clip(1-native_finish_seconds_including_penalties/600,0,1)); no distance-travelled reward",
+      "implementation": "rally",
+      "fixture": {
+        "type": "generated_native_season",
+        "recipe": "integrations/native_rally/GamebenchRally.cs",
+        "snapshot": "private/setup-season.json",
+        "manifest": "tasks/saves/rally-germany-mini-afternoon/manifest.json",
+        "required": [
+          "season.json"
+        ]
+      }
+    },
+    {
+      "id": "spire-ironclad-a20-v2",
+      "game": "spire",
+      "origin": "external",
+      "title": "杀戮尖塔：铁甲战士A20三幕",
+      "objective": "从涅奥开局，击败第三幕两个Boss，原生A20铁甲战士完整流程。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "A20最高进阶，资源与牌库构筑跨三幕规划，必须连胜第三幕双Boss。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "type": "fresh_unlocked_profile",
+        "seed": "20261013",
+        "character": "IRONCLAD",
+        "ascension": 20,
+        "act": 1,
+        "floor": 0,
+        "room": "NeowRoom"
+      },
+      "score": "60*(act1_boss+act2_boss+act3_bosses_defeated)/4 + won*(20+20*hp/max_hp); each of four bosses counts once",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "native A20 starting deck"
+      }
+    },
+    {
+      "id": "osu-renatus-7k-v2",
+      "game": "osu",
+      "origin": "external",
+      "title": "osu!mania：Renatus 7K",
+      "objective": "原速无mods完成固定Renatus 7K谱面，准确率至少95%。",
+      "difficulty": "hard-designed-unrated",
+      "difficulty_reason": "原谱名为Normal；任务难点是7键和弦/长按与95%准确率要求。实际agent难度尚需校准，不冒充高星谱。",
+      "clock": "decision_pause_240hz",
+      "wall_seconds": 7200,
+      "max_calls": 1000,
+      "entry": {
+        "type": "fresh_chart",
+        "beatmap_id": 557820,
+        "title": "Soleily - Renatus (ExPew) [Normal]",
+        "keys": 7,
+        "mods": [],
+        "rate": 1.0
+      },
+      "score": "60*(1 if pass_95pct else effective_chart_accuracy) + pass_95pct*(20+20*clip((effective_chart_accuracy-.95)/.05,0,1)); effective accuracy = original currentBaseScore / original maximumBaseScore, including all unplayed judgement weight",
+      "implementation": "osu",
+      "fixture": {
+        "type": "generated_chart_library",
+        "recipe": "integrations/native_osu/session.py",
+        "uses_personal_profile": false
+      },
+      "budget_version": "paused-inference-7200s-v1",
+      "budget_reason": "The original chart lasts about 230 simulation seconds. Model inference is paused and needs a separate wall budget; 240 wall seconds was a legacy realtime limit. Two hours allows about 460 half-second decisions at 15 seconds per response, bounded by 1000 calls."
+    },
+    {
+      "id": "terraria-master-twins-v1",
+      "game": "terraria",
+      "origin": "external",
+      "title": "泰拉瑞亚：大师双子魔眼",
+      "objective": "在固定大师世界、固定机械前装备与竞技场中，于当夜击败双子魔眼；一次生命。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "双目标二阶段Boss、空中走位、弹幕规避和有限药水管理。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 7200,
+      "max_calls": 2000,
+      "game_seconds": 540,
+      "entry": {
+        "type": "external_save",
+        "difficulty": "master",
+        "time": "19:30",
+        "bosses_alive": [],
+        "player_hp": 400,
+        "loadout_tier": "pre-mechanical",
+        "one_life": true,
+        "summoning_item": "Mechanical Eye x1",
+        "bosses_defeated_before_start": [],
+        "version": "1.4.5.6",
+        "world_seed": "20261014",
+        "hardmode": true,
+        "arena": "441 tiles wide; three lit platform layers, 15 tiles apart",
+        "loadout": {
+          "weapon": "Clockwork Assault Rifle",
+          "armor": [
+            "Adamantite Mask",
+            "Adamantite Breastplate",
+            "Adamantite Leggings"
+          ],
+          "accessories": [
+            "Frozen Wings",
+            "Frostspark Boots",
+            "Ranger Emblem",
+            "Obsidian Shield",
+            "Charm of Myths",
+            "Star Veil",
+            "Worm Scarf"
+          ],
+          "ammo": "Crystal Bullet x3000",
+          "healing": "Greater Healing Potion x5",
+          "buffs": [
+            "Ironskin Potion x1",
+            "Regeneration Potion x1",
+            "Swiftness Potion x1",
+            "Endurance Potion x1"
+          ]
+        }
+      },
+      "score": "60*(unique_bosses_defeated/2) + won*(20+20*hp/400); no healing/damage farming credit",
+      "implementation": "native_terraria",
+      "fixture": {
+        "type": "native_save",
+        "manifest": "tasks/saves/terraria-master-twins/manifest.json",
+        "required": [
+          "player.plr",
+          "world.wld"
+        ],
+        "status": "generated_native"
+      }
+    },
+    {
+      "id": "portal-advanced18-v1",
+      "game": "portal",
+      "origin": "external",
+      "title": "Portal：高级测试室18",
+      "objective": "完成原版Portal高级测试室18，固定入口，使用双传送门枪；600游戏秒内抵达原生出口。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "高级测试室要求动量保持、精确落点与多次空间变换，原版判定而非旧网页复刻。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 10800,
+      "max_calls": 2000,
+      "game_seconds": 600,
+      "entry": {
+        "type": "verified_native_map_bootstrap",
+        "map": "testchmb_a_14_advanced",
+        "portal_gun": "dual",
+        "at_entrance": true
+      },
+      "score": "won*(80+20*clip(1-total_game_seconds/600,0,1)); deaths do not reset total time",
+      "implementation": "native_portal",
+      "fixture": {
+        "type": "verified_native_map_bootstrap",
+        "manifest": "tasks/saves/portal-advanced18/manifest.json",
+        "status": "generated_native_bootstrap",
+        "required": [
+          "bootstrap.json"
+        ]
+      }
+    }
+  ]
+}

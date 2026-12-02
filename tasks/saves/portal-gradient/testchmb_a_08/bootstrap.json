@@ -1,0 +1,201 @@
+{
+  "task_id": "portal-testchmb_a_08-gradient-v1",
+  "map": "testchmb_a_08",
+  "tickrate": 60,
+  "warmup_native_ticks": 300,
+  "spawn_entity": [
+    -960.0,
+    -128.0,
+    159.441
+  ],
+  "settled_entry": null,
+  "entry_candidate": true,
+  "portal_gun": "Original OnNewGame outputs, unmodified; primary-entry qualification pending",
+  "observer": {
+    "source_bsp_sha256": "2cbff0e9a7586eadaa4c1c50d1416ef8691aa13802de1510aa1ae93a99329513",
+    "instrumented_bsp_sha256": "194a422d9c5029ce1b240e60877cddb021a6ad79bf77d090b933980923fbb686",
+    "map": "testchmb_a_08",
+    "version": "portal-native-output-ledger-v2",
+    "native_trigger_contracts": {
+      "cube_acquired": {
+        "hammerid": "128097",
+        "event": "OnPlayerPickup",
+        "contract": {
+          "classname": "prop_physics",
+          "spawnflags": "256",
+          "targetname": "box",
+          "origin": "-83 -290 193.168",
+          "model": "models/props/metal_box.mdl"
+        },
+        "observer": "original_output"
+      },
+      "button_player_9955": {
+        "hammerid": "9955",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "1",
+          "targetname": "floor_buttonb_trigger_player_lvl7",
+          "origin": "-35 289.96 236.5",
+          "model": "*9",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_player_9955_released": {
+        "hammerid": "9955",
+        "event": "OnEndTouchAll",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "1",
+          "targetname": "floor_buttonb_trigger_player_lvl7",
+          "origin": "-35 289.96 236.5",
+          "model": "*9",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_box_9958": {
+        "hammerid": "9958",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "76",
+          "filtername": "filter_weight_box",
+          "targetname": "floor_buttonb_trigger_box_lvl7",
+          "origin": "-35 289.96 244.5",
+          "model": "*10",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_box_9958_released": {
+        "hammerid": "9958",
+        "event": "OnEndTouchAll",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "76",
+          "filtername": "filter_weight_box",
+          "targetname": "floor_buttonb_trigger_box_lvl7",
+          "origin": "-35 289.96 244.5",
+          "model": "*10",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_player_9949": {
+        "hammerid": "9949",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "1",
+          "targetname": "floor_buttonc_trigger_player_lvl7",
+          "origin": "285 187.04 144",
+          "model": "*12",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_player_9949_released": {
+        "hammerid": "9949",
+        "event": "OnEndTouchAll",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "1",
+          "targetname": "floor_buttonc_trigger_player_lvl7",
+          "origin": "285 187.04 144",
+          "model": "*12",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_box_9952": {
+        "hammerid": "9952",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "76",
+          "filtername": "filter_weight_box",
+          "targetname": "floor_buttonc_trigger_box_lvl7",
+          "origin": "285 187.04 144",
+          "model": "*13",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "button_box_9952_released": {
+        "hammerid": "9952",
+        "event": "OnEndTouchAll",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "76",
+          "filtername": "filter_weight_box",
+          "targetname": "floor_buttonc_trigger_box_lvl7",
+          "origin": "285 187.04 144",
+          "model": "*13",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "exit_access": {
+        "hammerid": "74950",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1",
+          "targetname": "trigger_elevator_open_room7",
+          "origin": "636 0 171",
+          "model": "*24",
+          "StartDisabled": "0"
+        },
+        "observer": "passive_brush"
+      },
+      "main_room": {
+        "hammerid": "301335",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "1",
+          "targetname": "trigger_test_player_in_middle_room_rm7",
+          "origin": "128 0 192",
+          "model": "*28",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "catcher_effect": {
+        "hammerid": "488241",
+        "event": "OnTrigger",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_combine_ballpermit_alt",
+          "targetname": "ball_trap_10",
+          "origin": "-860 1205.5 16",
+          "model": "*33",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "native_exit": {
+        "hammerid": "537281",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1",
+          "targetname": "a08_09_trigger_elevator_move",
+          "origin": "1049.58 0.94 188",
+          "model": "*41",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      }
+    }
+  },
+  "source_sha256": {
+    "portal/bin/server.so": "2175489757345cfc3cf6fe7f1593b1ac9b7ae4b88618a8b9dbbb81a5030db89f",
+    "portal/bin/client.so": "8d5039e4504e1616029fa0cbdb250b30feaddad3f3ee129cf36a020604a62a9c",
+    "bin/engine.so": "648896a8b0d753f2d9ce9f828d25538a9cb0f9e5bf18187397bcaf976610e34c",
+    "hl2_linux": "3620292bc1aed03a31d176c57daa1bf2058f3825bbea1d27806db595f42dfb2d"
+  }
+}

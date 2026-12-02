@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gamestation-bench"
+version = "0.2.0"
+description = "Model-only benchmark that measures LLM gameplay in nine original desktop games"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = ["PyYAML>=6,<7", "openai>=1.66,<4", "Pillow>=10,<13", "numpy>=1.26,<3", "python-xlib>=0.33,<1", "websocket-client>=1.8,<2", "zstandard>=0.22,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+vista = ["jsonschema>=4.26,<5", "referencing>=0.35,<1", "requests>=2.31,<3", "python-dotenv>=1,<2"]
+
+[project.scripts]
+game-harness = "harness.__main__:main"
+game-suite = "integrations.suite:main"
+game-bank = "integrations.run_bank:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bench*", "harness*", "integrations*", "third_party*"]
+exclude = ["tests*", "results*"]
+
+[tool.setuptools.package-data]
+harness = ["native/*.java", "native/*.cs", "configs/*.json", "handbooks/*.md", "handbooks/gui/*.md", "handbooks/common/*.md"]
+integrations = ["native_spire/judge/*.java", "native_baba/*.lua", "native_baba/*.c", "native_rally/*.cs", "native_terraria/*.cs", "native_portal/*.c", "native_portal/*.cpp", "native_osu/*.json", "native_itb/*.json", "native_overcooked2/*.json", "native_kingdom/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "slow: full game GUI replays (run explicitly in complete regression)",
+  "games: requires a locally installed original game; deselected in the default run",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 110

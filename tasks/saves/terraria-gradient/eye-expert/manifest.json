@@ -1,0 +1,18 @@
+{
+  "task_id": "terraria-eye-expert-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "4": 3640
+    },
+    "eater_bodies": 70,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "7479d3e25858564516b58e084beb9616ce1b54978a0904b2b4cc771e0bc7be48",
+    "world.wld": "31fa9af045230c782190f6b5e3c11d60ecc81f74cb12a846843d07b4c08763b8"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "4": {
+    "wave_groups": 14,
+    "native_wave_table_sha256": "33a6a11147d5165e4d4d4a11e353c0c7c0c828cd6457f7ec8e29e6a03a1833d9"
+  },
+  "5": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "879863f6630ddf8c44fa4e5f78b6a4c2950b2d7a1339b616d931251e616dc167"
+  },
+  "6": {
+    "wave_groups": 14,
+    "native_wave_table_sha256": "56853e1003fe8042f5371e1a4b06b7aee8a28ac39ca858a91e6a4538ddeaebca"
+  },
+  "7": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "5ce0a82b5fd213e32bae78d98947d145e2f4975d0a9a8e85f3a907f196133352"
+  },
+  "8": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "d62115c03f8c3ff94984839e62be660ad9e72923d12fccb3fe1ecefdd8968d44"
+  },
+  "9": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "f3158fceef89332d85949cac1087c075f26e0d45da185dd6900b47095865e41f"
+  },
+  "10": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "6cc8a3d9c10411d01c8168c994794074fb74dadb0332f6e15ed928fb03520c47"
+  },
+  "11": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "5549b85e79c918e6bdda985a9cb5a21165d4a7b9105daa1536181a53eb77334b"
+  },
+  "12": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "a50681cacbdd5903b7003f51c8457691048f11db49e84cb1aaa487fb7821d0a3"
+  },
+  "13": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "3c828be59450ad926def464204cd19be603d286935a80880194772aa107c6ffc"
+  },
+  "14": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "d33668ba72e8132a44736b5de26833e256e4d92523bfb059c7409f226e7c67e6"
+  },
+  "15": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "47a344f3e6d4bace89bf8dbdae96a3018200f3a7babf60ad4098788a16e9d86f"
+  },
+  "16": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "258cef725eae44d2b1d0979c7bfcd39016845a605416e33a6cbe52908eee8b51"
+  },
+  "18": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "35c3ff38dfff137792daea3bcfbd824c575d527a83588beb807552ae9967d573"
+  },
+  "19": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "9e09030f605fe45d1814f35b55d7bd030a7494df205abb0e541e01ce49d68087"
+  },
+  "21": {
+    "wave_groups": 15,
+    "native_wave_table_sha256": "6a33234e7225c21a62938a9c40d4a56da52da4b9f4c987e66c8df5a92d8d98c9"
+  }
+}

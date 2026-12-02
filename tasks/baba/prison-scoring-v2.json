@@ -1,0 +1,60 @@
+{
+  "protocol": "baba-prison-scoring-candidate-v2",
+  "status": "draft_requires_native_causal_and_repeatability_validation",
+  "level": "65level",
+  "collector": "baba-prison-causal-v2",
+  "quality_action_budget": 1500,
+  "agent_scoring_summary": "Solve the original puzzle. Partial credit reflects verified changes that make the goal reachable. Undo and restart are allowed; evaluation budgets remain cumulative.",
+  "milestones": [
+    {
+      "id": "carrier_transported",
+      "points": 5,
+      "requires": [],
+      "predicate": "Original Keke survives actual displacement queued by native YOU dopush while PUSH; rule formation alone is insufficient."
+    },
+    {
+      "id": "carrier_overlap",
+      "points": 10,
+      "requires": [
+        "carrier_transported"
+      ],
+      "predicate": "That transported Keke overlaps the original trapped STOP word."
+    },
+    {
+      "id": "control_transferred",
+      "points": 15,
+      "requires": [
+        "carrier_overlap"
+      ],
+      "predicate": "That overlapping Keke has native YOU or YOU2 at turn end."
+    },
+    {
+      "id": "walls_released",
+      "points": 20,
+      "requires": [],
+      "predicate": "A native YOU push actually displaces an original trapped WALL/IS/STOP word and surviving original walls no longer have STOP."
+    },
+    {
+      "id": "win_transported",
+      "points": 10,
+      "requires": [
+        "walls_released"
+      ],
+      "predicate": "After original walls are released, original WIN survives actual displacement queued by native YOU dopush. No fixed destination or reference-rule column is required."
+    },
+    {
+      "id": "wall_win_formed",
+      "points": 10,
+      "requires": [
+        "walls_released"
+      ],
+      "predicate": "Surviving original wall objects acquire native WIN after wall release."
+    }
+  ],
+  "aggregation": "Best total from one coherent snapshot, never stitch across branches or attempts. Native victory earns all 70 progress points even for an alternate solution, plus 20 completion and up to 10 action-efficiency points.",
+  "limitations": [
+    "Alternative shifted-rule solution natively demonstrated why the old fixed-column delivery predicate was biased; revised transport predicate still requires native validation.",
+    "Partial rubric represents verified semantic subgoals, not an optimal-solution distance; three-task difficulty comparability remains unqualified.",
+    "1500-action quality scale retained from existing Baba task."
+  ]
+}

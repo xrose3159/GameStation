@@ -1,0 +1,10 @@
+{
+  "schema": "gamebench-save-v1",
+  "task_id": "rally-norway-grunnfor-mini-afternoon-v1",
+  "kind": "native-serialized-season",
+  "files": {
+    "season.json": "58e4f407de3c100b566f4f475f431abdb64b63c1c9a8253a3539e9b29f60d269"
+  },
+  "restore": "Deserialize the locked native Season; verify original stage definition and complete Mini car condition; native LoadFirstStage with no driving during setup.",
+  "source": "Draft derived from original native Mini season serialization and locked original AreaManager.Init stage constants; actual native restore pending."
+}

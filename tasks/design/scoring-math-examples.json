@@ -1,0 +1,310 @@
+{
+  "scope": "Historical synthetic arithmetic from before 2026-10-21 native osu / pure Terraria HP / new kitchen-star rules; not current rules, native qualification or model scores.",
+  "examples": [
+    {
+      "name": "puzzle_initial_zero",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 0,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "baba_is_you-off-limits-design-v1",
+        "game": "baba_is_you",
+        "score": 0.0,
+        "won": false,
+        "components": {
+          "causal_progress": 0,
+          "native_completion": 0.0
+        },
+        "diagnostics": {
+          "milestones": {
+            "boundary_effect": 0,
+            "leave_enclosure": 0,
+            "hazard_passage": 0,
+            "winning_contact_available": 0
+          }
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "puzzle_no_cross_attempt_sum",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 25,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "baba_is_you-off-limits-design-v1",
+        "game": "baba_is_you",
+        "score": 25.0,
+        "won": false,
+        "components": {
+          "causal_progress": 25,
+          "native_completion": 0.0
+        },
+        "diagnostics": {
+          "milestones": {
+            "boundary_effect": 0,
+            "leave_enclosure": 25,
+            "hazard_passage": 0,
+            "winning_contact_available": 0
+          }
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "puzzle_alternative_native_win",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 100,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "baba_is_you-off-limits-design-v1",
+        "game": "baba_is_you",
+        "score": 100.0,
+        "won": true,
+        "components": {
+          "causal_progress": 80.0,
+          "native_completion": 20.0
+        },
+        "diagnostics": {
+          "milestones": {
+            "boundary_effect": 0,
+            "leave_enclosure": 25,
+            "hazard_passage": 0,
+            "winning_contact_available": 0
+          }
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "spire_a15_initial_zero",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 0,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "spire-ironclad-a15-20261013-design-v1",
+        "game": "spire",
+        "score": 0.0,
+        "won": false,
+        "components": {
+          "map_progress": 0.0,
+          "boss_progress": 0.0,
+          "native_completion": 0.0
+        },
+        "diagnostics": {
+          "completed_rows": 0,
+          "bosses_defeated": 0
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "spire_a15_all_native_bosses_win",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 100,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "spire-ironclad-a15-20261013-design-v1",
+        "game": "spire",
+        "score": 100.0,
+        "won": true,
+        "components": {
+          "map_progress": 60.0,
+          "boss_progress": 30.0,
+          "native_completion": 10.0
+        },
+        "diagnostics": {
+          "completed_rows": 0,
+          "bosses_defeated": 3
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "spire_a20_initial_zero",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 0,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "spire-ironclad-a20-20261013-design-v1",
+        "game": "spire",
+        "score": 0.0,
+        "won": false,
+        "components": {
+          "map_progress": 0.0,
+          "boss_progress": 0.0,
+          "native_completion": 0.0
+        },
+        "diagnostics": {
+          "completed_rows": 0,
+          "bosses_defeated": 0
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "spire_a20_all_native_bosses_win",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 100,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "spire-ironclad-a20-20261013-design-v1",
+        "game": "spire",
+        "score": 100.0,
+        "won": true,
+        "components": {
+          "map_progress": 60.0,
+          "boss_progress": 30.0,
+          "native_completion": 10.0
+        },
+        "diagnostics": {
+          "completed_rows": 0,
+          "bosses_defeated": 4
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "kingdom_half_damage_each_wave",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 35,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "kingdom_rush_frontiers-campaign-4-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "score": 35.0,
+        "won": false,
+        "components": {
+          "wave_progress": 35.0,
+          "boss_progress": 0.0,
+          "native_completion": 0.0,
+          "lives_preserved": 0.0
+        },
+        "diagnostics": {
+          "wave_damage_fraction": 0.5,
+          "lives": 20
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "twins_one_of_two_defeated",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 45,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "terraria-twins-expert-design-v1",
+        "game": "terraria",
+        "score": 45.0,
+        "won": false,
+        "components": {
+          "boss_health": 35.0,
+          "native_core_kills": 10.0,
+          "encounter_completion": 0.0
+        },
+        "diagnostics": {
+          "game_seconds": 200,
+          "bosses_defeated": 1
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "mania_no_input",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 0,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "osu-tap-low-design-v1",
+        "game": "osu",
+        "score": 0.0,
+        "won": false,
+        "components": {
+          "full_chart_accuracy": 0.0,
+          "sustained_accuracy": 0.0
+        },
+        "diagnostics": {
+          "full_chart_accuracy": 0.0,
+          "pass_95": false
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "mania_uniform_half",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 50,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "osu-tap-low-design-v1",
+        "game": "osu",
+        "score": 50.0,
+        "won": false,
+        "components": {
+          "full_chart_accuracy": 40.0,
+          "sustained_accuracy": 10.0
+        },
+        "diagnostics": {
+          "full_chart_accuracy": 0.5,
+          "pass_95": false
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "mania_abandoned_second_half",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 45,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "osu-tap-low-design-v1",
+        "game": "osu",
+        "score": 45.0,
+        "won": false,
+        "components": {
+          "full_chart_accuracy": 40.0,
+          "sustained_accuracy": 5.0
+        },
+        "diagnostics": {
+          "full_chart_accuracy": 0.5,
+          "pass_95": false
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    },
+    {
+      "name": "mania_perfect",
+      "synthetic_math_example": true,
+      "model_calls": 0,
+      "expected_score": 100,
+      "result": {
+        "protocol": "native-task-design-scoring-v1",
+        "task_id": "osu-tap-low-design-v1",
+        "game": "osu",
+        "score": 100.0,
+        "won": true,
+        "components": {
+          "full_chart_accuracy": 80.0,
+          "sustained_accuracy": 20.0
+        },
+        "diagnostics": {
+          "full_chart_accuracy": 1.0,
+          "pass_95": true
+        },
+        "scope": "design reducer; native adapter adoption is separate"
+      }
+    }
+  ]
+}

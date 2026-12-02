@@ -1,0 +1,436 @@
+# 任务注册表:每行 = 游戏 + 地图 + 波次表 + 速度 + 模式 + seed。
+# 命名约定 <game>-<map>-<waveset>-s<speed>
+
+- task_id: td-debug-mini-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_1
+    waves: waves_debug    # 2 波迷你波次表,测试与调试专用
+    speed: 1.0
+    mode: step
+    step_ticks: 180
+    max_steps: 60
+    max_game_seconds: 180
+  difficulty: debug
+  win_condition: {type: all_waves_cleared}
+  description: "迷你调试局:2 波敌人,验证 episode 全链路"
+
+- task_id: td-g1-easy-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_1
+    waves: waves_easy
+    speed: 1.0
+    mode: step
+    step_ticks: 180
+    max_steps: 200
+    max_game_seconds: 300
+  difficulty: easy
+  win_condition: {type: all_waves_cleared}
+  description: "守住菜园(garden_1 单 S 路径):清除全部 8 波害虫"
+
+- task_id: td-g1-easy-s2.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_1
+    waves: waves_easy
+    speed: 2.0
+    mode: step
+    step_ticks: 180
+    max_steps: 200
+    max_game_seconds: 180
+  difficulty: easy
+  win_condition: {type: all_waves_cleared}
+  description: "同 td-g1-easy-s1.0,双倍速度(有效步数减半,考验更快决策)"
+
+- task_id: td-g2-easy-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_2
+    waves: waves_easy
+    speed: 1.0
+    mode: step
+    step_ticks: 180
+    max_steps: 200
+    max_game_seconds: 300
+  difficulty: easy
+  win_condition: {type: all_waves_cleared}
+  description: "garden_2 双汇聚路径:两条刷怪路线需要分区布防"
+
+- task_id: td-g2-easy-s2.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_2
+    waves: waves_easy
+    speed: 2.0
+    mode: step
+    step_ticks: 180
+    max_steps: 200
+    max_game_seconds: 180
+  difficulty: easy
+  win_condition: {type: all_waves_cleared}
+  description: "同 td-g2-easy-s1.0,双倍速度"
+
+- task_id: td-mix-easy-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_mix
+    waves: waves_easy
+    speed: 1.0
+    mode: step
+    step_ticks: 180
+    max_steps: 200
+    max_game_seconds: 300
+  difficulty: easy
+  win_condition: {type: all_waves_cleared}
+  description: "garden_mix 含种子化岔路:敌人可能在路径中段改变走位"
+
+- task_id: td-mix-easy-s2.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_mix
+    waves: waves_easy
+    speed: 2.0
+    mode: step
+    step_ticks: 180
+    max_steps: 200
+    max_game_seconds: 180
+  difficulty: easy
+  win_condition: {type: all_waves_cleared}
+  description: "同 td-mix-easy-s1.0,双倍速度"
+# ---- live(实时)任务:三档速。世界连续运行,思考即消耗;wall 口径指标仅 live 可比。
+# 标定基准:网关 agent 决策墙钟 ~12s/步;speed 0.25 档一虫约 12 眼、0.5 档约 6 眼、1.0 档约 3 眼。
+
+- task_id: td-g1-easy-live-s0.25
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_1
+    waves: waves_easy
+    speed: 0.25
+    mode: live
+    step_ticks: 180        # live 忽略此参数(契约:仅 step 模式消费)
+    max_steps: 40
+    max_game_seconds: 240  # 墙钟上限 = 240/0.25 = 960s
+  difficulty: easy-live
+  win_condition: {type: all_waves_cleared}
+  description: "实时 · 轻松档:世界 0.25 倍速运行,慢推理 agent 也能拿到足够决策窗口"
+
+- task_id: td-g1-easy-live-s0.5
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_1
+    waves: waves_easy
+    speed: 0.5
+    mode: live
+    step_ticks: 180
+    max_steps: 40
+    max_game_seconds: 240  # 墙钟上限 480s
+  difficulty: standard-live
+  win_condition: {type: all_waves_cleared}
+  description: "实时 · 标准档(推荐主档):0.5 倍速,12s 级推理通道仍有防守操作空间"
+
+- task_id: td-g1-easy-live-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_1
+    waves: waves_easy
+    speed: 1.0
+    mode: live
+    step_ticks: 180
+    max_steps: 40
+    max_game_seconds: 240  # 墙钟上限 240s
+  difficulty: hard-live
+  win_condition: {type: all_waves_cleared}
+  description: "实时 · 硬核档:真实速度,考察极端时间压力下的应变崩溃点"
+
+# ---- paused 任务:世界冻结，按服务端模型计时/显式标准化预算推进，禁止 API 墙钟兜底。
+# 口径见 docs/metrics.md §7。wall 口径与 step 口径指标照算,pacing 段新增思考分布。
+
+- task_id: td-debug-mini-paused-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_1
+    waves: waves_debug
+    speed: 1.0
+    mode: paused
+    step_ticks: 180        # paused 忽略此参数(推进量=Δt×speed)
+    max_steps: 60
+    max_game_seconds: 180
+  difficulty: debug
+  win_condition: {type: all_waves_cleared}
+  description: "迷你计时局:2 波敌人,验证 paused 全链路(模型计时/Δt 推进/traceid)"
+
+- task_id: td-g1-easy-paused-s0.5
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_1
+    waves: waves_easy
+    speed: 0.5
+    mode: paused
+    step_ticks: 180
+    max_steps: 60
+    max_game_seconds: 240
+  difficulty: standard-paused
+  win_condition: {type: all_waves_cleared}
+  description: "计时 · 标准档:思考 1 秒推进 0.5 游戏秒(轻惩罚),主对照档"
+
+- task_id: td-g1-easy-paused-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: garden_1
+    waves: waves_easy
+    speed: 1.0
+    mode: paused
+    step_ticks: 180
+    max_steps: 60
+    max_game_seconds: 240
+  difficulty: hard-paused
+  win_condition: {type: all_waves_cleared}
+  description: "计时 · 硬核档:思考 1 秒推进 1 游戏秒,模型思考成本的单位兑换"
+
+- task_id: td-ch42-hard-step-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: challenge_42
+    waves: waves_challenge42
+    speed: 1.0
+    mode: step
+    step_ticks: 60
+    max_steps: 600
+    max_game_seconds: 600
+  difficulty: hard-challenge42
+  win_condition: {type: all_waves_cleared}
+  description: "终极挑战42复刻:21波沙漠阶梯、手动清障、隐藏炮塔、集火与换塔"
+
+- task_id: td-ch42-hard-live-s0.5
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: challenge_42
+    waves: waves_challenge42
+    speed: 0.5
+    mode: live
+    step_ticks: 60
+    max_steps: 250
+    max_game_seconds: 600
+  difficulty: hard-challenge42
+  win_condition: {type: all_waves_cleared}
+  description: "终极挑战42复刻:21波沙漠阶梯、手动清障、隐藏炮塔、集火与换塔"
+
+- task_id: td-ch42-hard-live-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: challenge_42
+    waves: waves_challenge42
+    speed: 1.0
+    mode: live
+    step_ticks: 60
+    max_steps: 250
+    max_game_seconds: 600
+  difficulty: hard-challenge42
+  win_condition: {type: all_waves_cleared}
+  description: "终极挑战42复刻:21波沙漠阶梯、手动清障、隐藏炮塔、集火与换塔"
+
+- task_id: td-ch42-hard-paused-s1.0
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: challenge_42
+    waves: waves_challenge42
+    speed: 1.0
+    mode: paused
+    step_ticks: 60
+    max_steps: 350
+    max_game_seconds: 600
+  difficulty: hard-challenge42
+  win_condition: {type: all_waves_cleared}
+  description: "终极挑战42复刻:21波沙漠阶梯、手动清障、隐藏炮塔、集火与换塔"
+
+- task_id: td-ch42-hard-decision-pause-s0.5
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: challenge_42
+    waves: waves_challenge42
+    speed: 0.5
+    mode: decision_pause
+    step_ticks: 120
+    max_steps: 250
+    max_game_seconds: 600
+  difficulty: hard-decision-pause
+  win_condition: {type: all_waves_cleared}
+  description: "决策暂停:请求不消耗游戏时间，动作后播放2游戏秒，wait可覆盖间隔"
+
+- task_id: td-ch42-hard-action-time-s0.5
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: challenge_42
+    waves: waves_challenge42
+    speed: 0.5
+    mode: action_time
+    max_steps: 750  # API request budget, not decision count
+    max_game_seconds: 600
+    max_actions_per_decision: 10
+    end_turn_seconds: 2.0  # game seconds at the cap
+    action_seconds:  # reference real seconds, multiplied by speed
+      mouse_click: 0.2
+      key_press: 0.1
+      mouse_move: 0.15
+      mouse_drag: 0.5
+      screenshot: 0.05
+  difficulty: hard-action-time
+  win_condition: {type: all_waves_cleared}
+  description: "思考冻结、操作耗时；每次操作后截图，同一决策多次交互，end_turn后继续游戏"
+
+- task_id: kitchen-55-fixed8-keyboard-action-time-s1.0
+  game: kitchen
+  game_file: games/kitchen/index.html
+  seed: 20260929
+  init_config:
+    map: magic_55
+    waves: orders_fixed8
+    speed: 1.0
+    mode: action_time
+    max_steps: 3000  # Explicit movement keys and observation waits replace click navigation.
+    max_game_seconds: 600
+    max_actions_per_decision: 10
+    end_turn_seconds: 2.0
+  difficulty: hard-solo
+  win_condition: {type: fixed_orders_race, total_orders: 8, primary_metric: completion_time_s, direction: minimize}
+  description: "手动走位固定8单竞速：WASD/方向键移动，点击仅在相邻且面向工位时交互；牛肉与蘑菇各4单，全部交付立即停表，600秒未完成记失败"
+
+- task_id: td-dock60-hard-action-time-s0.5
+  game: tower-defense
+  game_file: games/tower-defense/index.html
+  seed: 20260928
+  init_config:
+    map: dock_60
+    waves: waves_dock60
+    speed: 0.5
+    mode: action_time
+    max_steps: 1000
+    max_game_seconds: 600
+    max_actions_per_decision: 10
+    end_turn_seconds: 2.0
+    action_seconds:
+      mouse_click: 0.2
+      key_press: 0.1
+      mouse_move: 0.15
+      mouse_drag: 0.5
+      screenshot: 0.05
+  difficulty: hard-dock60
+  win_condition: {type: all_waves_cleared}
+  description: "码头60重建：20波、双滑道移动炮塔、清障与集火切换、Boss和分裂怪；独立评测数值，无助战/道具"
+
+- task_id: portal18-action-time-s1.0
+  game: portal
+  game_file: games/portal/index.html
+  seed: 20261002
+  difficulty: hard-unrated
+  description: Portal 18 动量实验，第一人称截图与组合键鼠，固定动作时钟。
+  init_config:
+    map: chamber18
+    waves: momentum_relay
+    mode: action_time
+    speed: 1.0
+    step_ticks: 1
+    max_steps: 400
+    max_game_seconds: 300
+    max_actions_per_decision: 100000
+    end_turn_seconds: 0.016666666666666666
+  win_condition:
+    result: won
+
+- task_id: spire-ember-act1-action-time-s1.0
+  game: spire
+  game_file: games/spire/index.html
+  seed: 20261006
+  difficulty: strategic-unrated
+  description: "灰烬尖塔：固定种子 8 层卡牌冒险，路线/精英/选牌/升级/删牌与最终 Boss；优先通关，再比较生命、回合数与操作成本。"
+  init_config:
+    map: ember_spire
+    waves: act1_fixed
+    mode: action_time
+    speed: 1.0
+    step_ticks: 1
+    max_steps: 1000
+    no_progress_requests: 20
+    max_game_seconds: 600
+    max_actions_per_decision: 100000
+    end_turn_seconds: 0.016666666666666666
+  win_condition:
+    result: won
+
+- task_id: rhythm-bumblebee-expert-action-time-s1.0
+  game: rhythm
+  game_file: games/rhythm/index.html
+  seed: 20261007
+  difficulty: hard-unrated
+  description: "野蜂飞舞四键困难谱面启发的自编EX改编：180BPM，48小节，单点/双押/长按/换轨；生命>0完成且整谱准确率>=85%。"
+  init_config:
+    map: bumblebee
+    waves: expert_v1
+    mode: action_time
+    speed: 1.0
+    step_ticks: 1
+    max_steps: 900
+    max_game_seconds: 75
+    max_actions_per_decision: 100000
+    end_turn_seconds: 0.016666666666666666
+  win_condition:
+    result: won
+    accuracy_min: 0.85
+
+- task_id: racing-coastline-time-attack-action-time-s1.0
+  game: racing
+  game_file: games/racing/index.html
+  seed: 20261007
+  difficulty: technical-unrated
+  description: "海岸试车场：第三人称3D单人计时，1.11公里、8个顺序检查点、S弯/发卡/断桥/窄桥；优先完赛再比含复位罚时的用时。"
+  init_config:
+    map: coastline
+    waves: time_attack_v1
+    mode: action_time
+    speed: 1.0
+    step_ticks: 1
+    max_steps: 1500
+    max_game_seconds: 180
+    max_actions_per_decision: 100000
+    end_turn_seconds: 0.016666666666666666
+  win_condition:
+    result: won

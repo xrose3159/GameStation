@@ -1,0 +1,457 @@
+{
+  "repository": "https://github.com/joshhhhhan/VISTA",
+  "commit": "c97c354f0a8948256545a3e8850a1848f8e5b8c1",
+  "scope": "Complete src/ Python package plus LICENSE, README.md and pyproject.toml; excludes deployment scripts and demo assets.",
+  "files": {
+    "LICENSE": {
+      "upstream_git_blob": "9eaab9083f690392f10491c03402586e6c68ed54",
+      "sha256": "b6dab3c387b7552220ba40271db8ec2cb28c9a4c6229f35910228b41004b3282",
+      "modified": false
+    },
+    "README.md": {
+      "upstream_git_blob": "431cd3e59f2c4501b0bc6d1d2f17f8ca22e832b3",
+      "sha256": "3a96c9ad93423c79161272a313c4d51e14949e1cd91392725f088226ea447763",
+      "modified": false
+    },
+    "pyproject.toml": {
+      "upstream_git_blob": "8730b90a8a7b72432eaa87ed91732759d5049cad",
+      "sha256": "99e338b244f661f5b3a3927ea61f2ca8ab769057ce8e7b133d9d70f24cb5847c",
+      "modified": false
+    },
+    "src/vista/__init__.py": {
+      "upstream_git_blob": "30672c36667a9d4cf8930c172752b719d4f78922",
+      "sha256": "5550845a2bf85767b19dfa11581e5466b65f3867d25cf58a15279c387eb03213",
+      "modified": false
+    },
+    "src/vista/__main__.py": {
+      "upstream_git_blob": "eb53e2f31b2f703ad32ef64b8a41faa3e7d18e08",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "modified": false
+    },
+    "src/vista/backends/__init__.py": {
+      "upstream_git_blob": "6b3957817fe0114bf2f5be49f8335c57f817930a",
+      "sha256": "00abd1ece82524caa04e813d039e3117fcd9fe250f6af9f2eae0b4977faacbbf",
+      "modified": false
+    },
+    "src/vista/backends/binding.py": {
+      "upstream_git_blob": "25122b16474b2061d8387ca1abdebafe158a226d",
+      "sha256": "6cc82b2dd2755a4e68c6667532c92baecc6483eb500c9ccfaea70a1e69bb7447",
+      "modified": false
+    },
+    "src/vista/backends/claude/__init__.py": {
+      "upstream_git_blob": "db565d9f6d12096bf90c412d4f0d86015fb85b27",
+      "sha256": "2cc7b489bd4a77f786cb29e0826b603d900d612a4935070e0f1634ce634668f3",
+      "modified": false
+    },
+    "src/vista/backends/claude/compact_hook.py": {
+      "upstream_git_blob": "5dd2436e2ed719f4de37af7eba1bdeeede7ec467",
+      "sha256": "78ece6bdb93419c73856e2dd2d1d72025f0d8e4ce0beab73301eecddd945e9b2",
+      "modified": false
+    },
+    "src/vista/backends/claude/factory.py": {
+      "upstream_git_blob": "b02c516aa9646e99febe422f2c88767c93a491e9",
+      "sha256": "5d50ffc1b318b9ca1dd61ef54c77261d80e1b047f988350d5a8e30e9583a9b9e",
+      "modified": false
+    },
+    "src/vista/backends/claude/lifecycle.py": {
+      "upstream_git_blob": "d1ce5edaf9e8731eb7afa37faa2bb87798210d99",
+      "sha256": "bdda8340bb3f328f6a6a834280444daf201e5102445c38c3f03a87d1c0a01b48",
+      "modified": false
+    },
+    "src/vista/backends/claude/mcp_bridge.py": {
+      "upstream_git_blob": "7678ff10ba5472487656db3ac1aaa3f43b84dc5f",
+      "sha256": "100c9d4bf0c88e0edd74d00e52f052c00ab351b7a1caa61e6f9802f658d8ff33",
+      "modified": false
+    },
+    "src/vista/backends/claude/mcp_host.py": {
+      "upstream_git_blob": "467a2e5fb771dbb23b931e3116ebcdb42f250b33",
+      "sha256": "1d317e6052fe9d4c707127e264035cf95c08d90b26e64aa81297d2cc8dff3712",
+      "modified": false
+    },
+    "src/vista/backends/claude/preflight.py": {
+      "upstream_git_blob": "dc8a567784792763829d2293abe938510b4f4379",
+      "sha256": "389d367de2016d916389910c32af54b51a5ba2d1e5c2468ad22dc61178140d95",
+      "modified": false
+    },
+    "src/vista/backends/claude/provider.py": {
+      "upstream_git_blob": "26bbd888fdab6ddc37a03a8dec51c524722fc4e1",
+      "sha256": "4473b61a5cb82066ba7d72a8d13f6e5054bb91a65768d4f4251c5cd57cf253a2",
+      "modified": false
+    },
+    "src/vista/backends/claude/quota.py": {
+      "upstream_git_blob": "83a794f7ee761c1bc3ee170b96d3f7549fd31d76",
+      "sha256": "1d721a80b7706470590c3bbdac8451b0d0447773f1919f032207a3f277670940",
+      "modified": false
+    },
+    "src/vista/backends/claude/runner.py": {
+      "upstream_git_blob": "cb5c350288d502553e7fb26eedd33cc5809cb074",
+      "sha256": "339d4a65d8550d901b4fce77b6db7a57011b97ee5a6660560b7261ba39a586e5",
+      "modified": false
+    },
+    "src/vista/backends/codex/__init__.py": {
+      "upstream_git_blob": "53ed11d45cf111fd9d697c040ff7bdfc2bbd8746",
+      "sha256": "2f272ba740cbf3f4557616944960222b073825604316463e472edc141f11152f",
+      "modified": false
+    },
+    "src/vista/backends/codex/factory.py": {
+      "upstream_git_blob": "39ddcba358ef7edea588872290c50ff238f4bf85",
+      "sha256": "ae59d15eb1e512bb4399058d7d2f22275d7a8b7c2b26d59fb1a507a7e1623350",
+      "modified": false
+    },
+    "src/vista/backends/codex/lifecycle.py": {
+      "upstream_git_blob": "995c6e73a79c9e259ab197e26ace7c7963ba6f17",
+      "sha256": "36ac06f39987276919563b11b615db75477bc1f00bb1457562b45c31f8f8bf50",
+      "modified": false
+    },
+    "src/vista/backends/codex/runner.py": {
+      "upstream_git_blob": "46cf0e49b84f118811a4c8459fb4f21f1db9a3dc",
+      "sha256": "d9fee6fb0e80f83944375f14eec598d6bf9bba69bdf28486c3f688e77771eec5",
+      "modified": false
+    },
+    "src/vista/backends/content.py": {
+      "upstream_git_blob": "211e001cf6e342e8d3cea48af00a84819a5d99a0",
+      "sha256": "70ac2ed8dcb97a63e61ea844cb4ff8ef45e2bc0677801f9663d37c513761bf01",
+      "modified": false
+    },
+    "src/vista/backends/launch.py": {
+      "upstream_git_blob": "b1755da89816bb99c4e5804016f9041f403e9a7f",
+      "sha256": "260db40eeda861d0f0e5b9485b681d6e5080fd41220607e8e2d666a04b5579db",
+      "modified": false
+    },
+    "src/vista/backends/preflight.py": {
+      "upstream_git_blob": "2fd5a3babf3a696aaccc7df644568cddb4c3f400",
+      "sha256": "b26d16e92de227c9949a1799c59feb675e1dd4aedb1a7eb8a24f44bd460f08f4",
+      "modified": false
+    },
+    "src/vista/backends/session.py": {
+      "upstream_git_blob": "d9250dbce3e7c8e69be9057d0d58c710ac4e51d1",
+      "sha256": "eccd2a17d070d09a1375f7e4d35309277e50c76dcbfbaa7bd76a620a41d1c448",
+      "modified": false
+    },
+    "src/vista/benchmarks/__init__.py": {
+      "upstream_git_blob": "cf808d0a08893295410efe927eff57e12ea69619",
+      "sha256": "adad8f5892b2015470f879f6114c1f8e1736324c05f4b0fadb86d2ae83f7a4d7",
+      "modified": false
+    },
+    "src/vista/benchmarks/aigamestore/__init__.py": {
+      "upstream_git_blob": "0201aaea3cb04a2548bd8c1a7178154f3ea5a68f",
+      "sha256": "a2471c5e47feabca61f26e9a548f7383c2470c35ce0a82c5fac990cf8014fa11",
+      "modified": false
+    },
+    "src/vista/benchmarks/aigamestore/cli.py": {
+      "upstream_git_blob": "209c410bef88e4bb2714b713edf16db933e18270",
+      "sha256": "a68a4753f33eb0e95ab6c6d34127bfc2fb1bf04ac05d5abe242347ccf7722e8a",
+      "modified": false
+    },
+    "src/vista/benchmarks/aigamestore/environment.py": {
+      "upstream_git_blob": "94a0e52941861b65812e55ff96e5a638c7af11dc",
+      "sha256": "283f4e2d9dbd25f02fc1a218714c185aa596af9d80fd2e9f1a6ad4220a71fb79",
+      "modified": false
+    },
+    "src/vista/benchmarks/aigamestore/profiles.py": {
+      "upstream_git_blob": "ba7145621580712b1ee11afe677ccbfc140004bf",
+      "sha256": "458ac1f18b4e8a53752057b038c5bdcae980d75b67b2f6a324c76a968c8b9354",
+      "modified": false
+    },
+    "src/vista/benchmarks/aigamestore/public_games.json": {
+      "upstream_git_blob": "fa02c4ae3cd616de22243b63336e3ed153b0eeb8",
+      "sha256": "d7b19a2d881e01b0936c647e03f90018a7cd41514e5b34d3b157f232591de368",
+      "modified": false
+    },
+    "src/vista/benchmarks/aigamestore/run.py": {
+      "upstream_git_blob": "799936fe7851cd5e3937f5adc8e9c25c048a1d8e",
+      "sha256": "167b33e12d0fb038a1eb735f59795baf538c67640cb1fbd6689046ae3ba8e7b9",
+      "modified": false
+    },
+    "src/vista/benchmarks/aigamestore/session.py": {
+      "upstream_git_blob": "27976103851f21e1b533a58c229c5055af5871f9",
+      "sha256": "9cb38de092de283808772be02c0aebea2606a10caf713f96da9358c428462a94",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/__init__.py": {
+      "upstream_git_blob": "bc7811c5a21e8e8f1ff4e36c9df04231f8124fc5",
+      "sha256": "760bcd8d42a44a654a59676ba77e836f8f1976b9764e9608509d5135524ed155",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/batch.py": {
+      "upstream_git_blob": "f59d38fabac811ad22271b5635da67deff260f9b",
+      "sha256": "3183563a22421946eddf99066cfb081a1c545697bffc25139efbcc86fbc2de6b",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/claude/__init__.py": {
+      "upstream_git_blob": "149d9fe38821564e3b5e2f6cd4a0504ce98b65a1",
+      "sha256": "b9ebda18caf00dbddc76c2750bba362525c7a5fe79183618aef1fcb812854702",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/claude/controller.py": {
+      "upstream_git_blob": "cfee878bf529c910a6c198d9bcc7876edbd588fc",
+      "sha256": "409fcabfbccfc74d1667e55e79d0ca09d41f2edb1f683c4413eb8691002164ba",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/claude/harness.py": {
+      "upstream_git_blob": "4648d0eb7e08c2d4bc1a50de827cbe526de31522",
+      "sha256": "b833bfae8e47b7f4802b09848fa4a738b156a59baa0f7e7671e0d2354a771aad",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/claude/prompt.md": {
+      "upstream_git_blob": "8ff90e232fc637e42b97fcf4fb7cb8bb73cd54c0",
+      "sha256": "cc857eef6d694946ba70b01e9070980705308d9e53f3373487722614d30dc120",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/claude/recovery.py": {
+      "upstream_git_blob": "4349686a30128ec68415123f86d5f6a87f119010",
+      "sha256": "03230b1640b872fd70b30f1873c184f2358f56fe040dfbf02ab04b5fd8b6b048",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/claude/runner.py": {
+      "upstream_git_blob": "b34e23b39ef262a860793efb328fd9f1bf96113a",
+      "sha256": "0ce342d3dc5840a00c45e3476cb2079500e45f822113e937ba47da324d400c37",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/claude/tools.py": {
+      "upstream_git_blob": "360248ddccc5f15e6b56786c47607f8b1c209e1d",
+      "sha256": "a4a165ddccf38868da261281223d5b14dc1d903b2bd2c874cfd36ec97cf41988",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/codex/__init__.py": {
+      "upstream_git_blob": "53c4ee8f11a466c48b340ad3d4f478f825969132",
+      "sha256": "84b59897fd0eadb7cda0a6289d285c75b5d9eec641d8d4727218ab3511812f23",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/codex/controller.py": {
+      "upstream_git_blob": "bef5e74da409b64688746d6cd2d66bb3acfcb61b",
+      "sha256": "ba86ed2162538abb3544824526c7250f25247bb5fa31e9c7fc31d75ddf5eabe2",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/codex/harness.py": {
+      "upstream_git_blob": "e690cd539cababf7afc2bbeff29df2c2dc9763d1",
+      "sha256": "f040a59f1b27a6c39f5f885686942d179500ea95acb13c45e26e03b0284efd7b",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/codex/prompt.md": {
+      "upstream_git_blob": "8ff90e232fc637e42b97fcf4fb7cb8bb73cd54c0",
+      "sha256": "cc857eef6d694946ba70b01e9070980705308d9e53f3373487722614d30dc120",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/codex/recovery.py": {
+      "upstream_git_blob": "4349686a30128ec68415123f86d5f6a87f119010",
+      "sha256": "03230b1640b872fd70b30f1873c184f2358f56fe040dfbf02ab04b5fd8b6b048",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/codex/runner.py": {
+      "upstream_git_blob": "40e2c73a6b1fd579e2fe5f2e878eeae174f96905",
+      "sha256": "21f22b4d144e3365675d8e21a6d2b97fcdc7b06fc8c65539dbbabe2f3853cd24",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/codex/tools.py": {
+      "upstream_git_blob": "83b7e7634fab3ef726981e5e572fbc53b89b64c5",
+      "sha256": "c197e3b46e2d89c80cc2932caa4d641f1f7e0d240f162de53a20150befb68592",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/http.py": {
+      "upstream_git_blob": "b5c950ecd3c345124265c0a2f4bee3f53b78a7f2",
+      "sha256": "847e75fca2c4af639c145c7e3bb91dd8975986882c186d3d7d4fe652ea4f9b10",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/palette.py": {
+      "upstream_git_blob": "3effc58a40eec68699384ccb69ef53aa698285c1",
+      "sha256": "3cb57d378abd77645faf9bd04f81c51f768fe39a5eb1a0e8fe2e1c60f8f2ac88",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/profile.py": {
+      "upstream_git_blob": "e1767f3fa5a4450c79c320d6c56ef591a0b6843b",
+      "sha256": "5d1575c3c8ef0e750f67117881c3bc35fb2ff6e2f4be879f997a9261066b4f5c",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/render.py": {
+      "upstream_git_blob": "ac32773ffac4f722e1b5280b0cb9a9b77155ccbd",
+      "sha256": "7183873101c3724c1d8afb363066e7a133a39770c95750ff6138b3a7dff175b9",
+      "modified": false
+    },
+    "src/vista/benchmarks/arc3/run.py": {
+      "upstream_git_blob": "d266c762c8d2df7634b46eda91dc436d03e522f9",
+      "sha256": "03c3d9568d7e2bbcde3aa3b87f8d14f088bf321d902ff8e00370cd606eff1ad7",
+      "modified": false
+    },
+    "src/vista/benchmarks/babyvision/__init__.py": {
+      "upstream_git_blob": "a8669041417de863dc3621928d44ac60b868a03e",
+      "sha256": "b623a0d3359082811405080fa283c1debdda5d435a8b5722d4f3a9f6fa0315e9",
+      "modified": false
+    },
+    "src/vista/benchmarks/babyvision/cli.py": {
+      "upstream_git_blob": "6f4fd38551f278cdd5868984c2719a578bb0fd7c",
+      "sha256": "ca6a1689a429db7319bf76f789ed41dc94ff3f180c93b3744f5a5931f402a847",
+      "modified": false
+    },
+    "src/vista/benchmarks/babyvision/dataset.py": {
+      "upstream_git_blob": "574d8e3dfe24a0d0eb0416fe2781b76bf26becfd",
+      "sha256": "4fe1f628598baff50b3fb43125d2d7a43f971324f001ae41d6565d35a0c13710",
+      "modified": false
+    },
+    "src/vista/benchmarks/babyvision/official.py": {
+      "upstream_git_blob": "2f05fdf2f5a682252daa0a02cc98352ce6796adf",
+      "sha256": "37439e985c5a7c8fd365a9bde9b85f2e5c5e41a425cfc34e62c9138ca7aa7fc9",
+      "modified": false
+    },
+    "src/vista/benchmarks/babyvision/profiles.py": {
+      "upstream_git_blob": "524ead30ba2783b73789c1f2ca3c82afe83d9005",
+      "sha256": "17ae31753bc40ac4e7347a84523aa936bdade3b854715ad9e3adae100b949495",
+      "modified": false
+    },
+    "src/vista/benchmarks/babyvision/run.py": {
+      "upstream_git_blob": "d69330aa88fa98ea6c96c632589b236722451c38",
+      "sha256": "4d6a063c7596a3c91c8d7625b413a75f1956115e7516e69565b7d137b299ffbd",
+      "modified": false
+    },
+    "src/vista/benchmarks/babyvision/scoring.py": {
+      "upstream_git_blob": "73173ed29690806423761589a55997231d0b5f02",
+      "sha256": "747e49c7445114dbc476cce6b8437966b99f66a2dafc352c901f62efa74c4a7b",
+      "modified": false
+    },
+    "src/vista/benchmarks/babyvision/session.py": {
+      "upstream_git_blob": "bcd831085c1d98dd2a1974f9e03f52d87a228a8b",
+      "sha256": "228510226650638fe5e3cd860ec1eefcb435ef03553b51d30535d6a6b3c18a6b",
+      "modified": false
+    },
+    "src/vista/benchmarks/gameworld/__init__.py": {
+      "upstream_git_blob": "4539737f617a20532001e63631e1b157e0f90180",
+      "sha256": "46ac3e13d09d04020afdc7e7d02f35c8eb252de71e565e6f7402868580022af0",
+      "modified": false
+    },
+    "src/vista/benchmarks/gameworld/cli.py": {
+      "upstream_git_blob": "3e7edcc94812a5bebcc980ce06e0a3fb76a8a769",
+      "sha256": "fced0ab16c1c9bc44743d036a7037e7ec2170e96970b6fddef608bb618c8dd29",
+      "modified": false
+    },
+    "src/vista/benchmarks/gameworld/computer_use.py": {
+      "upstream_git_blob": "2485374aa1fdfa96da2735b2622f384392cca34e",
+      "sha256": "3947b52fb1511c197ca1cb6843a13e17567a174c37d70d152f44c3bac61131bb",
+      "modified": false
+    },
+    "src/vista/benchmarks/gameworld/engine.py": {
+      "upstream_git_blob": "2b3a408b6f42717228bd2152f11c2a8c8a4cfe68",
+      "sha256": "02171999fcfca2d4c863bdadeeba97866fcc557d60985b3f067f14d53fc6ee91",
+      "modified": false
+    },
+    "src/vista/benchmarks/gameworld/preflight.py": {
+      "upstream_git_blob": "3acc4e4065a65333db676ecc6d25f441a53edaa5",
+      "sha256": "f8bad50ce7e6138b618f32e8662331bb5c88fd88408db357edead22ad0589bf1",
+      "modified": false
+    },
+    "src/vista/benchmarks/gameworld/profiles.py": {
+      "upstream_git_blob": "7d93618b5b39594adf82a665166c673e5322e644",
+      "sha256": "89b057d3a12965bc702d333ff4cc4acd7305d2ea678c4e741f623aa1c307d595",
+      "modified": false
+    },
+    "src/vista/benchmarks/gameworld/run.py": {
+      "upstream_git_blob": "b3d611f10fad53d8fec9c703221908582b64323e",
+      "sha256": "11f09c38fac5d9c986f48fa09dabfe7be480dc93fd389d4f70c2c0babcbdb010",
+      "modified": false
+    },
+    "src/vista/benchmarks/gameworld/session.py": {
+      "upstream_git_blob": "696c9c8142bfa16d740031e1357c508a054d9c5f",
+      "sha256": "77d12a46c5b38c980d18df2e2ff9ce910aa3cffb8ef0793fd2b038ec118f1596",
+      "modified": false
+    },
+    "src/vista/benchmarks/gameworld/upstream.py": {
+      "upstream_git_blob": "2cfecbbcd122160ad26d97ab29aa8d7f9da8278c",
+      "sha256": "b66e6b0be4275853a327b335497c5c506e1915ba0c7a903b21c43a907b94e7e2",
+      "modified": false
+    },
+    "src/vista/cli.py": {
+      "upstream_git_blob": "7e403da81b8dac58016e5b2d57bc4e69e48b10a8",
+      "sha256": "1b6d9bd81f4ec1c429ec8f729745dd98bbbf839f655e8dc78459a44679372154",
+      "modified": false
+    },
+    "src/vista/core/__init__.py": {
+      "upstream_git_blob": "faf5c9885effc644391fb6bfab125699f631e81a",
+      "sha256": "5e642213475213f097133b12438e301bf14379429d7514fee0b6bdc398838f73",
+      "modified": false
+    },
+    "src/vista/core/artifacts.py": {
+      "upstream_git_blob": "00c6123edf10633b5cc8f5101eec3853df326c3b",
+      "sha256": "e9e119408d59874daec93dcbcebdde8b919a44e45109cad0e0b8ea15a4539da3",
+      "modified": false
+    },
+    "src/vista/core/contracts.py": {
+      "upstream_git_blob": "2c0700cd8ce8dccef21550b211261e0487c11170",
+      "sha256": "1dc4a20a7f59e41c007e8207f0ad1a7fc8df3164a2334ba1d1c047206fcefc19",
+      "modified": false
+    },
+    "src/vista/core/dispatcher.py": {
+      "upstream_git_blob": "fe7c9b2f50add224729e5121b5c2e2ce32736a3b",
+      "sha256": "6db21226395d96a1fae199fdffa66dbe7e1f7fc2208885dbbcaf9f61da27078a",
+      "modified": false
+    },
+    "src/vista/core/episode.py": {
+      "upstream_git_blob": "dea0969302e247dd1accabfedd98505e44fffcfa",
+      "sha256": "fa16200c7ac0b1b83b002fe76c19d02c7e1de1dd2e549db7bbcd31108693bec2",
+      "modified": false
+    },
+    "src/vista/core/io.py": {
+      "upstream_git_blob": "bbfdd80b3707e082b62488f7a12bcf2758ac7db3",
+      "sha256": "e3d3c1a9dad5cf4b13147d6a58dcc4f10e12d10f25ec9b8c272d78044767ab05",
+      "modified": false
+    },
+    "src/vista/core/json.py": {
+      "upstream_git_blob": "1a2c2660de356c9f7a8b74780a07383f77636f2b",
+      "sha256": "2798d3d01af896f0485e919e11232ad3502763b3960eb8b53f9860260aba4b62",
+      "modified": false
+    },
+    "src/vista/core/player.py": {
+      "upstream_git_blob": "5fd55d289c5dacd6ca9a2bc6a0bd990e591cec40",
+      "sha256": "55db6cbd8f7d42b256a96ed7d5c25f5c5ca6901a8155cfc21650aa3cc4276f3f",
+      "modified": false
+    },
+    "src/vista/core/profiles.py": {
+      "upstream_git_blob": "d93a38b8e05e51ee16cc512bd79e5fc78f5302aa",
+      "sha256": "c854aea04e912ba362f4695ce6defcd84a854e8c55b3d72252045b04dfbd4f1d",
+      "modified": true
+    },
+    "src/vista/core/prompts/__init__.py": {
+      "upstream_git_blob": "b5362f0439a1dd6827c46b8f6c6bb9a622f9bd2f",
+      "sha256": "5821afc922d3647fc40d55b344667dc1b854c9196125970b59429051de2d5bd4",
+      "modified": false
+    },
+    "src/vista/core/prompts/claude.md": {
+      "upstream_git_blob": "98b031489877f8983efba97fc0edad365eb36400",
+      "sha256": "c52f73d33e8c1e9d47e70c185242ce670bed4ff96b7f4f571b5801cd1f52f1f5",
+      "modified": false
+    },
+    "src/vista/core/prompts/codex.md": {
+      "upstream_git_blob": "98b031489877f8983efba97fc0edad365eb36400",
+      "sha256": "c52f73d33e8c1e9d47e70c185242ce670bed4ff96b7f4f571b5801cd1f52f1f5",
+      "modified": false
+    },
+    "src/vista/core/runtime.py": {
+      "upstream_git_blob": "5ee6188ab6ad3dd68ee6c4f925476eb08b3d3df8",
+      "sha256": "47753c9b090a2d06477ba0a39e59ce413d8434f4a71fbd5de2d9d8d76653a7aa",
+      "modified": true
+    },
+    "src/vista/core/session.py": {
+      "upstream_git_blob": "2cd8e3339adcc0c007c0f8a277952394b0284b13",
+      "sha256": "d6d930935558a9c4bbfbc9ae00510d58e3b6a5f70faf4db78fe4a35d29de8ede",
+      "modified": false
+    },
+    "src/vista/core/support.py": {
+      "upstream_git_blob": "7d4bc12b4fc9a7843048d66bcc70852cf1bf3bb7",
+      "sha256": "d37baba90fd82eab2592e87e82923bf578dcb730cd58a11e1eea063127775082",
+      "modified": false
+    },
+    "src/vista/core/timeouts.py": {
+      "upstream_git_blob": "5256f31c90a617950f1f2187997c795715941f60",
+      "sha256": "70667035bcc51297f2872ada5b4dd817f8ee21f6199211f1dd0918080b45fda3",
+      "modified": false
+    },
+    "src/vista/core/tools.py": {
+      "upstream_git_blob": "870a37d270c7ad222ae011d4f4df90365e8dbecd",
+      "sha256": "aab064a20bff0d09c0ad42c623f10d1ca7ddbf6ee17110b4898c79222f777ec9",
+      "modified": false
+    }
+  },
+  "patches": [
+    "profiles: allow api backend",
+    "runtime: injectable TaskContext factory"
+  ],
+  "patch_sha256": "ea1f9f47328d300334c0f70a965248ce33c39dcddf79bd9a142b04acaf427db9"
+}

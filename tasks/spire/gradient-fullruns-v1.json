@@ -1,0 +1,2304 @@
+{
+  "schema": "spire-gradient-fullruns-v1",
+  "status": "integration_candidate",
+  "tasks": [
+    {
+      "id": "spire-ironclad-a0-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "IRONCLAD / A0 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Ironclad at Ascension 0. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "baseline-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "IRONCLAD",
+        "ascension": 0,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-ironclad-a0-20261013-design-v1",
+        "game": "spire",
+        "title": "IRONCLAD / A0 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "IRONCLAD",
+          "ascension": 0,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "baseline-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-ironclad-a0-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-ironclad-a0-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "IRONCLAD / A0 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Ironclad at Ascension 0. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "baseline-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "IRONCLAD",
+        "ascension": 0,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-ironclad-a0-88863375-design-v1",
+        "game": "spire",
+        "title": "IRONCLAD / A0 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "IRONCLAD",
+          "ascension": 0,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "baseline-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-ironclad-a0-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-ironclad-a10-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "IRONCLAD / A10 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Ironclad at Ascension 10. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "intermediate-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "IRONCLAD",
+        "ascension": 10,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-ironclad-a10-20261013-design-v1",
+        "game": "spire",
+        "title": "IRONCLAD / A10 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "IRONCLAD",
+          "ascension": 10,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "intermediate-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-ironclad-a10-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-ironclad-a10-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "IRONCLAD / A10 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Ironclad at Ascension 10. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "intermediate-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "IRONCLAD",
+        "ascension": 10,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-ironclad-a10-88863375-design-v1",
+        "game": "spire",
+        "title": "IRONCLAD / A10 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "IRONCLAD",
+          "ascension": 10,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "intermediate-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-ironclad-a10-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-ironclad-a20-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "IRONCLAD / A20 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Ironclad at Ascension 20. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after both consecutive Act 3 bosses. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "expert-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "IRONCLAD",
+        "ascension": 20,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-ironclad-a20-20261013-design-v1",
+        "game": "spire",
+        "title": "IRONCLAD / A20 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "IRONCLAD",
+          "ascension": 20,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "expert-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-ironclad-a20-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "act3b",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 7.5,
+            "act3b": 7.5,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-ironclad-a20-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "IRONCLAD / A20 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Ironclad at Ascension 20. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after both consecutive Act 3 bosses. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "expert-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "IRONCLAD",
+        "ascension": 20,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-ironclad-a20-88863375-design-v1",
+        "game": "spire",
+        "title": "IRONCLAD / A20 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "IRONCLAD",
+          "ascension": 20,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "expert-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-ironclad-a20-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "act3b",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 7.5,
+            "act3b": 7.5,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-the_silent-a0-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "THE_SILENT / A0 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Silent at Ascension 0. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "baseline-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "THE_SILENT",
+        "ascension": 0,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-the_silent-a0-20261013-design-v1",
+        "game": "spire",
+        "title": "THE_SILENT / A0 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "THE_SILENT",
+          "ascension": 0,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "baseline-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-the_silent-a0-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-the_silent-a0-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "THE_SILENT / A0 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Silent at Ascension 0. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "baseline-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "THE_SILENT",
+        "ascension": 0,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-the_silent-a0-88863375-design-v1",
+        "game": "spire",
+        "title": "THE_SILENT / A0 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "THE_SILENT",
+          "ascension": 0,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "baseline-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-the_silent-a0-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-the_silent-a10-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "THE_SILENT / A10 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Silent at Ascension 10. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "intermediate-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "THE_SILENT",
+        "ascension": 10,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-the_silent-a10-20261013-design-v1",
+        "game": "spire",
+        "title": "THE_SILENT / A10 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "THE_SILENT",
+          "ascension": 10,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "intermediate-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-the_silent-a10-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-the_silent-a10-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "THE_SILENT / A10 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Silent at Ascension 10. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "intermediate-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "THE_SILENT",
+        "ascension": 10,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-the_silent-a10-88863375-design-v1",
+        "game": "spire",
+        "title": "THE_SILENT / A10 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "THE_SILENT",
+          "ascension": 10,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "intermediate-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-the_silent-a10-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-the_silent-a20-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "THE_SILENT / A20 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Silent at Ascension 20. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after both consecutive Act 3 bosses. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "expert-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "THE_SILENT",
+        "ascension": 20,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-the_silent-a20-20261013-design-v1",
+        "game": "spire",
+        "title": "THE_SILENT / A20 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "THE_SILENT",
+          "ascension": 20,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "expert-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-the_silent-a20-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "act3b",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 7.5,
+            "act3b": 7.5,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-the_silent-a20-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "THE_SILENT / A20 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Silent at Ascension 20. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after both consecutive Act 3 bosses. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "expert-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "THE_SILENT",
+        "ascension": 20,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-the_silent-a20-88863375-design-v1",
+        "game": "spire",
+        "title": "THE_SILENT / A20 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "THE_SILENT",
+          "ascension": 20,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "expert-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-the_silent-a20-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "act3b",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 7.5,
+            "act3b": 7.5,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-defect-a0-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "DEFECT / A0 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Defect at Ascension 0. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "baseline-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "DEFECT",
+        "ascension": 0,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-defect-a0-20261013-design-v1",
+        "game": "spire",
+        "title": "DEFECT / A0 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "DEFECT",
+          "ascension": 0,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "baseline-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-defect-a0-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-defect-a0-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "DEFECT / A0 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Defect at Ascension 0. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "baseline-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "DEFECT",
+        "ascension": 0,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-defect-a0-88863375-design-v1",
+        "game": "spire",
+        "title": "DEFECT / A0 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "DEFECT",
+          "ascension": 0,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "baseline-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-defect-a0-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-defect-a10-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "DEFECT / A10 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Defect at Ascension 10. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "intermediate-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "DEFECT",
+        "ascension": 10,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-defect-a10-20261013-design-v1",
+        "game": "spire",
+        "title": "DEFECT / A10 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "DEFECT",
+          "ascension": 10,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "intermediate-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-defect-a10-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-defect-a10-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "DEFECT / A10 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Defect at Ascension 10. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "intermediate-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "DEFECT",
+        "ascension": 10,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-defect-a10-88863375-design-v1",
+        "game": "spire",
+        "title": "DEFECT / A10 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "DEFECT",
+          "ascension": 10,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "intermediate-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-defect-a10-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-defect-a20-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "DEFECT / A20 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Defect at Ascension 20. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after both consecutive Act 3 bosses. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "expert-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "DEFECT",
+        "ascension": 20,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-defect-a20-20261013-design-v1",
+        "game": "spire",
+        "title": "DEFECT / A20 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "DEFECT",
+          "ascension": 20,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "expert-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-defect-a20-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "act3b",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 7.5,
+            "act3b": 7.5,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-defect-a20-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "DEFECT / A20 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Defect at Ascension 20. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after both consecutive Act 3 bosses. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "expert-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "DEFECT",
+        "ascension": 20,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-defect-a20-88863375-design-v1",
+        "game": "spire",
+        "title": "DEFECT / A20 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "DEFECT",
+          "ascension": 20,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "expert-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-defect-a20-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "act3b",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 7.5,
+            "act3b": 7.5,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-watcher-a0-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "WATCHER / A0 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Watcher at Ascension 0. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "baseline-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "WATCHER",
+        "ascension": 0,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-watcher-a0-20261013-design-v1",
+        "game": "spire",
+        "title": "WATCHER / A0 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "WATCHER",
+          "ascension": 0,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "baseline-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-watcher-a0-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-watcher-a0-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "WATCHER / A0 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Watcher at Ascension 0. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "baseline-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "WATCHER",
+        "ascension": 0,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-watcher-a0-88863375-design-v1",
+        "game": "spire",
+        "title": "WATCHER / A0 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "WATCHER",
+          "ascension": 0,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "baseline-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-watcher-a0-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-watcher-a10-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "WATCHER / A10 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Watcher at Ascension 10. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "intermediate-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "WATCHER",
+        "ascension": 10,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-watcher-a10-20261013-design-v1",
+        "game": "spire",
+        "title": "WATCHER / A10 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "WATCHER",
+          "ascension": 10,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "intermediate-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-watcher-a10-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-watcher-a10-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "WATCHER / A10 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Watcher at Ascension 10. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after the Act 3 boss. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "intermediate-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "WATCHER",
+        "ascension": 10,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-watcher-a10-88863375-design-v1",
+        "game": "spire",
+        "title": "WATCHER / A10 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "WATCHER",
+          "ascension": 10,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "intermediate-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-watcher-a10-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 15,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-watcher-a20-20261013-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "WATCHER / A20 / seed 20261013",
+      "objective": "Play the original Slay the Spire as the Watcher at Ascension 20. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after both consecutive Act 3 bosses. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "expert-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "WATCHER",
+        "ascension": 20,
+        "seed": "20261013",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-watcher-a20-20261013-design-v1",
+        "game": "spire",
+        "title": "WATCHER / A20 / seed 20261013",
+        "origin": "external",
+        "native": {
+          "character": "WATCHER",
+          "ascension": 20,
+          "seed": "20261013",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "expert-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-watcher-a20-20261013-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "act3b",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 7.5,
+            "act3b": 7.5,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "spire-watcher-a20-88863375-v1",
+      "game": "spire",
+      "origin": "external",
+      "title": "WATCHER / A20 / seed 88863375",
+      "objective": "Play the original Slay the Spire as the Watcher at Ascension 20. Start at Neow before any choice and climb as far as you can in ONE run. Full victory means defeating the Act 4 Corrupt Heart after both consecutive Act 3 bosses. All card/relic unlocks and the ending are unlocked. Collect the Ruby, Emerald and Sapphire keys through normal play to enter Act 4. Three-act completion earns 70/100; defeating the Heart earns 100/100. Choose bonuses, combat actions, routes, cards and rewards yourself. Do not abandon, restart, reload or change difficulty. Use only the supplied observations and physical GUI tools; death ends this attempt.",
+      "difficulty": "expert-heart",
+      "difficulty_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "character": "WATCHER",
+        "ascension": 20,
+        "seed": "88863375",
+        "start": "NeowRoom",
+        "goal": "heart_defeated",
+        "act4_required": true
+      },
+      "score": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+      },
+      "base_task_id": "spire-ironclad-a20-v2",
+      "scoring_protocol": "spire-gradient-four-act-v2",
+      "qualification": "integration_candidate; full per-task execution qualification pending",
+      "design": {
+        "id": "spire-watcher-a20-88863375-design-v1",
+        "game": "spire",
+        "title": "WATCHER / A20 / seed 88863375",
+        "origin": "external",
+        "native": {
+          "character": "WATCHER",
+          "ascension": 20,
+          "seed": "88863375",
+          "start": "NeowRoom",
+          "goal": "heart_defeated",
+          "act4_required": true
+        },
+        "skills": [
+          "战斗决策",
+          "构筑适应",
+          "资源取舍",
+          "路线规划"
+        ],
+        "demand_hypothesis": "expert-heart",
+        "selection_reason": "种子改变遭遇、奖励和路线，适合作为独立场景；四职业 × A0/A10/A20 × 两个固定种子；A0仍需收集钥匙挑战心脏，A10包含进阶诅咒，A20包含双Act III首领。层级是设计假设；须按职业、进阶和种子分别报告，并另行准备留出种子。相同种子跨职业不假设同一随机轨迹，按 seed/职业报告相关性。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "spire",
+          "runtime_task_id": "spire-watcher-a20-88863375-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": {
+            "type": "generated_profile",
+            "recipe": "integrations/native_spire/tasks.py",
+            "starting_deck": "original character/ascension starting deck; A0 has no Ascender’s Bane"
+          }
+        },
+        "start": "Fully unlocked ordinary profile for all installed characters/cards/relics; seen-boss and Neow history fixed; at Neow before any choice. Ending is unlocked; collect all three keys through normal play. Full victory requires defeating the Act IV Heart.",
+        "budget": {
+          "max_calls": 3000,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "spire_run",
+          "revision": "four-act-v2",
+          "boss_slots": [
+            "act1",
+            "act2",
+            "act3a",
+            "act3b",
+            "heart"
+          ],
+          "boss_weights": {
+            "act1": 5,
+            "act2": 10,
+            "act3a": 7.5,
+            "act3b": 7.5,
+            "heart": 15
+          },
+          "map_rows": 45,
+          "formula": "40 × map depth / 45 + weighted Act I–III boss progress (5, 10, 15) + Act IV approach (1 + 1 + 3) + 15 × Heart progress + 10 × Heart victory; boss progress = 0.8 × net phase damage + 0.2 × native defeat; Heart victory = 100",
+          "phase_contract": "Finite net HP pools; healing debits progress. Act III has a fixed 15-point cap: A20 splits it equally across two encounters. Heart is a separate Act IV pool.",
+          "quality_policy": "Heart victory grants 100 regardless of remaining HP or legal skipped rows. No deck, gold, time or optional elite bonus."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    }
+  ],
+  "scoring_revision": "four-act-v2",
+  "revision": "diversity-20261021"
+}

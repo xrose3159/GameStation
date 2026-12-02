@@ -1,0 +1,279 @@
+{
+  "schema": "gamebench-active-suite-v2",
+  "version": "eight-games-v3.0-fine-scoring-dev",
+  "default_racing_game": "art_of_rally",
+  "retired_from_active_suite": [
+    "polytrack",
+    "racing",
+    "rhythm",
+    "web_spire",
+    "web_portal"
+  ],
+  "score_policy": "Development v3: progress 0..70, native task completion 20, completion-gated quality 0..10. Both tracks use the same private scoring. Missing evidence/API failures are unavailable, never zero-filled. Difficulty calibration remains pending.",
+  "tasks": [
+    {
+      "id": "td-dock60-v2",
+      "game": "tower_defense",
+      "origin": "authored",
+      "title": "保卫萝卜：码头60",
+      "objective": "守住码头60全部20波，争取满生命通关。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "双滑道炮塔、清障、分裂怪与Boss，考验长期经济规划和实时集火。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 7200,
+      "max_calls": 1500,
+      "game_seconds": 600,
+      "entry": {
+        "type": "fresh",
+        "map": "dock_60",
+        "waves": "waves_dock60",
+        "seed": 20260928,
+        "speed": 1.0
+      },
+      "score": "进展70分：每波按有效伤害占该波固定总HP比例给0..2.5分（含分裂子怪，20波共50分），每清完一波1分（共20分）。原生通关20分；通关后剩余生命比例×10分。漏怪剩余HP不算伤害，重复伤害不重复累计。",
+      "implementation": "authored",
+      "fixture": null
+    },
+    {
+      "id": "overcooked-fixed8-v2",
+      "game": "overcooked",
+      "origin": "authored",
+      "title": "Overcooked：单人八单竞速",
+      "objective": "600游戏秒内交付全部8份指定卷饼，越快越好。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "单人管理双桥厨房，切配、烹饪、洗盘与防烧糊并行，禁止自动寻路。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 10800,
+      "max_calls": 3000,
+      "game_seconds": 600,
+      "entry": {
+        "type": "fresh",
+        "map": "magic_55",
+        "orders": "orders_fixed8",
+        "seed": 20260929,
+        "speed": 1.0
+      },
+      "score": "进展70分：8单各占8.75分。每单权重为饼皮5%、米饭烹饪20%、馅料切配10%、馅料烹饪20%、正确装盘15%、正确交付30%；切配/烹饪按原生完成比例计。实际可用食材与未交订单一一匹配，同一食材不重复算；取同一时刻总进展最大值。8单全交付加20分；完成后加10×max(0,1-用时/600)分。",
+      "implementation": "authored",
+      "fixture": null
+    },
+    {
+      "id": "baba-out-at-sea-v1",
+      "game": "baba_is_you",
+      "origin": "external",
+      "title": "Baba Is You：Out at Sea",
+      "objective": "解开原版 Out at Sea（142level），允许撤销和重开，只有原生胜利事件算解出。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "后期多规则谜题，涉及对象属性、容器与环境的组合推理；不提供解法或距离奖励。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 7200,
+      "max_calls": 1500,
+      "entry": {
+        "type": "original_level",
+        "world": "baba",
+        "level": "142level",
+        "version": "451c",
+        "moves": 0,
+        "won": false
+      },
+      "score": "进展70分：可推动OPEN物体的实际运输5、进入传送带5、通过传送带5、真正开门15；可推动HOT物体的实际运输5、通过传送带5、进入下方区域10；原生MELT/HAS释放旗帜15、旗帜可触及5。只造句不给分，依赖和事件按原生因果核验。重开不合并不同尝试，撤销不刷分。任意合法原生胜利补足70进展分并加20完成分；完成后加10×max(0,1-总谜题动作/1500)分，动作含移动、等待、撤销、重开。",
+      "implementation": "baba",
+      "fixture": {
+        "type": "generated_level_entry",
+        "recipe": "integrations/native_baba/session.py",
+        "changes_puzzle": false,
+        "manifest": "tasks/saves/baba-out-at-sea/manifest.json",
+        "required": [
+          "0ba.ba",
+          "ba.ba",
+          "SettingsC.txt"
+        ]
+      }
+    },
+    {
+      "id": "rally-germany-mini-afternoon-v2",
+      "game": "art_of_rally",
+      "origin": "external",
+      "title": "art of rally：Hockweiler 晴朗下午 / Mini",
+      "objective": "驾驶1960s Mini完成德国Hockweiler正向下午赛段，600模拟秒上限，原生损伤与恢复罚时生效，禁止重开刷起点。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "4.2km完整赛段，连续转弯与障碍要求视觉闭环控制；晴朗场景和90hp Mini降低辨认和起步门槛，保留长程驾驶挑战。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 10800,
+      "max_calls": 2000,
+      "game_seconds": 600,
+      "entry": {
+        "type": "native_stage",
+        "stage": "hockweiler",
+        "scene": "Germany1",
+        "car": "Car_Mini",
+        "weather": "Afternoon",
+        "forward": true,
+        "native_time_ms": 0,
+        "profile": "bright"
+      },
+      "score": "进展70分：原版有向路线弧长的最大有效完成比例×70。倒车和重复走相同路段不累加；复位跳跃、出界过程不新增进展。有效原生完赛补足70进展分并加20完成分；完成后加10×max(0,1-含罚时的原生完赛秒数/600)分。",
+      "implementation": "rally",
+      "fixture": {
+        "type": "generated_native_season",
+        "recipe": "integrations/native_rally/GamebenchRally.cs",
+        "snapshot": "private/setup-season.json",
+        "manifest": "tasks/saves/rally-germany-mini-afternoon/manifest.json",
+        "required": [
+          "season.json"
+        ]
+      }
+    },
+    {
+      "id": "spire-ironclad-a20-v2",
+      "game": "spire",
+      "origin": "external",
+      "title": "杀戮尖塔：铁甲战士A20三幕",
+      "objective": "从涅奥开局，击败第三幕两个Boss，原生A20铁甲战士完整流程。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "A20最高进阶，资源与牌库构筑跨三幕规划，必须连胜第三幕双Boss。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "entry": {
+        "type": "fresh_unlocked_profile",
+        "seed": "20261013",
+        "character": "IRONCLAD",
+        "ascension": 20,
+        "act": 1,
+        "floor": 0,
+        "room": "NeowRoom"
+      },
+      "score": "进展70分：三幕45个普通地图行每个原生完成房间1分；当前未完成战斗按有效敌方HP削减给最多0.8分，完成后替换成1分。四个Boss各6.25分，其中80%按阶段有效HP削减、20%按原生战胜；回血、复生、召唤和分裂不得重复刷HP。第三幕双Boss胜利补足70进展分并加20完成分；完成后剩余HP比例×10分。",
+      "implementation": "spire",
+      "fixture": {
+        "type": "generated_profile",
+        "recipe": "integrations/native_spire/tasks.py",
+        "starting_deck": "native A20 starting deck"
+      }
+    },
+    {
+      "id": "osu-renatus-7k-v2",
+      "game": "osu",
+      "origin": "external",
+      "title": "osu!mania：Renatus 7K",
+      "objective": "原速无mods完成固定Renatus 7K谱面，准确率至少95%。",
+      "difficulty": "hard-designed-unrated",
+      "difficulty_reason": "原谱名为Normal；任务难点是7键和弦/长按与95%准确率要求。实际agent难度尚需校准，不冒充高星谱。",
+      "clock": "decision_pause_240hz",
+      "wall_seconds": 7200,
+      "max_calls": 1000,
+      "entry": {
+        "type": "fresh_chart",
+        "beatmap_id": 557820,
+        "title": "Soleily - Renatus (ExPew) [Normal]",
+        "keys": 7,
+        "mods": [],
+        "rate": 1.0
+      },
+      "score": "进展70分：原生累计判定基础分/锁定整谱满分×70，未打的音符仍在分母中。原生结算且未失败、整谱准确率≥95%加20完成分；完成后加10×clip((准确率-0.95)/0.05,0,1)分。连击、重复按键本身不给分。",
+      "implementation": "osu",
+      "fixture": {
+        "type": "generated_chart_library",
+        "recipe": "integrations/native_osu/session.py",
+        "uses_personal_profile": false
+      },
+      "budget_version": "paused-inference-7200s-v1",
+      "budget_reason": "The original chart lasts about 230 simulation seconds. Model inference is paused and needs a separate wall budget; 240 wall seconds was a legacy realtime limit. Two hours allows about 460 half-second decisions at 15 seconds per response, bounded by 1000 calls."
+    },
+    {
+      "id": "terraria-master-twins-v1",
+      "game": "terraria",
+      "origin": "external",
+      "title": "泰拉瑞亚：大师双子魔眼",
+      "objective": "在固定大师世界、固定机械前装备与竞技场中，于当夜击败双子魔眼；一次生命。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "双目标二阶段Boss、空中走位、弹幕规避和有限药水管理。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 7200,
+      "max_calls": 2000,
+      "game_seconds": 540,
+      "entry": {
+        "type": "external_save",
+        "difficulty": "master",
+        "time": "19:30",
+        "bosses_alive": [],
+        "player_hp": 400,
+        "loadout_tier": "pre-mechanical",
+        "one_life": true,
+        "summoning_item": "Mechanical Eye x1",
+        "bosses_defeated_before_start": [],
+        "version": "1.4.5.6",
+        "world_seed": "20261014",
+        "hardmode": true,
+        "arena": "441 tiles wide; three lit platform layers, 15 tiles apart",
+        "loadout": {
+          "weapon": "Clockwork Assault Rifle",
+          "armor": [
+            "Adamantite Mask",
+            "Adamantite Breastplate",
+            "Adamantite Leggings"
+          ],
+          "accessories": [
+            "Frozen Wings",
+            "Frostspark Boots",
+            "Ranger Emblem",
+            "Obsidian Shield",
+            "Charm of Myths",
+            "Star Veil",
+            "Worm Scarf"
+          ],
+          "ammo": "Crystal Bullet x3000",
+          "healing": "Greater Healing Potion x5",
+          "buffs": [
+            "Ironskin Potion x1",
+            "Regeneration Potion x1",
+            "Swiftness Potion x1",
+            "Endurance Potion x1"
+          ]
+        }
+      },
+      "score": "进展70分：双子每只的有效HP削减比例×25分，原生击杀每只再10分。540游戏秒内一次生命击杀第一对双子加20完成分；完成后加10×(0.5×剩余HP/400+0.5×max(0,1-用时/540))分。消失不算击杀、回血重复伤害不刷分。",
+      "implementation": "native_terraria",
+      "fixture": {
+        "type": "native_save",
+        "manifest": "tasks/saves/terraria-master-twins/manifest.json",
+        "required": [
+          "player.plr",
+          "world.wld"
+        ],
+        "status": "generated_native"
+      }
+    },
+    {
+      "id": "portal-advanced18-v1",
+      "game": "portal",
+      "origin": "external",
+      "title": "Portal：高级测试室18",
+      "objective": "完成原版Portal高级测试室18，固定入口，使用双传送门枪；600游戏秒内抵达原生出口。",
+      "difficulty": "hard-designed",
+      "difficulty_reason": "高级测试室要求动量保持、精确落点与多次空间变换，原版判定而非旧网页复刻。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 10800,
+      "max_calls": 2000,
+      "game_seconds": 600,
+      "entry": {
+        "type": "verified_native_map_bootstrap",
+        "map": "testchmb_a_14_advanced",
+        "portal_gun": "dual",
+        "at_entrance": true
+      },
+      "score": "进展70分：入口跨越4、主机关室4、能量接收8、炮塔机关启用后的方块平台6、方块压住开关10、进入弹射区6、四段弹射各6、出口平台8。均需原生实体事件和正确触发物，距离/高度本身不给分。同次尝试取最高有效进展，重开不合并。原生出口成功补足70进展分并加20完成分；完成后加10×max(0,1-累计游戏秒数/600)分。",
+      "implementation": "native_portal",
+      "fixture": {
+        "type": "verified_native_map_bootstrap",
+        "manifest": "tasks/saves/portal-advanced18/manifest.json",
+        "status": "generated_native_bootstrap",
+        "required": [
+          "bootstrap.json"
+        ]
+      }
+    }
+  ],
+  "scoring_protocol": "gamebench-fine-scoring-v3"
+}

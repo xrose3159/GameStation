@@ -1,0 +1,14 @@
+{
+  "validated_in_original_game": true,
+  "native_earned_stars": 66,
+  "upgrade_cost": 65,
+  "hero": "hero_alric",
+  "hero_level": 10,
+  "hero_skill_cost": 30,
+  "hero_skill_available": 30,
+  "bag_empty": true,
+  "gems": 0,
+  "profile_sha256": "8a319c5edb18d703e17d6f1f1a5a7ce3ba8b6743417cdfe64fb1fe9f6936a58d",
+  "task_ready_tick": 120,
+  "qualification": "profile legality only; task difficulty pending"
+}

@@ -1,0 +1,404 @@
+{
+  "source": "Actual first current GUI eight-order replay, calls 911 and 912. Older identical event/snapshot prefixes trimmed for unit checks; complete records are audited separately.",
+  "original_evidence_receipts": [
+    {
+      "path": "private/progress-evidence/05e5bb4df41e2ca816b6d2617f2b4eb2523c462b5aa03e45768ab3a364d437b5.json",
+      "sha256": "05e5bb4df41e2ca816b6d2617f2b4eb2523c462b5aa03e45768ab3a364d437b5"
+    },
+    {
+      "path": "private/progress-evidence/ea7a523bcf5f3c463eb408a1422692cd856fdf0414fa46e6b9f5a6529bf9f9b3.json",
+      "sha256": "ea7a523bcf5f3c463eb408a1422692cd856fdf0414fa46e6b9f5a6529bf9f9b3"
+    }
+  ],
+  "manifest": {
+    "game": "overcooked",
+    "tool_mode": "gui",
+    "source_hashes": {
+      "games/kitchen/js/game.js": "99b9dc626c00936866bd845315fc509c80cd0a52971b1023853f70bbbef57e3e",
+      "games/kitchen/js/config.js": "0863643ed0a2a221ad7a9b2e7aa44a871f78fe1c41c8568bcb5910d8c8700468",
+      "harness/tool_modes.py": "afd44308751e88c50bfd1981abe4447a5a1c8e1a4aa000860b982ec1f6d208aa",
+      "harness/adapters/web.py": "a24203148d531d385993b99460ecbd6772401490d76b801c3b481556f1b08c2d",
+      "harness/handbooks/common/overcooked.md": "a8bdf5bdff380d23bc96a452d5eb69b458f3f9fd680bbefab3263ac8bb3e5ea1"
+    }
+  },
+  "tool": {
+    "call": 912,
+    "tool": "gui_input",
+    "arguments": {
+      "advance_ms": 34,
+      "events": [
+        {
+          "at_ms": 0,
+          "keys": [
+            "e"
+          ],
+          "buttons": []
+        },
+        {
+          "at_ms": 17,
+          "keys": [],
+          "buttons": []
+        }
+      ],
+      "public_note": "Offline frozen reference replay; no model inference."
+    },
+    "result": {
+      "reply": {
+        "gui_events_staged": 2
+      },
+      "vista_usage": {
+        "backend_segments": 912,
+        "tool_calls": 912,
+        "game_decisions": 912
+      },
+      "inspection_image_count": 0,
+      "game_clock": {
+        "paused": true,
+        "ticks_elapsed": 25572,
+        "game_advance_ms": 426200.0,
+        "elapsed_game_seconds": 426.2
+      }
+    },
+    "observation_timing": {
+      "advance_ms": 34,
+      "clock": {
+        "paused": true,
+        "ticks_elapsed": 25572,
+        "game_advance_ms": 426200.0,
+        "elapsed_game_seconds": 426.2
+      },
+      "scheduled_observation_at": 26452267.052871335
+    },
+    "observation_binding": {
+      "source": "captured_request",
+      "observation_id": "8235a237c4984b9093f7f0379de52581"
+    }
+  },
+  "before": {
+    "collector_version": "kitchen-physical-inventory-v1",
+    "progress_snapshots": [
+      {
+        "tick": 25398,
+        "items": [
+          {
+            "id": "item-29",
+            "food": "rice",
+            "chopped": 0,
+            "cooked": 1,
+            "burnt": false,
+            "plate": "item-30"
+          },
+          {
+            "id": "item-31",
+            "food": "mushroom",
+            "chopped": 1,
+            "cooked": 1,
+            "burnt": false,
+            "plate": "item-30"
+          },
+          {
+            "id": "item-32",
+            "food": "tortilla",
+            "chopped": 0,
+            "cooked": 0,
+            "burnt": false,
+            "plate": "item-30"
+          }
+        ],
+        "deliveries": [
+          {
+            "order_id": 1,
+            "ingredient_ids": [
+              "item-1",
+              "item-3",
+              "item-4"
+            ]
+          },
+          {
+            "order_id": 2,
+            "ingredient_ids": [
+              "item-5",
+              "item-7",
+              "item-8"
+            ]
+          },
+          {
+            "order_id": 3,
+            "ingredient_ids": [
+              "item-9",
+              "item-11",
+              "item-12"
+            ]
+          },
+          {
+            "order_id": 4,
+            "ingredient_ids": [
+              "item-13",
+              "item-15",
+              "item-16"
+            ]
+          },
+          {
+            "order_id": 5,
+            "ingredient_ids": [
+              "item-17",
+              "item-19",
+              "item-20"
+            ]
+          },
+          {
+            "order_id": 6,
+            "ingredient_ids": [
+              "item-21",
+              "item-23",
+              "item-24"
+            ]
+          },
+          {
+            "order_id": 7,
+            "ingredient_ids": [
+              "item-25",
+              "item-27",
+              "item-28"
+            ]
+          }
+        ]
+      }
+    ],
+    "result": "running",
+    "scenario_version": "kitchen55-bench-v4.0",
+    "objective": "fixed_orders_race",
+    "served": 7,
+    "remaining_orders": 1,
+    "completion_time_s": null,
+    "elapsed_game_s": 426.2,
+    "burned": 0,
+    "wrong_deliveries": 0,
+    "target_served": 8,
+    "ticks_elapsed": 25572,
+    "distance_walked": 662,
+    "work_seconds": 39,
+    "parallel_work_seconds": 0,
+    "bridge_moves": 0,
+    "invalid_actions": 0,
+    "judge_events": [
+      {
+        "tick": 25569,
+        "type": "chef_turned",
+        "facing": [
+          -1,
+          0
+        ]
+      }
+    ]
+  },
+  "after": {
+    "collector_version": "kitchen-physical-inventory-v1",
+    "progress_snapshots": [
+      {
+        "tick": 25398,
+        "items": [
+          {
+            "id": "item-29",
+            "food": "rice",
+            "chopped": 0,
+            "cooked": 1,
+            "burnt": false,
+            "plate": "item-30"
+          },
+          {
+            "id": "item-31",
+            "food": "mushroom",
+            "chopped": 1,
+            "cooked": 1,
+            "burnt": false,
+            "plate": "item-30"
+          },
+          {
+            "id": "item-32",
+            "food": "tortilla",
+            "chopped": 0,
+            "cooked": 0,
+            "burnt": false,
+            "plate": "item-30"
+          }
+        ],
+        "deliveries": [
+          {
+            "order_id": 1,
+            "ingredient_ids": [
+              "item-1",
+              "item-3",
+              "item-4"
+            ]
+          },
+          {
+            "order_id": 2,
+            "ingredient_ids": [
+              "item-5",
+              "item-7",
+              "item-8"
+            ]
+          },
+          {
+            "order_id": 3,
+            "ingredient_ids": [
+              "item-9",
+              "item-11",
+              "item-12"
+            ]
+          },
+          {
+            "order_id": 4,
+            "ingredient_ids": [
+              "item-13",
+              "item-15",
+              "item-16"
+            ]
+          },
+          {
+            "order_id": 5,
+            "ingredient_ids": [
+              "item-17",
+              "item-19",
+              "item-20"
+            ]
+          },
+          {
+            "order_id": 6,
+            "ingredient_ids": [
+              "item-21",
+              "item-23",
+              "item-24"
+            ]
+          },
+          {
+            "order_id": 7,
+            "ingredient_ids": [
+              "item-25",
+              "item-27",
+              "item-28"
+            ]
+          }
+        ]
+      },
+      {
+        "tick": 25572,
+        "items": [],
+        "deliveries": [
+          {
+            "order_id": 1,
+            "ingredient_ids": [
+              "item-1",
+              "item-3",
+              "item-4"
+            ]
+          },
+          {
+            "order_id": 2,
+            "ingredient_ids": [
+              "item-5",
+              "item-7",
+              "item-8"
+            ]
+          },
+          {
+            "order_id": 3,
+            "ingredient_ids": [
+              "item-9",
+              "item-11",
+              "item-12"
+            ]
+          },
+          {
+            "order_id": 4,
+            "ingredient_ids": [
+              "item-13",
+              "item-15",
+              "item-16"
+            ]
+          },
+          {
+            "order_id": 5,
+            "ingredient_ids": [
+              "item-17",
+              "item-19",
+              "item-20"
+            ]
+          },
+          {
+            "order_id": 6,
+            "ingredient_ids": [
+              "item-21",
+              "item-23",
+              "item-24"
+            ]
+          },
+          {
+            "order_id": 7,
+            "ingredient_ids": [
+              "item-25",
+              "item-27",
+              "item-28"
+            ]
+          },
+          {
+            "order_id": 8,
+            "ingredient_ids": [
+              "item-29",
+              "item-31",
+              "item-32"
+            ]
+          }
+        ]
+      }
+    ],
+    "result": "won",
+    "scenario_version": "kitchen55-bench-v4.0",
+    "objective": "fixed_orders_race",
+    "served": 8,
+    "remaining_orders": 0,
+    "completion_time_s": 426.2,
+    "elapsed_game_s": 426.2,
+    "burned": 0,
+    "wrong_deliveries": 0,
+    "target_served": 8,
+    "ticks_elapsed": 25572,
+    "distance_walked": 662,
+    "work_seconds": 39,
+    "parallel_work_seconds": 0,
+    "bridge_moves": 0,
+    "invalid_actions": 0,
+    "judge_events": [
+      {
+        "tick": 25569,
+        "type": "chef_turned",
+        "facing": [
+          -1,
+          0
+        ]
+      },
+      {
+        "tick": 25572,
+        "type": "order_served",
+        "order_id": 8,
+        "recipe": "mushroom",
+        "latency_ticks": 25572
+      },
+      {
+        "tick": 25572,
+        "type": "interaction",
+        "station": "serve",
+        "hand": null
+      },
+      {
+        "tick": 25572,
+        "type": "batch_ended",
+        "result": "won",
+        "served": 8,
+        "remaining_orders": 0,
+        "completion_time_s": 426.2
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+results/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Large generated / downloaded data (not source)
+artifacts/
+assets/
+!docs/assets/
+!docs/assets/gamestation-overview.webp
+downloads/
+.pytest_tmp/
+
+# Downloaded or installed game data (never committed)
+*.osz
+*.AppImage
+gamebench-runtime/
+claude.txt

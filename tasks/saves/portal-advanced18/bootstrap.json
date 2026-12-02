@@ -1,0 +1,30 @@
+{
+  "task_id": "portal-advanced18-v1",
+  "map": "testchmb_a_14_advanced",
+  "tickrate": 60,
+  "warmup_native_ticks": 300,
+  "spawn_entity": [
+    1472,
+    -192,
+    289
+  ],
+  "settled_entry": [
+    1472,
+    -192,
+    276.560699
+  ],
+  "portal_gun": "native OnNewGame grant; blue and orange must pass native smoke",
+  "observer": {
+    "source_bsp_sha256": "fba6ebf14d5ce66f35195d4f9a90b1f7d5d3478d34c4f4bf67229afd679800c8",
+    "instrumented_bsp_sha256": "c16b92d8e3a62d943c421c25c6b9f4c9fb536074904a953a175007d974a77990",
+    "observer": "original a14_a15_trigger_elevator_close OnTrigger at 2 seconds, same delay as bonus Complete",
+    "map": "testchmb_a_14_advanced"
+  },
+  "source_sha256": {
+    "hl2_linux": "3620292bc1aed03a31d176c57daa1bf2058f3825bbea1d27806db595f42dfb2d",
+    "bin/engine.so": "648896a8b0d753f2d9ce9f828d25538a9cb0f9e5bf18187397bcaf976610e34c",
+    "bin/libtier0.so": "87335c6aa63f1428a9688af476e1234de79b2e82004d24d659ee2b58bd60ab4b",
+    "portal/bin/server.so": "2175489757345cfc3cf6fe7f1593b1ac9b7ae4b88618a8b9dbbb81a5030db89f",
+    "portal/bin/client.so": "8d5039e4504e1616029fa0cbdb250b30feaddad3f3ee129cf36a020604a62a9c"
+  }
+}

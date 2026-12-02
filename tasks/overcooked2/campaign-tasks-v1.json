@@ -1,0 +1,1162 @@
+{
+  "schema": "overcooked2-native-tasks-v1",
+  "status": "candidate",
+  "task_count": 18,
+  "tasks": [
+    {
+      "id": "overcooked2-1-3-v1",
+      "base_task_id": "overcooked2-1-3-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：1-3",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "introductory-design-hypothesis",
+      "difficulty_reason": "虾刺身与黄瓜寿司并存，提供少量配方但不同加工链的低门槛锚点。",
+      "skills": [
+        "生熟食区分",
+        "煮饭并行",
+        "共享台面"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "生熟食区分",
+          "煮饭并行",
+          "共享台面"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 240,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 3,
+        "label": "1-3",
+        "scene": "s_sushi_1_3",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Sushi_1_3_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 180.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Sushi_PlainPrawn",
+          "Sushi_Cucumber"
+        ],
+        "one_star": 40,
+        "two_star": 120,
+        "three_star": 160,
+        "four_star": 890
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-1-4-v1",
+      "base_task_id": "overcooked2-1-4-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：1-4",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "intermediate-design-hypothesis",
+      "difficulty_reason": "两种寿司共享米饭和海苔，考察批量准备与按单组装的区分。",
+      "skills": [
+        "共享中间产物",
+        "配方辨认",
+        "餐盘周转"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "共享中间产物",
+          "配方辨认",
+          "餐盘周转"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 270,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 4,
+        "label": "1-4",
+        "scene": "s_sushi_1_4",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Sushi_1_4_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 210.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Sushi_Cucumber",
+          "Sushi_Fish"
+        ],
+        "one_star": 80,
+        "two_star": 180,
+        "three_star": 340,
+        "four_star": 950
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-2-1-v1",
+      "base_task_id": "overcooked2-2-1-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：2-1",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "intermediate-design-hypothesis",
+      "difficulty_reason": "鸡块、薯条与组合餐共用炸制工序；不能把加工完成等同于订单完成。",
+      "skills": [
+        "油炸计时",
+        "单品与组合餐",
+        "双厨师调度"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "油炸计时",
+          "单品与组合餐",
+          "双厨师调度"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 200,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 7,
+        "label": "2-1",
+        "scene": "s_rapids_2_1",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Rapids_2_1_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 140.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "ChickenNuggetsAndChips_All",
+          "ChickenNuggetsAndChips_ChickenOnly",
+          "ChickenNuggetsAndChips_ChipsOnly"
+        ],
+        "one_star": 120,
+        "two_star": 160,
+        "three_star": 220,
+        "four_star": 520
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-2-3-v1",
+      "base_task_id": "overcooked2-2-3-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：2-3",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "intermediate-design-hypothesis",
+      "difficulty_reason": "肉酱和蘑菇意面需要协调主食、配料两条热加工链。",
+      "skills": [
+        "双锅并行",
+        "意面配料匹配",
+        "空间调度"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "双锅并行",
+          "意面配料匹配",
+          "空间调度"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 270,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 9,
+        "label": "2-3",
+        "scene": "s_balloon_2_2",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Balloon_2_2_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 210.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Pasta_MeatOnly_New",
+          "Pasta_MushroomOnly_New"
+        ],
+        "one_star": 120,
+        "two_star": 180,
+        "three_star": 260,
+        "four_star": 700
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-2-4-v1",
+      "base_task_id": "overcooked2-2-4-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：2-4",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "advanced-design-hypothesis",
+      "difficulty_reason": "矿区肉/蘑菇卷饼；米饭、馅料、饼皮的流水线与交接形成新的操作负担。",
+      "skills": [
+        "投掷与交接",
+        "多工序装配",
+        "锅具回收"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "投掷与交接",
+          "多工序装配",
+          "锅具回收"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 10,
+        "label": "2-4",
+        "scene": "s_mine_2_4",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Mine_2_4_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 1,
+        "recipes": [
+          "Meat_Burrito",
+          "Mushroom_Burrito"
+        ],
+        "one_star": 300,
+        "two_star": 420,
+        "three_star": 560,
+        "four_star": 1250
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-2-6-v1",
+      "base_task_id": "overcooked2-2-6-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：2-6",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "advanced-design-hypothesis",
+      "difficulty_reason": "矿区两种汉堡，比较已有批量能力能否迁移到另一种配料和容器组织。",
+      "skills": [
+        "烹饪与装配解耦",
+        "可选配料",
+        "瓶颈调度"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "烹饪与装配解耦",
+          "可选配料",
+          "瓶颈调度"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 12,
+        "label": "2-6",
+        "scene": "s_mine_2_6",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Mine_2_6_1PS",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 1,
+        "recipes": [
+          "BeefBurger",
+          "BeefBurgerCheese"
+        ],
+        "one_star": 260,
+        "two_star": 340,
+        "three_star": 460,
+        "four_star": 1180
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-3-1-v1",
+      "base_task_id": "overcooked2-3-1-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：3-1",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "intermediate-design-hypothesis",
+      "difficulty_reason": "单一玛格丽特披萨引入先装配再烤的流程；不把菜谱多寡当作唯一难度。",
+      "skills": [
+        "先装配后烘烤",
+        "炉位管理",
+        "工作区切换"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "先装配后烘烤",
+          "炉位管理",
+          "工作区切换"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 270,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 13,
+        "label": "3-1",
+        "scene": "s_wizard_3_1",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Wizard_3_1_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 210.0,
+        "recipes_before_timer": 1,
+        "recipes": [
+          "MargheritaPizza"
+        ],
+        "one_star": 240,
+        "two_star": 340,
+        "three_star": 460,
+        "four_star": 830
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-3-3-v1",
+      "base_task_id": "overcooked2-3-3-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：3-3",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "advanced-design-hypothesis",
+      "difficulty_reason": "两种披萨增加配料分支，与 3-1 构成有意的工序迁移对照。",
+      "skills": [
+        "烤箱队列",
+        "附加配料",
+        "热食回收"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "烤箱队列",
+          "附加配料",
+          "热食回收"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 15,
+        "label": "3-3",
+        "scene": "s_wizard_3_2",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Wizard_3_2_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "MargheritaPizza",
+          "PeperoniPizza"
+        ],
+        "one_star": 200,
+        "two_star": 280,
+        "three_star": 380,
+        "four_star": 660
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-3-4-v1",
+      "base_task_id": "overcooked2-3-4-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：3-4",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "advanced-design-hypothesis",
+      "difficulty_reason": "四种汉堡共享肉饼但配菜不同，重点是订单匹配和多中间产物管理。",
+      "skills": [
+        "多配方辨认",
+        "共享肉饼",
+        "装配准确性"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "多配方辨认",
+          "共享肉饼",
+          "装配准确性"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 16,
+        "label": "3-4",
+        "scene": "s_wizard_3_3",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Wizard_3_3_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "BeefBurger",
+          "BeefBurgerCheese",
+          "BeefBurgerMax",
+          "BeefBurgerWithGreensNCheese"
+        ],
+        "one_star": 160,
+        "two_star": 240,
+        "three_star": 300,
+        "four_star": 600
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-4-1-v1",
+      "base_task_id": "overcooked2-4-1-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：4-1",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "advanced-design-hypothesis",
+      "difficulty_reason": "刺身与多种寿司混排，原生 180 秒要求在短局中迅速建立有效产线。",
+      "skills": [
+        "五配方切换",
+        "生熟混合",
+        "短时吞吐"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "五配方切换",
+          "生熟混合",
+          "短时吞吐"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 240,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 19,
+        "label": "4-1",
+        "scene": "s_sushi_4_1",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Sushi_4_1_P1",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 180.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Sushi_PlainPrawn",
+          "Sushi_Cucumber",
+          "Sushi_Fish",
+          "Sushi_All",
+          "Sushi_PlainFish"
+        ],
+        "one_star": 140,
+        "two_star": 180,
+        "three_star": 240,
+        "four_star": 620
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-4-2-v1",
+      "base_task_id": "overcooked2-4-2-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：4-2",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "advanced-design-hypothesis",
+      "difficulty_reason": "沙拉与炸物同局出现，必须在无需热加工和需热加工订单之间分配注意力。",
+      "skills": [
+        "异构产线",
+        "冷食与油炸",
+        "工作切换"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "异构产线",
+          "冷食与油炸",
+          "工作切换"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 20,
+        "label": "4-2",
+        "scene": "s_rapids_4_2A",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Rapids_4_2_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Salad_Plain",
+          "Salad_Tomato",
+          "ChickenNuggetsAndChips_All",
+          "ChickenNuggetsAndChips_ChickenOnly",
+          "ChickenNuggetsAndChips_ChipsOnly"
+        ],
+        "one_star": 240,
+        "two_star": 300,
+        "three_star": 400,
+        "four_star": 790
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-4-6-v1",
+      "base_task_id": "overcooked2-4-6-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：4-6",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "advanced-design-hypothesis",
+      "difficulty_reason": "三种卷饼增加原料分支，用相同菜系检验后期厨房的资源协调。",
+      "skills": [
+        "三种馅料",
+        "容器冲突",
+        "订单顺序"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "三种馅料",
+          "容器冲突",
+          "订单顺序"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 270,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 24,
+        "label": "4-6",
+        "scene": "s_mine_4_6",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Mine_4_6_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 210.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Chicken_Burrito",
+          "Meat_Burrito",
+          "Mushroom_Burrito"
+        ],
+        "one_star": 180,
+        "two_star": 240,
+        "three_star": 320,
+        "four_star": 800
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-5-1-v1",
+      "base_task_id": "overcooked2-5-1-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：5-1",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "expert-design-hypothesis",
+      "difficulty_reason": "原生 MovingPlatform4 场景混合寿司与汉堡，考察动态物流与跨配方调度。",
+      "skills": [
+        "移动平台",
+        "跨区交接",
+        "异构产线"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "moving_platform_cross_zone",
+        "processing_skills": [
+          "移动平台",
+          "跨区交接",
+          "异构产线"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 25,
+        "label": "5-1",
+        "scene": "MovingPlatform4",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "MovingPlatform_Level4_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Sushi_Cucumber",
+          "Sushi_Fish",
+          "Sushi_All",
+          "BeefBurger"
+        ],
+        "one_star": 240,
+        "two_star": 300,
+        "three_star": 420,
+        "four_star": 700
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-5-4-v1",
+      "base_task_id": "overcooked2-5-4-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：5-4",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "advanced-design-hypothesis",
+      "difficulty_reason": "原味/巧克力煎饼需要搅拌后煎制，与披萨的装配后烘烤区分。",
+      "skills": [
+        "搅拌与煎制",
+        "设备串联",
+        "半成品管理"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "搅拌与煎制",
+          "设备串联",
+          "半成品管理"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 28,
+        "label": "5-4",
+        "scene": "s_wizard_school_3_4",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Wizard_3_4_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 1,
+        "recipes": [
+          "Pancake_Plain",
+          "Pancake_Chocolate"
+        ],
+        "one_star": 160,
+        "two_star": 200,
+        "three_star": 280,
+        "four_star": 1150
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-5-5-v1",
+      "base_task_id": "overcooked2-5-5-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：5-5",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "expert-design-hypothesis",
+      "difficulty_reason": "原生 MovingPlatform2 的三种意面，把已出现的热加工链放入动态运输约束。",
+      "skills": [
+        "移动平台",
+        "多锅并行",
+        "三种意面"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "moving_platform_cross_zone",
+        "processing_skills": [
+          "移动平台",
+          "多锅并行",
+          "三种意面"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 270,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 29,
+        "label": "5-5",
+        "scene": "MovingPlatform2",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "MovingPlatform_Level2_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 210.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Pasta_TomatoOnly_New",
+          "Pasta_MushroomOnly_New",
+          "Pasta_MeatOnly_New"
+        ],
+        "one_star": 160,
+        "two_star": 200,
+        "three_star": 280,
+        "four_star": 650
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-6-2-v1",
+      "base_task_id": "overcooked2-6-2-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：6-2",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "expert-design-hypothesis",
+      "difficulty_reason": "煎饼和三种蛋糕共用部分原料/设备，但后续加工不同，考察复杂流水线。",
+      "skills": [
+        "共享搅拌器",
+        "分流烘烤与煎制",
+        "五配方管理"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "共享搅拌器",
+          "分流烘烤与煎制",
+          "五配方管理"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 32,
+        "label": "6-2",
+        "scene": "s_space_6_2",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "Space_6_2_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "Pancake_Plain",
+          "Cake_Carrot",
+          "Pancake_Chocolate",
+          "Cake_Plain",
+          "Cake_Chocolate"
+        ],
+        "one_star": 160,
+        "two_star": 200,
+        "three_star": 280,
+        "four_star": 600
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-6-4-v1",
+      "base_task_id": "overcooked2-6-4-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：6-4",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "expert-design-hypothesis",
+      "difficulty_reason": "原生 MovingPlatform3 混合披萨和汉堡，组合两类产线与运输约束。",
+      "skills": [
+        "移动平台",
+        "烤箱与煎锅",
+        "六配方切换"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "moving_platform_cross_zone",
+        "processing_skills": [
+          "移动平台",
+          "烤箱与煎锅",
+          "六配方切换"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 34,
+        "label": "6-4",
+        "scene": "MovingPlatform3",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "MovingPlatform_Level3_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "MargheritaPizza",
+          "PeperoniPizza",
+          "ChickenPizza",
+          "BeefBurger",
+          "BeefBurgerMax",
+          "BeefBurgerWithGreensNCheese"
+        ],
+        "one_star": 140,
+        "two_star": 180,
+        "three_star": 260,
+        "four_star": 600
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    },
+    {
+      "id": "overcooked2-kevin-2-v1",
+      "base_task_id": "overcooked2-kevin-2-v1",
+      "game": "overcooked2",
+      "origin": "external",
+      "implementation": "native_overcooked2",
+      "title": "Overcooked! 2：Kevin-2",
+      "objective": "Play this original kitchen in single-player campaign mode. Switch between both chefs, read visible orders, prepare and deliver correct meals, and maximize net score before the native round ends. No restart. Inference time is paused.",
+      "difficulty": "advanced-design-hypothesis",
+      "difficulty_reason": "四种蒸食引入主线缺少的蒸制工序，补充机制覆盖，而非再取一个相似寿司关。",
+      "skills": [
+        "搅拌与蒸制",
+        "不同加工链",
+        "工位交接"
+      ],
+      "control_scope": "one_agent_switching_two_chefs",
+      "kitchen_structure": {
+        "transport": "native_layout_survey_pending",
+        "processing_skills": [
+          "搅拌与蒸制",
+          "不同加工链",
+          "工位交接"
+        ],
+        "qualification": "Transport labels use the registered original moving-platform scene for 5-1, 5-5, 6-4; other geometry awaits a native survey."
+      },
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 14400,
+      "max_calls": 2400,
+      "game_seconds": 300,
+      "entry": {
+        "type": "original_campaign_kitchen",
+        "dlc": -1,
+        "directory": "CoopGameSceneDirectory",
+        "level_index": 38,
+        "label": "Kevin-2",
+        "scene": "s_city_h2",
+        "players": 1,
+        "chefs": 2,
+        "new_game_plus": false,
+        "version": "7.618990",
+        "rng_seed": 20261020
+      },
+      "native_contract": {
+        "config": "kc_city_h2_1P",
+        "config_type": "ScriptedCampaignLevelConfig",
+        "time_limit": 240.0,
+        "recipes_before_timer": 0,
+        "recipes": [
+          "SteamedSpecial_Fish",
+          "SteamedSpecial_Prawns",
+          "SteamedSpecial_Meat",
+          "SteamedSpecial_Carrot"
+        ],
+        "one_star": 260,
+        "two_star": 320,
+        "three_star": 420,
+        "four_star": 950
+      },
+      "original_assembly_sha256": "d5f971dc724957117b9f0c19b32bb1f60c96c2a651b39cca75ca958e78c89fed",
+      "score": "Native net score = base meal points + native tips - expired-order deductions. Clamp negative totals to zero; continuously interpolate knots (0,0), (one-star,30), (two-star,60), (three-star,90), (four-star reference,100); cap at 100. Use the final acknowledged state of one attempt, never the peak. If the active wall budget ends the run before the round ends or the simulation cap is used, multiply by played simulation frames / simulation cap. No separate survival, chopping, movement, completion or tip bonus. Four-star is a native reference target; the run uses normal campaign rules, not NG+.",
+      "scoring_protocol": "overcooked2-native-net-score-v1",
+      "fixture": null,
+      "budget_policy": "One original round; total simulation cap = native duration + 60 seconds. Native first-delivery timer delay is unchanged. No separate prep allowance applies after time starts. Budget exhaustion uses current net score. The budget is game time: if the active wall budget ends the episode before the round ends or the simulation cap is used, the normalized score of the current net score is multiplied by the played fraction of the simulation cap (unplayed game time scores zero).",
+      "qualification": "integration_candidate; task selection and score contract locked; per-level execution/calibration delegated to later qualification"
+    }
+  ]
+}

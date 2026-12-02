@@ -1,0 +1,3 @@
+# Install into the existing gamebench environment; no frozen core dependency changes.
+python-xlib>=0.33,<0.34
+Pillow>=10,<13

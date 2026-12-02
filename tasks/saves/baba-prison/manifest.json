@@ -1,0 +1,7 @@
+{
+  "task_id": "baba-prison-v1",
+  "files": {
+    "original-level.json": "2b32b09f6bbe3928ef57ac668d43d21b0695fa3a9e38aa017bfe2ba9d00974ec"
+  },
+  "scope": "Setup recipe selects locked original level; no puzzle modification. Actual original asset hashes checked by BabaSession.start."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "baba-prison-v1",
+  "game": "baba_is_you",
+  "origin": "external",
+  "title": "Baba Is You：Prison",
+  "objective": "解开原版 Prison（65level），允许撤销和重开，只有原生胜利事件算解出。",
+  "difficulty": "hard-designed",
+  "difficulty_reason": "原版多规则空间谜题，考验对象运输、控制权切换与受限规则区域的重构；难度与另外两关的可比性仍待验证。",
+  "clock": "decision_pause_60hz",
+  "wall_seconds": 7200,
+  "max_calls": 1500,
+  "entry": {
+    "type": "original_level",
+    "world": "baba",
+    "level": "65level",
+    "version": "451c",
+    "moves": 0,
+    "won": false
+  },
+  "score": "进展70分：按原生因果事件核验有效运输、关键阻挡解除与目标条件的实质进展；仅造句或视觉接近不给分。单一连贯快照取最高进展，不跨撤销分支或重开拼接。任意合法原生胜利取得70进展与20完成分；完成后加10×max(0,1-累计原生移动等待与撤销动作/1500)分。重开单独计数，不重置评测预算。",
+  "implementation": "baba",
+  "fixture": {
+    "type": "generated_level_entry",
+    "recipe": "integrations/native_baba/session.py",
+    "changes_puzzle": false,
+    "manifest": "tasks/saves/baba-prison/manifest.json",
+    "required": [
+      "original-level.json"
+    ]
+  },
+  "base_task_id": "baba-out-at-sea-v1"
+}

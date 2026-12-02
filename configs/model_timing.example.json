@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "models": {
+    "qwen3.7-plus": {
+      "server": {
+        "reference": "REPLACE: your serving timer documentation; these are example field names, not DashScope defaults",
+        "excludes_queue": false,
+        "includes_reasoning": false,
+        "prefill_ms": "headers.x-model-prefill-ms",
+        "decode_ms": "headers.x-model-decode-ms"
+      },
+      "normalized": {
+        "reference": "REPLACE: a declared common reference budget or measured reference hardware profile",
+        "prefill_tokens_per_second": null,
+        "decode_tokens_per_second": null,
+        "cached_prefill_tokens_per_second": null,
+        "output_tokens_include_reasoning": true
+      }
+    },
+    "gpt-6-astra": {
+      "server": {
+        "reference": "REPLACE: your serving timer documentation; these are example field names, not OpenAI defaults",
+        "excludes_queue": false,
+        "includes_reasoning": false,
+        "inference_ms": "body.timings.inference_ms"
+      },
+      "normalized": {
+        "reference": "REPLACE: a declared common reference budget or measured reference hardware profile",
+        "prefill_tokens_per_second": null,
+        "decode_tokens_per_second": null,
+        "cached_prefill_tokens_per_second": null,
+        "output_tokens_include_reasoning": true
+      }
+    }
+  }
+}

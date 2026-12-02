@@ -1,0 +1,25 @@
+{
+ "schema": "itb-passive-baselines-v1",
+ "policy": "B = final raw score (grid=0 counts as 0) of a no-model run on the frozen fixture: default deployment clicks, Confirm, then only End Turn until the mission ends. Deterministic under the frozen clock (train p3/p4 trajectories identical).",
+ "evidence": "results/itb-passive-baseline-20261026/baseline.json",
+ "baselines": {
+  "itb-acid-tank-v1": 0.0,
+  "itb-acid-vats-v1": 0.0,
+  "itb-bombs-v1": 0.0,
+  "itb-cataclysm-v1": 0.0,
+  "itb-dam-v1": 0.0,
+  "itb-disposal-v1": 0.0,
+  "itb-firefly-leader-v1": 0.0,
+  "itb-freeze-bots-v1": 0.0,
+  "itb-freeze-mines-v1": 46.0,
+  "itb-lightning-v1": 0.0,
+  "itb-robot-factories-v1": 0.0,
+  "itb-satellites-v1": 0.0,
+  "itb-scorpion-leader-v1": 0.0,
+  "itb-snowstorm-v1": 0.0,
+  "itb-tanks-v1": 0.0,
+  "itb-teleporters-v1": 0.0,
+  "itb-terraform-v1": 0.0,
+  "itb-train-v1": 27.333333
+ }
+}

@@ -1,0 +1,1535 @@
+{
+  "schema": "kingdom-gradient-campaign-v1",
+  "status": "integration_candidate",
+  "tasks": [
+    {
+      "id": "krf-campaign-4-normal-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Dunes of Despair / Normal",
+      "objective": "Defend this original Normal campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "introductory",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 4,
+        "mode": 1,
+        "difficulty": 2,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-4-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Dunes of Despair / Normal",
+        "origin": "external",
+        "native": {
+          "level": 4,
+          "mode": 1,
+          "difficulty": 2,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "沙漠路线布防",
+          "经济分配"
+        ],
+        "demand_hypothesis": "introductory",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-4-normal-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Normal campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-5-normal-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Buccaneer's Den / Normal",
+      "objective": "Defend this original Normal campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "intermediate",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 5,
+        "mode": 1,
+        "difficulty": 2,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-5-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Buccaneer's Den / Normal",
+        "origin": "external",
+        "native": {
+          "level": 5,
+          "mode": 1,
+          "difficulty": 2,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "多路覆盖",
+          "塔种组合"
+        ],
+        "demand_hypothesis": "intermediate",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-5-normal-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Normal campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-6-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Nazeru's Gates / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "advanced",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 2400,
+      "entry": {
+        "type": "original_campaign",
+        "level": 6,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-6-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Nazeru's Gates / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 6,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "首领处理",
+          "召唤压力"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-6-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 2400,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          "boss_slots": [
+            "eb_efreeti"
+          ],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-7-normal-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Crimson Valley / Normal",
+      "objective": "Defend this original Normal campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "intermediate",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 7,
+        "mode": 1,
+        "difficulty": 2,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-7-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Crimson Valley / Normal",
+        "origin": "external",
+        "native": {
+          "level": 7,
+          "mode": 1,
+          "difficulty": 2,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "丛林敌群",
+          "拦截位置"
+        ],
+        "demand_hypothesis": "intermediate",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-7-normal-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Normal campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-8-normal-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Snapvine Bridge / Normal",
+      "objective": "Defend this original Normal campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "intermediate",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 8,
+        "mode": 1,
+        "difficulty": 2,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-8-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Snapvine Bridge / Normal",
+        "origin": "external",
+        "native": {
+          "level": 8,
+          "mode": 1,
+          "difficulty": 2,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "桥梁路线",
+          "集中火力"
+        ],
+        "demand_hypothesis": "intermediate",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-8-normal-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Normal campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-9-normal-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Lost Jungle / Normal",
+      "objective": "Defend this original Normal campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "advanced",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 9,
+        "mode": 1,
+        "difficulty": 2,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-9-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Lost Jungle / Normal",
+        "origin": "external",
+        "native": {
+          "level": 9,
+          "mode": 1,
+          "difficulty": 2,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "目标优先级",
+          "特殊敌人"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-9-normal-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Normal campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-10-normal-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Ma'qwa Urqu / Normal",
+      "objective": "Defend this original Normal campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "advanced",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 10,
+        "mode": 1,
+        "difficulty": 2,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-10-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Ma'qwa Urqu / Normal",
+        "origin": "external",
+        "native": {
+          "level": 10,
+          "mode": 1,
+          "difficulty": 2,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "混合敌群",
+          "技能时机"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-10-normal-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Normal campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-11-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Temple of Saqra / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "expert",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 2400,
+      "entry": {
+        "type": "original_campaign",
+        "level": 11,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-11-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Temple of Saqra / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 11,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "首领阶段",
+          "部队持续压力"
+        ],
+        "demand_hypothesis": "expert",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-11-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 2400,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [
+            "eb_gorilla"
+          ],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-12-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "The Underpass / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "advanced",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 12,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-12-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "The Underpass / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 12,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "地下路线",
+          "塔种配比"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-12-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-13-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Beresad's Lair / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "advanced",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 13,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-13-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Beresad's Lair / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 13,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "原生场景干扰",
+          "经济恢复"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-13-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-14-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "The Dark Descent / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "expert",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 14,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-14-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "The Dark Descent / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 14,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "后期混合敌群",
+          "多线调整"
+        ],
+        "demand_hypothesis": "expert",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-14-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-15-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Emberspike Depths / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "expert",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 2400,
+      "entry": {
+        "type": "original_campaign",
+        "level": 15,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-15-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Emberspike Depths / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 15,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "多阶段首领",
+          "阵地恢复"
+        ],
+        "demand_hypothesis": "expert",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-15-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 2400,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [
+            "eb_umbra"
+          ],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-16-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Port Tortuga / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "advanced",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 16,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-16-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Port Tortuga / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 16,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "海岸战役机制",
+          "路线适应"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-16-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-18-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "The Sunken Citadel / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "expert",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 2400,
+      "entry": {
+        "type": "original_campaign",
+        "level": 18,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-18-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "The Sunken Citadel / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 18,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "海岸首领",
+          "特殊敌群"
+        ],
+        "demand_hypothesis": "expert",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-18-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 2400,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [
+            "eb_leviathan"
+          ],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-19-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Bonesburg / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "advanced",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 1800,
+      "entry": {
+        "type": "original_campaign",
+        "level": 19,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-19-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Bonesburg / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 19,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "复活敌群",
+          "持续伤害策略"
+        ],
+        "demand_hypothesis": "advanced",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-19-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 1800,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    },
+    {
+      "id": "krf-campaign-21-gradient-v1",
+      "game": "kingdom_rush_frontiers",
+      "origin": "external",
+      "title": "Dusk Chateau / Veteran",
+      "objective": "Defend this original Veteran campaign level in ONE attempt. Use the native towers, Alric, reinforcements and meteors. No restart or paid consumables. Protect lives and defeat the original final wave and boss.",
+      "difficulty": "expert",
+      "difficulty_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+      "clock": "decision_pause_60hz",
+      "wall_seconds": 21600,
+      "max_calls": 3000,
+      "game_seconds": 2400,
+      "entry": {
+        "type": "original_campaign",
+        "level": 21,
+        "mode": 1,
+        "difficulty": 3,
+        "seed": 20261019,
+        "version": "4.2.33",
+        "hero": "hero_alric",
+        "hero_level": 10,
+        "stars": 66,
+        "upgrade_cost": 65
+      },
+      "score": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+      "implementation": "native_kingdom",
+      "fixture": null,
+      "base_task_id": "krf-campaign-12-v1",
+      "scoring_protocol": "kingdom-gradient-wave-lineage-v1",
+      "qualification": "integration_candidate; full per-level execution qualification pending",
+      "design": {
+        "id": "kingdom_rush_frontiers-campaign-21-design-v1",
+        "game": "kingdom_rush_frontiers",
+        "title": "Dusk Chateau / Veteran",
+        "origin": "external",
+        "native": {
+          "level": 21,
+          "mode": 1,
+          "difficulty": 3,
+          "seed": 20261019,
+          "version": "4.2.33"
+        },
+        "skills": [
+          "吸血鬼首领",
+          "再生应对"
+        ],
+        "demand_hypothesis": "expert",
+        "selection_reason": "手工覆盖沙漠、丛林、地下及海岸/亡灵扩展；保留原版首领和特殊机制。排除前三教学关，扩展战役选机制代表关，避免只挑容易采集分数的地图。六个早中期非首领关使用 Normal，其余关卡保留 Veteran；所有任务保持同一英雄与全局升级。",
+        "binding": {
+          "status": "selected",
+          "runtime_adapter": "native_kingdom",
+          "runtime_task_id": "krf-campaign-21-gradient-v1",
+          "native_qualification": "pending_per_task",
+          "fixture": null
+        },
+        "start": "Original Veteran campaign, 20 lives, native starting gold/waves. Same ordinary completed profile: all tower upgrades legal, Alric level 10, no paid consumables. One attempt, no restart.",
+        "budget": {
+          "max_calls": 3000,
+          "game_seconds": 2400,
+          "wall_seconds": 21600
+        },
+        "scoring": {
+          "family": "kingdom_defense",
+          "wave_ids": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "boss_slots": [
+            "eb_dracula"
+          ],
+          "starting_lives": 20,
+          "formula": "nonboss: 70 × mean per-wave net HP fraction; boss: 50 × mean per-wave net HP fraction + 20 × boss phase fraction; native victory adds 20 and up to 10 for lives preserved",
+          "lineage_contract": "Fix each wave’s difficulty-adjusted original HP denominator, including not-yet-spawned enemies. Track transformed/revived/split enemies as conserved lineages. Script summons do not mint progress. Healing debits credit; escaped enemies retain only damage genuinely dealt. Boss HP is separate, never double-counted in waves.",
+          "normalization_reason": "Equal wave weighting prevents a single late HP-heavy wave from erasing meaningful early progress. Boss weight is explicit rather than whatever its raw HP happens to be."
+        },
+        "report_separately": [
+          "native_success",
+          "calls",
+          "simulated_time",
+          "score_at_budget_checkpoints"
+        ],
+        "public_observation": "GUI screenshots, held-input acknowledgement and remaining budget only; no private facts or scoring state"
+      }
+    }
+  ],
+  "revision": "diversity-20261021"
+}

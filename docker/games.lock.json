@@ -1,0 +1,72 @@
+{
+  "schema": "gamebench-games-lock-v1",
+  "note": "SHA-256 fingerprints of the original Linux installers used for the published benchmark numbers. They identify a build; they do not grant any right to redistribute the game. Supply your own legally purchased copy.",
+  "games": {
+    "baba_is_you": {
+      "title": "Baba Is You v451c (Linux)",
+      "format": "tar.gz",
+      "sha256": "4c8315abee929ec6fb015272ecb9681bc9e27c8550685f2c246346e7f6d5779f",
+      "size": null,
+      "filename": "Baba_Is_You_v451c_Linux.tar.gz"
+    },
+    "art_of_rally": {
+      "title": "art of rally 1.5.7 (GOG Linux)",
+      "format": "makeself-zip",
+      "sha256": "f69afcccda1ac8fdb78c3363d250366d4e7fcf84a428cfa236eb2f81eeb7c260",
+      "size": null,
+      "filename": "art_of_rally_1_5_7_77029.sh"
+    },
+    "terraria": {
+      "title": "Terraria 1.4.5.6 (GOG Linux)",
+      "format": "makeself-zip",
+      "sha256": "fd9722835ddd0b76ad0a31a37f0de429edc49a4c4ce0773770216ea994f906f5",
+      "size": null,
+      "filename": "terraria_v1_4_5_6_89299.sh"
+    },
+    "kingdom_rush_frontiers": {
+      "title": "Kingdom Rush Frontiers 4.2.33 (GOG Linux)",
+      "format": "makeself-zip",
+      "sha256": "4e3a825e1d31ed4b5439372b4046f0bcf36de52d1f6582d5d0c4f7ec504abfa8",
+      "size": null,
+      "filename": "kingdom_rush_frontiers_4_2_33.sh"
+    },
+    "into_the_breach": {
+      "title": "Into the Breach 1.2.93 (GOG Linux)",
+      "format": "makeself-zip",
+      "sha256": "ba8909faff790a2c9d4a532e4af8b4d1772938974c062355e5e198e447159fe8",
+      "size": null,
+      "filename": "into_the_breach_1_2_93.sh"
+    },
+    "overcooked2": {
+      "title": "Overcooked! 2 7.618990 (GOG Linux)",
+      "format": "makeself-zst",
+      "sha256": "32ebdbe9de3939adaeb4548468966289bbf32fc4930b67b2427dfdaaad614b68",
+      "size": 5887440142,
+      "header_bytes": 524245,
+      "filename": "overcooked_2_7_618990.sh"
+    },
+    "portal": {
+      "title": "Portal (Linux, 2007 build used for the benchmark)",
+      "format": "tar.xz",
+      "sha256": "6ecc27596e215858ce027942b4454c2811fc85d85bfde4eb7c9b4fe11ca86a8c",
+      "size": null,
+      "filename": "Portal_Linux.tar.xz"
+    },
+    "slay_the_spire": {
+      "title": "Slay the Spire (installed directory)",
+      "format": "manual",
+      "sha256": null,
+      "installer_sha256": "dfdd9c47a372487178dbe5c4e69b5400c9ce95092182590b36e18da1652ba73f",
+      "size": null,
+      "note": "The official .run is a YAD shell installer; install it on a desktop machine and mount the resulting 'game/Slay the Spire' directory, or pass --spire-dir. The directory must contain desktop-1.0.jar and jre/."
+    },
+    "osu": {
+      "title": "osu!lazer (osu!mania)",
+      "format": "appimage",
+      "sha256": "284108e65373a8339beeca40e2c14b1528c177bd6ce1eb21407639f8e508da2e",
+      "size": 187636216,
+      "note": "The client is MIT-licensed and is bundled in the published image. Charts are not shipped: `gamebench charts` downloads each beatmap by beatmapset ID and verifies its pinned SHA-256.",
+      "filename": "osu.AppImage"
+    }
+  }
+}

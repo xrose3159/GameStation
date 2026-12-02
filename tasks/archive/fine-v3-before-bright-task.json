@@ -1,0 +1,298 @@
+{
+  "schema": "gamebench-fine-scoring-v3",
+  "status": "reference_and_collectors_implemented_native_validation_pending",
+  "active_suite_scoring_changed": false,
+  "range": [
+    0,
+    100
+  ],
+  "principles": [
+    "Only trusted private native evidence; never agent self-reports.",
+    "No infrastructure-error zero filling. Missing required evidence rejects scoring.",
+    "Progress at most 70; completion 20; completion-gated quality at most 10.",
+    "High-water marks apply to one coherent world state/attempt, never a sum across alternative attempts.",
+    "Repeated IDs, re-damage, backtracking, undo and restart cannot create extra progress.",
+    "No optimal-time or cross-game difficulty calibration is claimed."
+  ],
+  "games": {
+    "tower_defense": {
+      "task_id": "td-dock60-v2",
+      "progress": "2.5*sum_w(effective_damage_in_wave_w/fixed_hp_budget_of_wave_w) + 20*completed_waves/20",
+      "completion": "20*won",
+      "quality": "10*won*remaining_hp_fraction",
+      "constraints": [
+        "Enemy HP budget is fixed before play, including all recursively scheduled splitter children.",
+        "Each enemy lineage gets max_hp-min_recorded_hp once; overkill and leaked remaining HP get no credit.",
+        "Unspawned enemies remain in the denominator.",
+        "Tower build/sell, obstacle clearing, income and elapsed time alone give no points.",
+        "Each wave has equal maximum damage credit (2.5 points), so high-HP late waves do not erase early-wave differentiation."
+      ],
+      "collector_gaps": [],
+      "fixed_hp_budget": "tasks/scoring/td-dock60-hp-budget.json"
+    },
+    "overcooked": {
+      "task_id": "overcooked-fixed8-v2",
+      "progress": "70*max_t(sum(order_credit_at_t))/8",
+      "completion": "20*won",
+      "quality": "10*won*clip(1-completion_game_seconds/600,0,1)",
+      "order_weights": {
+        "tortilla": 0.05,
+        "rice_cooking": 0.2,
+        "filling_chopping": 0.1,
+        "filling_cooking": 0.2,
+        "correct_assembly": 0.15,
+        "correct_delivery": 0.3
+      },
+      "constraints": [
+        "Eight fixed orders: four beef and four mushroom.",
+        "Compute a maximum-weight one-to-one assignment of actual usable ingredient instances to still-unserved order slots in each snapshot.",
+        "A cooked filling includes its chop credit; a delivered order is 1, and its consumed ingredient IDs cannot be reused.",
+        "Assembly requires all three correct ingredients on one plate; wrong recipes, burnt and discarded items are ineligible.",
+        "Cooking/chopping credit uses native work fraction, not wall time.",
+        "Retain maximum TOTAL matched credit from one snapshot, not independent maxima for every order or ingredient."
+      ],
+      "collector_gaps": [
+        "Both-track model evidence and full delivery trace; snapshots intentionally sample every 6 ticks plus native events/final state."
+      ]
+    },
+    "baba_is_you": {
+      "task_id": "baba-out-at-sea-v1",
+      "progress": "max(sum(unique_valid_milestone_weights_in_one_attempt)); native_win implies 70",
+      "completion": "20*won",
+      "quality": "10*won*clip(1-native_puzzle_actions/1500,0,1)",
+      "milestones": [
+        {
+          "id": "open_transportable",
+          "points": 5,
+          "requires": [],
+          "predicate": "同一 OPEN+PUSH 对象由原生 YOU 推动分支排入移动，回合结束确认该对象存活且实际位移；仅造句不给分"
+        },
+        {
+          "id": "open_belt_entry",
+          "points": 5,
+          "requires": [
+            "open_transportable"
+          ],
+          "predicate": "同一 OPEN 对象通过合法移动到达传送带西侧入口 (16,9)"
+        },
+        {
+          "id": "open_belt_crossed",
+          "points": 5,
+          "requires": [
+            "open_belt_entry"
+          ],
+          "predicate": "同一 OPEN 对象被原生传送带从 (17,9) 运到东侧"
+        },
+        {
+          "id": "door_opened",
+          "points": 15,
+          "requires": [],
+          "predicate": "初始 (20,10) 的门经原生 OPEN/SHUT 相消移除，且下方区域实际连通"
+        },
+        {
+          "id": "hot_transportable",
+          "points": 5,
+          "requires": [],
+          "predicate": "同一 HOT+PUSH 对象由原生 YOU 推动分支排入移动，回合结束确认该对象存活且实际位移；仅造句不给分"
+        },
+        {
+          "id": "hot_belt_crossed",
+          "points": 5,
+          "requires": [
+            "hot_transportable"
+          ],
+          "predicate": "HOT 对象经原生传送带进入东侧区域"
+        },
+        {
+          "id": "hot_lower_chamber",
+          "points": 10,
+          "requires": [
+            "door_opened"
+          ],
+          "predicate": "HOT 对象实际进入门南侧、含初始箱子的连通区域"
+        },
+        {
+          "id": "box_released_flag",
+          "points": 15,
+          "requires": [],
+          "predicate": "初始箱子经 MELT/HOT 销毁并通过原生 HAS 生成 FLAG，必须保留因果来源"
+        },
+        {
+          "id": "flag_accessible",
+          "points": 5,
+          "requires": [
+            "box_released_flag"
+          ],
+          "predicate": "存在活着的 YOU，且原生合法一步动作可触及具有 WIN 的旗帜"
+        }
+      ],
+      "constraints": [
+        "Capability and transport predicates use actual conditional native properties, not text matching.",
+        "Use stable native engine object IDs. A transformation that creates a new ID must establish its own push/transport evidence; no inferred identity transfer. Original native win still grants full progress.",
+        "All milestones clear within a restarted attempt; retain only the best whole-attempt score.",
+        "Undo restores the corresponding milestone ledger; retain the previous whole-state high-water score.",
+        "Puzzle action counter includes moves/wait/undo/restart once each across the full run; observation requests do not count.",
+        "Any alternative solution confirmed by the original win hook receives full progress even if it bypasses proposed milestones.",
+        "Milestones are map-specific candidates pending native causal replay validation; do not enable on coordinate heuristics alone."
+      ],
+      "collector_gaps": [
+        "Native HOT transport, MELT/HAS flag creation and final WIN/accessibility positive/negative replay; OPEN transport, door removal and undo/restart replay passed."
+      ]
+    },
+    "art_of_rally": {
+      "task_id": "rally-finland-groupb-rain-v1",
+      "progress": "70*best_valid_route_fraction",
+      "completion": "20*valid_native_finish",
+      "quality": "10*valid_native_finish*clip(1-native_finish_seconds_including_penalties/600,0,1)",
+      "constraints": [
+        "Freeze the ordered original route, forward direction, start/finish and timing gates before play.",
+        "Route fraction is directed route arc length, never odometer, straight-line displacement or speed.",
+        "Within current validated timing-gate segment, project only onto local native neighboring route segments.",
+        "Backtracking and repeated traversal only retain the previous maximum.",
+        "Reset/respawn jumps earn no newly traversed route; mandatory native gates cannot be skipped.",
+        "Native-legal shortcuts remain valid; do not impose a new global on-road corridor.",
+        "Native finish overrides partial-route estimation."
+      ],
+      "collector_gaps": [
+        "Native automatic-reset and backtracking anti-farming replay."
+      ]
+    },
+    "spire": {
+      "task_id": "spire-ironclad-a20-v2",
+      "progress": "45*(completed_nonboss_rooms+current_uncompleted_combat_fraction)/45 + 6.25*sum(four_boss_progress)",
+      "completion": "20*act3_double_boss_win",
+      "quality": "10*won*final_hp/max_hp",
+      "boss_progress": "0.8*phase_weighted_effective_hp_reduction + 0.2*native_boss_victory",
+      "constraints": [
+        "Nonboss rooms are the 15 map rows of each act: 45 unique (act,row) slots; no credit for Neow, boss loot or transition screens.",
+        "Room credit means native completion or native permission to leave a noncombat room; max one point per map row.",
+        "Only the current not-yet-completed combat room can add fractional room credit, at most 0.8 until native room completion.",
+        "Boss roster and phase weights are fixed from the task seed/encounter definitions before scoring.",
+        "Summoned adds, respawned Darklings, revived units and healing loops cannot increase HP credit.",
+        "Awakened One has two equal HP phase slots. Slime splits conserve remaining root HP mass, distributed proportionally across the actual native queued children; recursive splits never enlarge the root denominator.",
+        "Do not reward gold, deck size, relic count, card-play count or HP gained as independent progress.",
+        "Native-legal Secret Portal and equivalent room-skipping paths receive full progress on the native four-boss win; never require visiting all 45 rows to validate victory."
+      ],
+      "collector_gaps": [
+        "Native full split/multi-boss/revival encounter replay remains pending. Collector v2 conserves split mass using parent-specific native action provenance; recursive/same-family split, healing, summon and A20 identity Java tests passed; native card play and clock passed. Legacy collector v1 is excluded from new candidate acceptance."
+      ]
+    },
+    "osu": {
+      "task_id": "osu-renatus-7k-v2",
+      "progress": "70*original_earned_base_score/original_full_chart_maximum_base_score",
+      "completion": "20*(native_finished AND NOT failed AND final_accuracy>=0.95)",
+      "quality": "10*pass_95*clip((final_accuracy-0.95)/0.05,0,1)",
+      "constraints": [
+        "Full-chart denominator is locked before play; all unplayed judgements contribute zero earned score.",
+        "Use native judgement weights, including hold heads/tails, instead of treating visible objects equally.",
+        "Repeated key events and combo alone give no points.",
+        "At 95% successful completion score is 86.5; at 100% it is 100. Failed/incomplete score never exceeds 70."
+      ],
+      "collector_gaps": [
+        "Both-track model progress evidence and final-chart denominator reconciliation."
+      ]
+    },
+    "terraria": {
+      "task_id": "terraria-master-twins-v1",
+      "progress": "25*Retinazer_effective_hp_reduction + 25*Spazmatism_effective_hp_reduction + 10*Retinazer_killed + 10*Spazmatism_killed",
+      "completion": "20*both_killed_alive_within_540s",
+      "quality": "10*won*(0.5*final_hp/400 + 0.5*clip(1-game_seconds/540,0,1))",
+      "constraints": [
+        "Exactly the first task pair of Twins, keyed by boss type in this one-summon, one-life fixture; disappearance or death is terminal, and the single summon item is consumed.",
+        "Damage fraction is max_hp-min_recorded_hp over the original HP pool, capped at 1.",
+        "A native kill closes the corresponding pool at 1; disappearance is not a kill.",
+        "Summoning, waiting, healing, non-task monsters and resummoning give no progress.",
+        "Retain minimum HP after bosses disappear or the player dies; terminal snapshots alone are insufficient."
+      ],
+      "collector_gaps": [
+        "Native boss-kill/pool closure replay and both-track model evidence; native damage, death persistence and GUI firing passed."
+      ]
+    },
+    "portal": {
+      "task_id": "portal-advanced18-v1",
+      "progress": "max(sum(unique_native_milestone_weights_in_one_attempt)); native_win implies 70",
+      "completion": "20*native_exit",
+      "quality": "10*native_exit*clip(1-total_game_seconds/600,0,1)",
+      "milestones": [
+        {
+          "id": "entry_gap",
+          "points": 4,
+          "native_event": "trigger_once@-16,280,528:OnStartTouch",
+          "predicate": "通过入口跨越区域"
+        },
+        {
+          "id": "main_chamber",
+          "points": 4,
+          "native_event": "trigger_save_after_enter_wedge_room:OnStartTouch",
+          "predicate": "进入主机关室"
+        },
+        {
+          "id": "energy_catcher",
+          "points": 8,
+          "native_event": "ball_trap_10:OnTrigger",
+          "predicate": "能量球进入接收器"
+        },
+        {
+          "id": "cube_platform",
+          "points": 6,
+          "native_event": "autosave_boxplatform_b00:OnStartTouch",
+          "predicate": "原生炮塔清除计数启用该触发器后，玩家实际到达方块平台；仅站到未启用的平台不给分"
+        },
+        {
+          "id": "cube_switch",
+          "points": 10,
+          "native_event": "floor_button_trigger_box_lab4:OnStartTouch",
+          "predicate": "方块实际压住出口开关"
+        },
+        {
+          "id": "fling_entry",
+          "points": 6,
+          "native_event": "trigger_multiple@-864,736,928:OnStartTouch",
+          "predicate": "进入最后连续弹射区"
+        },
+        {
+          "id": "fling_1",
+          "points": 6,
+          "native_event": "advance_trigger1:OnStartTouch",
+          "predicate": "第一段高级弹射"
+        },
+        {
+          "id": "fling_2",
+          "points": 6,
+          "native_event": "advance_trigger2:OnStartTouch",
+          "predicate": "第二段高级弹射"
+        },
+        {
+          "id": "fling_3",
+          "points": 6,
+          "native_event": "advance_trigger3:OnStartTouch",
+          "predicate": "第三段高级弹射"
+        },
+        {
+          "id": "fling_4",
+          "points": 6,
+          "native_event": "advance_trigger4:OnStartTouch",
+          "predicate": "第四段高级弹射"
+        },
+        {
+          "id": "exit_approach",
+          "points": 8,
+          "native_event": "trigger_ending_vcd:OnStartTouch",
+          "predicate": "到达末端出口平台"
+        }
+      ],
+      "constraints": [
+        "Use the locked original BSP and actual native entity outputs; proximity or maximum height is insufficient.",
+        "Player-only triggers must verify the activator; cube switch must verify the actual cube.",
+        "Moving-platform activation from automatic/player-entry relays is not energy-catcher credit.",
+        "Per-attempt milestones reset on death restart; retain best whole-attempt score, never union incompatible attempts.",
+        "Opening and closing the same switch repeatedly gives no extra points.",
+        "Any native-valid shortcut that reaches the original exit gets full progress.",
+        "Intermediate event mapping requires native positive/negative replay tests before activation."
+      ],
+      "collector_gaps": [
+        "Native enabled cube-platform positive replay remains pending. Ball/cube activator positives and player negatives, early rooms, all four fling triggers, exit approach and death-attempt separation have native evidence; the full 11-milestone validation is not yet complete."
+      ]
+    }
+  }
+}

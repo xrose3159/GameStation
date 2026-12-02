@@ -1,0 +1,19 @@
+{
+  "task_id": "terraria-twins-expert-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "125": 30000,
+      "126": 34500
+    },
+    "eater_bodies": 70,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "ee4705aba57ef283e68e3a7ff1f5f9f0005489dcb5816f32a37c2210638892dd",
+    "world.wld": "a8df463b169dc2ea56bc39ab82b10250011ce6999e6cf94f68bc338624c2619c"
+  }
+}

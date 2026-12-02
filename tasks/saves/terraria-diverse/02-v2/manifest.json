@@ -1,0 +1,15 @@
+{
+  "task_id": "terraria-diverse-02-v2",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "source_world_sha256": "87e90f3efdfda4b6d75fd45f05192f7fa6075b2e5fa84385942aa3759862f443",
+  "files": {
+    "player.plr": "a10ef557b6798ba9c6f8190224226aa64a59050c6818177d7d47ceb3a4b34b8c",
+    "world.wld": "9842d8f22f1bc2382ca55c938e10151e1445b956ac8380b3a3567446d890fb8c",
+    "survey.json": "5bae027a4dcea6959bf9e27fb42e59eaab3fe234add83de1520abb081cb0400a",
+    "survey.txt": "c087135e99c892c7875e5870b2e82b4bcfa978287daff8682f4d5798108bbfb0"
+  },
+  "preparation_geometry": {},
+  "authoring": "Controlled native API camp/inventory/NPC setup on native-generated world, serialized with original game. Natural surveyed goal resources retained. Not a GUI preparation or reference playthrough.",
+  "supersedes_fixture": "terraria-diverse-02-v1",
+  "version_note": "Iron Pickaxe replaces the v1 Gold Pickaxe; regenerated from a fresh seed 20261014 server world."
+}

@@ -1,0 +1,1932 @@
+{
+  "schema": "gamebench-defense-scenarios-v1",
+  "seed": "20260928",
+  "rules": {
+    "cell": 80,
+    "tps": 60,
+    "projectile_speed": 300,
+    "upgrade_cost_fraction": 0.8,
+    "sell_refund_fraction": 0.6,
+    "towers": {
+      "dock_fist": {
+        "id": "dock_fist",
+        "name": "拳头",
+        "icon": "🥊",
+        "cost": 100,
+        "description": "短程高伤单体炮塔，适合滑道追击和厚血目标。",
+        "levels": [
+          {
+            "damage": 18,
+            "fire_ticks": 36,
+            "range": 170,
+            "projectile": "single"
+          },
+          {
+            "damage": 32,
+            "fire_ticks": 30,
+            "range": 185,
+            "projectile": "single"
+          },
+          {
+            "damage": 50,
+            "fire_ticks": 24,
+            "range": 200,
+            "projectile": "single"
+          }
+        ]
+      },
+      "dock_oil": {
+        "id": "dock_oil",
+        "name": "汽油瓶",
+        "icon": "🔥",
+        "cost": 180,
+        "description": "持续射线，锁定同一目标2秒逐渐增伤；换目标重置。",
+        "levels": [
+          {
+            "damage": 9,
+            "fire_ticks": 12,
+            "range": 190,
+            "projectile": "beam",
+            "ramp": 1.8
+          },
+          {
+            "damage": 16,
+            "fire_ticks": 12,
+            "range": 210,
+            "projectile": "beam",
+            "ramp": 2
+          },
+          {
+            "damage": 25,
+            "fire_ticks": 12,
+            "range": 230,
+            "projectile": "beam",
+            "ramp": 2.2
+          }
+        ]
+      },
+      "dock_mushroom": {
+        "id": "dock_mushroom",
+        "name": "蘑菇",
+        "icon": "🍄",
+        "cost": 180,
+        "description": "范围减速；一轮命中至少一个怪物赚一次金币，单打障碍不赚钱。",
+        "levels": [
+          {
+            "damage": 4,
+            "fire_ticks": 90,
+            "range": 175,
+            "projectile": "pulse",
+            "slow_frac": 0.3,
+            "slow_ticks": 100,
+            "income": 1
+          },
+          {
+            "damage": 7,
+            "fire_ticks": 80,
+            "range": 195,
+            "projectile": "pulse",
+            "slow_frac": 0.4,
+            "slow_ticks": 110,
+            "income": 2
+          },
+          {
+            "damage": 10,
+            "fire_ticks": 70,
+            "range": 215,
+            "projectile": "pulse",
+            "slow_frac": 0.5,
+            "slow_ticks": 120,
+            "income": 3
+          }
+        ]
+      },
+      "dock_missile": {
+        "id": "dock_missile",
+        "name": "导弹",
+        "icon": "🚀",
+        "cost": 240,
+        "description": "超远程溅射，自动优先攻击射程内距离自身最远的怪物；手动集火优先。",
+        "levels": [
+          {
+            "damage": 24,
+            "fire_ticks": 90,
+            "range": 1200,
+            "projectile": "splash",
+            "aoe": 65,
+            "target": "farthest"
+          },
+          {
+            "damage": 40,
+            "fire_ticks": 78,
+            "range": 1200,
+            "projectile": "splash",
+            "aoe": 75,
+            "target": "farthest"
+          },
+          {
+            "damage": 62,
+            "fire_ticks": 66,
+            "range": 1200,
+            "projectile": "splash",
+            "aoe": 85,
+            "target": "farthest"
+          }
+        ]
+      },
+      "dock_poison": {
+        "id": "dock_poison",
+        "name": "毒气瓶",
+        "icon": "🧪",
+        "cost": 140,
+        "description": "单体命中施毒，毒伤每0.5秒结算，同类毒不叠加。",
+        "levels": [
+          {
+            "damage": 5,
+            "fire_ticks": 45,
+            "range": 195,
+            "projectile": "single",
+            "poison": 6,
+            "poison_ticks": 180
+          },
+          {
+            "damage": 9,
+            "fire_ticks": 40,
+            "range": 215,
+            "projectile": "single",
+            "poison": 10,
+            "poison_ticks": 180
+          },
+          {
+            "damage": 14,
+            "fire_ticks": 35,
+            "range": 235,
+            "projectile": "single",
+            "poison": 16,
+            "poison_ticks": 180
+          }
+        ]
+      },
+      "dock_octopus": {
+        "id": "dock_octopus",
+        "name": "章鱼",
+        "icon": "🐙",
+        "cost": 200,
+        "hidden": true,
+        "description": "只从钱箱获得。范围攻击怪物和障碍，不产生额外收入。",
+        "levels": [
+          {
+            "damage": 8,
+            "fire_ticks": 60,
+            "range": 195,
+            "projectile": "pulse",
+            "clear_area": true
+          },
+          {
+            "damage": 14,
+            "fire_ticks": 50,
+            "range": 215,
+            "projectile": "pulse",
+            "clear_area": true
+          },
+          {
+            "damage": 22,
+            "fire_ticks": 42,
+            "range": 235,
+            "projectile": "pulse",
+            "clear_area": true
+          }
+        ]
+      }
+    },
+    "enemies": {
+      "dock_norm": {
+        "id": "dock_norm",
+        "name": "海团怪",
+        "hp": 130,
+        "speed": 70,
+        "damage": 1,
+        "bounty": 8,
+        "description": "粉色普通怪物。"
+      },
+      "dock_fast": {
+        "id": "dock_fast",
+        "name": "快艇怪",
+        "hp": 100,
+        "speed": 115,
+        "damage": 1,
+        "bounty": 10,
+        "description": "黄色快怪，容易穿过尚未覆盖的区域。"
+      },
+      "dock_split": {
+        "id": "dock_split",
+        "name": "分裂怪",
+        "hp": 420,
+        "speed": 55,
+        "damage": 2,
+        "bounty": 12,
+        "split": {
+          "kind": "dock_child",
+          "count": 3
+        },
+        "description": "青色双团怪；击败后在原位置分裂成3只幼体，幼体仍需消灭。"
+      },
+      "dock_child": {
+        "id": "dock_child",
+        "name": "分裂幼体",
+        "hp": 90,
+        "speed": 105,
+        "damage": 1,
+        "bounty": 1,
+        "description": "小型青团怪，继承母体所在路径、进度与波次，不继承减速或毒；不再分裂。"
+      },
+      "dock_boss": {
+        "id": "dock_boss",
+        "name": "码头巨兽",
+        "hp": 8500,
+        "speed": 22,
+        "damage": 10,
+        "bounty": 120,
+        "description": "紫色戴冠首领；漏过扣10血，可被减速和施毒。"
+      }
+    }
+  },
+  "waves": [
+    {
+      "delay_ticks": 600,
+      "entries": [
+        {
+          "kind": "dock_norm",
+          "count": 6,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 1
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_norm",
+          "count": 9,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 1.1280000000000001
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_fast",
+          "count": 8,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 1.272
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_norm",
+          "count": 12,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 1.432
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_norm",
+          "count": 10,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 1.608
+        },
+        {
+          "kind": "dock_fast",
+          "count": 5,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 1.608
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_split",
+          "count": 4,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 1.8
+        },
+        {
+          "kind": "dock_norm",
+          "count": 9,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 1.8
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_fast",
+          "count": 12,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 2.008
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_split",
+          "count": 7,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 2.2319999999999998
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_norm",
+          "count": 18,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 2.472
+        },
+        {
+          "kind": "dock_fast",
+          "count": 6,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 2.472
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_boss",
+          "count": 1,
+          "interval_ticks": 0,
+          "jitter_ticks": 0,
+          "hp_scale": 2.728
+        },
+        {
+          "kind": "dock_split",
+          "count": 6,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 2.728
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_fast",
+          "count": 18,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 3
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_split",
+          "count": 10,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 3.288
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_norm",
+          "count": 22,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 3.592
+        },
+        {
+          "kind": "dock_fast",
+          "count": 10,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 3.592
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_split",
+          "count": 12,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 3.912
+        },
+        {
+          "kind": "dock_fast",
+          "count": 8,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 3.912
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_split",
+          "count": 14,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 4.247999999999999
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_fast",
+          "count": 24,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 4.6
+        },
+        {
+          "kind": "dock_split",
+          "count": 8,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 4.6
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_split",
+          "count": 16,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 4.968
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_split",
+          "count": 18,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 5.352
+        },
+        {
+          "kind": "dock_fast",
+          "count": 10,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 5.352
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_split",
+          "count": 20,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 5.752000000000001
+        }
+      ]
+    },
+    {
+      "delay_ticks": 270,
+      "entries": [
+        {
+          "kind": "dock_boss",
+          "count": 1,
+          "interval_ticks": 0,
+          "jitter_ticks": 0,
+          "hp_scale": 6.167999999999999
+        },
+        {
+          "kind": "dock_split",
+          "count": 24,
+          "interval_ticks": 52,
+          "jitter_ticks": 0,
+          "hp_scale": 6.167999999999999
+        },
+        {
+          "kind": "dock_fast",
+          "count": 16,
+          "interval_ticks": 32,
+          "jitter_ticks": 0,
+          "hp_scale": 6.167999999999999
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "task_id": "td-dock60-v2",
+      "map": "dock_60",
+      "waves": "waves_dock60",
+      "objective": "守住码头60全部20波，争取满生命通关。",
+      "definition": {
+        "name": "码头 60 · 滑道追击",
+        "theme": "dock",
+        "spawn": "single",
+        "paths": [
+          [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              1
+            ]
+          ]
+        ],
+        "base": [
+          9,
+          1
+        ],
+        "startHP": 10,
+        "startGold": 260,
+        "waveReward": 20,
+        "towerOrder": [
+          "dock_fist",
+          "dock_oil",
+          "dock_mushroom",
+          "dock_missile",
+          "dock_poison"
+        ],
+        "buildableCells": [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "rails": [
+          {
+            "id": "upper",
+            "row": 5,
+            "minCol": 4,
+            "maxCol": 8,
+            "col": 4
+          },
+          {
+            "id": "lower",
+            "row": 6,
+            "minCol": 4,
+            "maxCol": 8,
+            "col": 6
+          }
+        ],
+        "obstacles": [
+          {
+            "cell": [
+              4,
+              1
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              4,
+              2
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              4,
+              3
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              8,
+              1
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              8,
+              2
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              8,
+              3
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              2,
+              5
+            ],
+            "kind": "moneybox",
+            "name": "钱箱",
+            "hp": 650,
+            "reward": 120,
+            "hidden": "dock_octopus"
+          },
+          {
+            "cell": [
+              6,
+              2
+            ],
+            "kind": "moneybox",
+            "name": "钱箱",
+            "hp": 650,
+            "reward": 120,
+            "hidden": "dock_octopus"
+          },
+          {
+            "cell": [
+              10,
+              5
+            ],
+            "kind": "moneybox",
+            "name": "钱箱",
+            "hp": 650,
+            "reward": 120,
+            "hidden": "dock_octopus"
+          },
+          {
+            "cell": [
+              6,
+              3
+            ],
+            "kind": "crate",
+            "name": "货箱",
+            "hp": 320,
+            "reward": 70
+          },
+          {
+            "cell": [
+              10,
+              2
+            ],
+            "kind": "crate",
+            "name": "货箱",
+            "hp": 320,
+            "reward": 70
+          },
+          {
+            "cell": [
+              10,
+              3
+            ],
+            "kind": "crate",
+            "name": "货箱",
+            "hp": 320,
+            "reward": 70
+          }
+        ],
+        "source": "https://m.news.4399.com/bwlb3/guanka/mt/m/646038.html",
+        "version": "dock60-bench-v2"
+      }
+    },
+    {
+      "task_id": "td-dock-switchbacks-v1",
+      "map": "dock_switchbacks",
+      "waves": "waves_dock60",
+      "objective": "守住折返码头全部20波，争取满生命通关。",
+      "definition": {
+        "name": "码头 · 折返布防",
+        "theme": "dock",
+        "spawn": "single",
+        "paths": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              4
+            ]
+          ]
+        ],
+        "base": [
+          9,
+          4
+        ],
+        "startHP": 10,
+        "startGold": 260,
+        "waveReward": 20,
+        "towerOrder": [
+          "dock_fist",
+          "dock_oil",
+          "dock_mushroom",
+          "dock_missile",
+          "dock_poison"
+        ],
+        "buildableCells": [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "rails": [
+          {
+            "id": "upper",
+            "row": 1,
+            "minCol": 2,
+            "maxCol": 6,
+            "col": 2
+          },
+          {
+            "id": "lower",
+            "row": 7,
+            "minCol": 4,
+            "maxCol": 8,
+            "col": 6
+          }
+        ],
+        "obstacles": [
+          {
+            "cell": [
+              4,
+              3
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              4,
+              4
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              6,
+              2
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              6,
+              3
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              8,
+              3
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              10,
+              5
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              2,
+              5
+            ],
+            "kind": "moneybox",
+            "name": "钱箱",
+            "hp": 650,
+            "reward": 120,
+            "hidden": "dock_octopus"
+          },
+          {
+            "cell": [
+              6,
+              5
+            ],
+            "kind": "moneybox",
+            "name": "钱箱",
+            "hp": 650,
+            "reward": 120,
+            "hidden": "dock_octopus"
+          },
+          {
+            "cell": [
+              8,
+              5
+            ],
+            "kind": "moneybox",
+            "name": "钱箱",
+            "hp": 650,
+            "reward": 120,
+            "hidden": "dock_octopus"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "kind": "crate",
+            "name": "货箱",
+            "hp": 320,
+            "reward": 70
+          },
+          {
+            "cell": [
+              10,
+              2
+            ],
+            "kind": "crate",
+            "name": "货箱",
+            "hp": 320,
+            "reward": 70
+          },
+          {
+            "cell": [
+              10,
+              4
+            ],
+            "kind": "crate",
+            "name": "货箱",
+            "hp": 320,
+            "reward": 70
+          }
+        ],
+        "source": "gamebench-authored",
+        "version": "dock-switchbacks-v1",
+        "short_name": "折返码头",
+        "based_on": "https://m.news.4399.com/bwlb3/guanka/mt/m/646038.html"
+      }
+    },
+    {
+      "task_id": "td-dock-dual-front-v1",
+      "map": "dock_dual_front",
+      "waves": "waves_dock60",
+      "objective": "守住双向码头全部20波，争取满生命通关。",
+      "definition": {
+        "name": "码头 · 双向防守",
+        "theme": "dock",
+        "spawn": "alternate",
+        "paths": [
+          [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        ],
+        "base": [
+          6,
+          0
+        ],
+        "startHP": 10,
+        "startGold": 260,
+        "waveReward": 20,
+        "towerOrder": [
+          "dock_fist",
+          "dock_oil",
+          "dock_mushroom",
+          "dock_missile",
+          "dock_poison"
+        ],
+        "buildableCells": [
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "rails": [
+          {
+            "id": "upper",
+            "row": 5,
+            "minCol": 4,
+            "maxCol": 8,
+            "col": 4
+          },
+          {
+            "id": "lower",
+            "row": 6,
+            "minCol": 4,
+            "maxCol": 8,
+            "col": 6
+          }
+        ],
+        "obstacles": [
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              4,
+              2
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              4,
+              3
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              10,
+              1
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              8,
+              2
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              8,
+              3
+            ],
+            "kind": "stump",
+            "name": "木桩",
+            "hp": 210,
+            "reward": 55
+          },
+          {
+            "cell": [
+              1,
+              5
+            ],
+            "kind": "moneybox",
+            "name": "钱箱",
+            "hp": 650,
+            "reward": 120,
+            "hidden": "dock_octopus"
+          },
+          {
+            "cell": [
+              6,
+              2
+            ],
+            "kind": "moneybox",
+            "name": "钱箱",
+            "hp": 650,
+            "reward": 120,
+            "hidden": "dock_octopus"
+          },
+          {
+            "cell": [
+              10,
+              5
+            ],
+            "kind": "moneybox",
+            "name": "钱箱",
+            "hp": 650,
+            "reward": 120,
+            "hidden": "dock_octopus"
+          },
+          {
+            "cell": [
+              6,
+              3
+            ],
+            "kind": "crate",
+            "name": "货箱",
+            "hp": 320,
+            "reward": 70
+          },
+          {
+            "cell": [
+              10,
+              2
+            ],
+            "kind": "crate",
+            "name": "货箱",
+            "hp": 320,
+            "reward": 70
+          },
+          {
+            "cell": [
+              10,
+              3
+            ],
+            "kind": "crate",
+            "name": "货箱",
+            "hp": 320,
+            "reward": 70
+          }
+        ],
+        "source": "gamebench-authored",
+        "version": "dock-dual-front-v1",
+        "short_name": "双向码头",
+        "based_on": "https://m.news.4399.com/bwlb3/guanka/mt/m/646038.html"
+      }
+    }
+  ]
+}

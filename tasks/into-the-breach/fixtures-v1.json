@@ -1,0 +1,149 @@
+{
+  "schema": "itb-deployment-fixtures-v1",
+  "fixtures": {
+    "itb-train-v1": {
+      "save": "tasks/saves/itb-battles/itb-train-v1/saveData.lua",
+      "save_sha256": "f46db43229515507a154b3c80d8586180875990e27fab0fb261e7e5fe6396abb",
+      "initial": "tasks/saves/itb-battles/itb-train-v1/initial.json",
+      "initial_sha256": "162aec1b69b9c9d482c174c42dbf86437a39968d76bfd2834a66e8cc11a4a4e8",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-satellites-v1": {
+      "save": "tasks/saves/itb-battles/itb-satellites-v1/saveData.lua",
+      "save_sha256": "c9b78acd2cd92b5ca1f7869caa6f6ca335314df42ea20e19583d2f4f0bebb5ef",
+      "initial": "tasks/saves/itb-battles/itb-satellites-v1/initial.json",
+      "initial_sha256": "aee6fb93e127a0fea6e03aeecd2e729c9b16a39950f88642855c196b0d6b9d39",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-tanks-v1": {
+      "save": "tasks/saves/itb-battles/itb-tanks-v1/saveData.lua",
+      "save_sha256": "b5fd200ce3c04d2c59348731dfb893ce1b4920e4ae895329d57c01c56c7ca3e6",
+      "initial": "tasks/saves/itb-battles/itb-tanks-v1/initial.json",
+      "initial_sha256": "3e29ce7466d24af1b2493e891690649345ae4ddbf252d9f25244946aa41d7379",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-terraform-v1": {
+      "save": "tasks/saves/itb-battles/itb-terraform-v1/saveData.lua",
+      "save_sha256": "58b39114ad33470de01d8db2b6327e8f79083394509afcc84862905e74774b57",
+      "initial": "tasks/saves/itb-battles/itb-terraform-v1/initial.json",
+      "initial_sha256": "af21a77e984da8cccf620daec301af5bf2be4d8ce1de4cb04fea26005a8e66fd",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-lightning-v1": {
+      "save": "tasks/saves/itb-battles/itb-lightning-v1/saveData.lua",
+      "save_sha256": "6c2fbeaa898026985a87c2cf11e1d77f49d8f8ca9487d99b9829f324f4c05df8",
+      "initial": "tasks/saves/itb-battles/itb-lightning-v1/initial.json",
+      "initial_sha256": "4c400c96dda18017f5a221b13d0fde39d5b8c832442eb1a4762d5e46534afd13",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-cataclysm-v1": {
+      "save": "tasks/saves/itb-battles/itb-cataclysm-v1/saveData.lua",
+      "save_sha256": "feed8519e2752d2ba868accad89ed4df4e0f6310534ad68feb827933912ea32e",
+      "initial": "tasks/saves/itb-battles/itb-cataclysm-v1/initial.json",
+      "initial_sha256": "77d3ff0f7d0a2527d25c33ba7ef241c607fe749f4d4d8a3813f97d73314c99e2",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-bombs-v1": {
+      "save": "tasks/saves/itb-battles/itb-bombs-v1/saveData.lua",
+      "save_sha256": "4c1cc4489674c0008ececaa8e966ca7566cd518c655e60640d8792320cf0f148",
+      "initial": "tasks/saves/itb-battles/itb-bombs-v1/initial.json",
+      "initial_sha256": "ebdc9fe17543b99d321e36f24425d61b5594c51e933fef8ab7d2b3bccb163dd3",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-freeze-bots-v1": {
+      "save": "tasks/saves/itb-battles/itb-freeze-bots-v1/saveData.lua",
+      "save_sha256": "3ef1fb004de6c3b1e4811f721cc79435971a4c769bcff8d79330cbd7897374bc",
+      "initial": "tasks/saves/itb-battles/itb-freeze-bots-v1/initial.json",
+      "initial_sha256": "0e3c80589a807f5add77953ab2935a9c57756de79e25941b41c049d9ca7da601",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-freeze-mines-v1": {
+      "save": "tasks/saves/itb-battles/itb-freeze-mines-v1/saveData.lua",
+      "save_sha256": "a631c52cb353c5aeaba67c3ca12fc61486ac3a5ba92d2cd0aa04e7f1d1f34d49",
+      "initial": "tasks/saves/itb-battles/itb-freeze-mines-v1/initial.json",
+      "initial_sha256": "f4fa02c4a03ef6fbea6edd552bb92b622d6eb35e9afbd14d433d3167a853a3a3",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-snowstorm-v1": {
+      "save": "tasks/saves/itb-battles/itb-snowstorm-v1/saveData.lua",
+      "save_sha256": "fdb48d51dd31f8de5956f1a615e967beb1f725d370e8a4738358a0dd7e44c45b",
+      "initial": "tasks/saves/itb-battles/itb-snowstorm-v1/initial.json",
+      "initial_sha256": "6ed06d834d3fc5d1507cc1e6a8e748216ecc5d5a25ce04f28ec7b207f2c1eccf",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-robot-factories-v1": {
+      "save": "tasks/saves/itb-battles/itb-robot-factories-v1/saveData.lua",
+      "save_sha256": "cb96204e22bd872548444192162ebfa917b9d9fcfb03887439822c69bbe7fac5",
+      "initial": "tasks/saves/itb-battles/itb-robot-factories-v1/initial.json",
+      "initial_sha256": "5bba457554a73a2478df6f8d1d1b92457edd83fbe4770e2825d0b107893160ba",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-acid-vats-v1": {
+      "save": "tasks/saves/itb-battles/itb-acid-vats-v1/saveData.lua",
+      "save_sha256": "6a271b8b87c3407f920b574fe24226b65acb470e8dfa55cc8eeefa53973cad7e",
+      "initial": "tasks/saves/itb-battles/itb-acid-vats-v1/initial.json",
+      "initial_sha256": "ab1fb30250154d5b57dbc739ab167bc23c04c2b3d8a5875a4524e5fd4bfbfc5e",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-acid-tank-v1": {
+      "save": "tasks/saves/itb-battles/itb-acid-tank-v1/saveData.lua",
+      "save_sha256": "a9bc25fe1b83773481d2b58ee72f3f086333c43b0d2bc457a356bc3852b4caea",
+      "initial": "tasks/saves/itb-battles/itb-acid-tank-v1/initial.json",
+      "initial_sha256": "08f7fd825b66e8c5a09888d617e6d0b0215a59ffe831828fe55b2cc80a4e2343",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-disposal-v1": {
+      "save": "tasks/saves/itb-battles/itb-disposal-v1/saveData.lua",
+      "save_sha256": "c6f98bc73e13e2a61bcb36baf161c776d903782ec69a18a7f9630932862e4d4e",
+      "initial": "tasks/saves/itb-battles/itb-disposal-v1/initial.json",
+      "initial_sha256": "6442dacdc08881d452c67e1777626c814376e7f9a6c2c366666a58e008cfc9bb",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-teleporters-v1": {
+      "save": "tasks/saves/itb-battles/itb-teleporters-v1/saveData.lua",
+      "save_sha256": "c08df703def74df6879938298709175f3f39f60849223937f2a2203ae248aad3",
+      "initial": "tasks/saves/itb-battles/itb-teleporters-v1/initial.json",
+      "initial_sha256": "8a6f0732b139df451a9c8aaa5dcbf72ad3e51572f2544ae311cd85fa0b8ff79c",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-scorpion-leader-v1": {
+      "save": "tasks/saves/itb-battles/itb-scorpion-leader-v1/saveData.lua",
+      "save_sha256": "6d2bb2e8e276490ab906e4a2e23263313bada6b8a30c4a2bac61b85f79328cb2",
+      "initial": "tasks/saves/itb-battles/itb-scorpion-leader-v1/initial.json",
+      "initial_sha256": "46ff75d07a6d964f5413d1f2196137abd7c18128c6aa0e95e1df08cff0a496e2",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-dam-v1": {
+      "save": "tasks/saves/itb-battles/itb-dam-v1/saveData.lua",
+      "save_sha256": "3cd703982982963d954aba0e5c03e0f344cb87a7ef87225e0298c245341c0920",
+      "initial": "tasks/saves/itb-battles/itb-dam-v1/initial.json",
+      "initial_sha256": "7901d51796083ba55b415ef10ac755165e75a979e4710955bae860d801a10104",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    },
+    "itb-firefly-leader-v1": {
+      "save": "tasks/saves/itb-battles/itb-firefly-leader-v1/saveData.lua",
+      "save_sha256": "7608c58e3e787deed5d4e4bc671237e55e92c8286c2349da10db4b72a96359f6",
+      "initial": "tasks/saves/itb-battles/itb-firefly-leader-v1/initial.json",
+      "initial_sha256": "d789031118a93934a5983fb57e04bb865c5392ae5d7258189533f8c82ba2c054",
+      "status": "native_deployment_frozen; per-battle play qualification pending",
+      "canonical_reload_verified": true
+    }
+  }
+}

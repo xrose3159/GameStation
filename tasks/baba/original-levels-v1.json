@@ -1,0 +1,156 @@
+{
+  "schema": "baba-original-level-identity-v1",
+  "levels": {
+    "out-at-sea": {
+      "level": "142level",
+      "title": "Out at Sea",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "6e68bad35c3bbafcce0be90a88131e0b7ba622d767f410410dfe68274c3547b6",
+        ".ld": "81561365fc83ce5e6f2db486f0568bbeb617356ad03ee16b14e45414f5ca90e7"
+      }
+    },
+    "insulation": {
+      "level": "268level",
+      "title": "Insulation",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "cca3f125568cc929d01edcdc255e5762c46c8347bacf65b806ccebb377b39851",
+        ".ld": "df6126ad0e543b794c312981ff6739b043eec0d3ea83a15e07da416b7f5a5fe0"
+      }
+    },
+    "prison": {
+      "level": "65level",
+      "title": "Prison",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "e91340d952b80a96fe7db55c49fda92146f8cac3d7e5916b4eb777788ec3ccce",
+        ".ld": "fd2b2ffb6b3b34331bee7d5b725b48221cb417b50c22af8dd69947a5c4a48931"
+      }
+    },
+    "baba-is-you": {
+      "level": "0level",
+      "title": "Baba Is You",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "4762df8b454da9a790f7e0ecd99bf2b6270b056c27bd12a855b2c09ea6507c7c",
+        ".ld": "7f777ce632a6aa2dd4ad542ec3361bcd5df55d11528898d9c519d31d9db44837"
+      }
+    },
+    "where-do-i-go": {
+      "level": "1level",
+      "title": "Where Do I Go?",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "b60694f974c94dab56e9a9768f1ee5e86f9fdf4ee73baf26ab9eb7dca4acdd95",
+        ".ld": "720eeb5987ea69841150885ac7d7610db6ffec543fe18ddfd5fedd50023548de"
+      }
+    },
+    "now-what-is-this": {
+      "level": "189level",
+      "title": "Now What Is This?",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "4164f017edcaa736ab8825fc8516abcfe96be6cb4c3812f66a1870b6f7efa3c1",
+        ".ld": "e904ab294ee892538ab0f6d1090864d0a17de9f5ee872e869c663684313ce82c"
+      }
+    },
+    "off-limits": {
+      "level": "5level",
+      "title": "Off Limits",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "321bcd52f5e811092e372d422eba210e45b672ebe32a79a28438788de71e2ad6",
+        ".ld": "bcc892b6732a90a26489d87c7f6cea87c402169bbe34d104c58b23cfbe8604e3"
+      }
+    },
+    "tiny-pond": {
+      "level": "37level",
+      "title": "Tiny Pond",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "251832b4a3e9138a2658e671b5806c0c8e6da63684f5474321705e500d2c7d39",
+        ".ld": "8f311acac99a1a7b1a35808eb5ca91f4fe7f2e3db4de25750bb8f1765e11c82a"
+      }
+    },
+    "crab-storage": {
+      "level": "30level",
+      "title": "Crab Storage",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "d67d79d1c2786d8777494cc2f20cfd782fc77db12792141a2419bbaa6582d811",
+        ".ld": "ea2688a025400d10af5228501855ed2926da15cf1de277056690b6e985c981bc"
+      }
+    },
+    "lock-the-door": {
+      "level": "67level",
+      "title": "Lock the Door",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "1072a386b51f15ab1b18e235d842574d5ab3efe12319a8e529dc19b26e427aad",
+        ".ld": "0457dc1dcd201c85457d28ac801397f6c34451f32e757aeeffa3c6ba89286b35"
+      }
+    },
+    "walls-of-gold": {
+      "level": "56level",
+      "title": "Walls of Gold",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "786e9367bcdf768d8c6b51dd364eb438fd94c48e818ba46e57cda4b66a730875",
+        ".ld": "f682487fe37ce95e5424fa89463061cd594ed3cf07f698e2752e1c1d1d3b57e1"
+      }
+    },
+    "a-present-for-you": {
+      "level": "58level",
+      "title": "A Present for You",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "0b7de0ddad532a26fb78b2fb0a29013797e2944945c4638aa44084006865bc75",
+        ".ld": "390e7def53ebddb03fd5c104a3c4c10bf1205b2e894129a50b6d8448206579c4"
+      }
+    },
+    "lovely-house": {
+      "level": "315level",
+      "title": "Lovely House",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "62058df8615e91585f6b716a9608b1c4b8b78c8e70bc125156144dbb6fb84083",
+        ".ld": "ee12d309d1e3cc9a4ac6bcf474f47024ddce33095e1826e2efd40b956c36b0b2"
+      }
+    },
+    "turn-the-corner": {
+      "level": "247level",
+      "title": "Turn the Corner",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "750d54c0c420cf0b716cf10887172b9f048bc31ebf5d2a88ac074a866c8d0b5f",
+        ".ld": "d256b393b1e4185bd34122446d183cdb1741191275d75c6fe3917aa41e7ed12d"
+      }
+    },
+    "fragile-existence": {
+      "level": "245level",
+      "title": "Fragile Existence",
+      "world": "baba",
+      "version": "451c",
+      "original_files": {
+        ".l": "7e7222cf04a065703852ae89bdf2a738334212272d2df3cef0ed5aad3ba43dbe",
+        ".ld": "84fc0843cd7c596261d9274514f941e0947bb56489fff96fad6e6c29ff245bd3"
+      }
+    }
+  },
+  "qualification": "Entry selection and asset identities only; difficulty and scoring for new levels pending."
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "terraria-king-slime-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "50": 2000
+    },
+    "eater_bodies": 65,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "f9dab6116cc74eef0a1032d7aaa32ede415d9e5709fbf684c1aa88a4d1b51b5f",
+    "world.wld": "7a8b5a5847f08d31fcda38daed5ba3e7c9fb237e139567898b7f5bd97a54a11a"
+  }
+}

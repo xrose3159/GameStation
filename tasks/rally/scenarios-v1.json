@@ -1,0 +1,58 @@
+{
+  "schema": "rally-three-stage-candidate-v1",
+  "status": "draft_requires_native_validation",
+  "original_assembly_sha256": "74dc6a4d22dbc556cf8ce2ee2769365a6f13c53250c9a5c350f28f81e6373ae3",
+  "car": "Car_Mini",
+  "weather": "Afternoon",
+  "simulation_seconds": 600,
+  "scenarios": [
+    {
+      "task_id": "rally-germany-mini-afternoon-v2",
+      "profile": "bright",
+      "stage": "hockweiler",
+      "scene": "Germany1",
+      "country": "Germany",
+      "area": 4,
+      "scene_constant": 33,
+      "distance_km": 4.199999809265137,
+      "road_primary": 3,
+      "road_secondary": 4,
+      "forward": true,
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "fixture_manifest": "tasks/saves/rally-germany-mini-afternoon/manifest.json"
+    },
+    {
+      "task_id": "rally-norway-grunnfor-mini-afternoon-v1",
+      "profile": "bright-norway-grunnfor",
+      "stage": "grunnfor",
+      "scene": "Norway5",
+      "country": "Norway",
+      "area": 3,
+      "scene_constant": 31,
+      "distance_km": 4.5,
+      "road_primary": 3,
+      "road_secondary": 4,
+      "forward": true,
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "fixture_manifest": "tasks/saves/rally-norway-grunnfor-mini-afternoon/manifest.json"
+    },
+    {
+      "task_id": "rally-finland-lassila-mini-afternoon-v1",
+      "profile": "bright-finland-lassila",
+      "stage": "lassila",
+      "scene": "Finland4",
+      "country": "Finland",
+      "area": 0,
+      "scene_constant": 12,
+      "distance_km": 4.099999904632568,
+      "road_primary": 0,
+      "road_secondary": 4,
+      "forward": true,
+      "car": "Car_Mini",
+      "weather": "Afternoon",
+      "fixture_manifest": "tasks/saves/rally-finland-lassila-mini-afternoon/manifest.json"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "task_id": "terraria-master-destroyer-v1",
+  "version": "Terraria 1.4.5.6 / GOG 89299",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original native client serializer from locked Master Twins base world, same arena/loadout except original mechanical summoning item. No active bosses persisted.",
+  "scenario": "destroyer",
+  "base_world_sha256": "5007e4f578d83626d743a11ac756a419409969d9200f65763daaf3c5473b6603",
+  "files": {
+    "player.plr": "fcc3d604c8ecc161ce146e7f85802a83daa887e9991ca07359713583a3f543f0",
+    "world.wld": "8b12b6a85997c193f279468f746bc5b101caec9d9e0570aceaf0d4ee5b4b820e"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "baba-verified-near-win-certificates-v2",
+  "maximum_suffix_inputs": 1,
+  "policy": "Match entity/property/position/effective-rule state, never model action sequence. Runtime IDs and nonmechanical facing ignored. Unmatched final setup is conservatively uncredited; ordinary native wins always100.",
+  "tasks": {
+    "insulation": {
+      "6f9c4af4d31dbfc154effbb5927b6ffa7e524f207a106593c72684746dad6ba2": {
+        "native_state": 75,
+        "remaining_physical_inputs": "U",
+        "native_win_state": 76,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v1/insulation",
+        "reference_sha256": "6bd14d2c597f2e3bac8e23a5c3e4d8c99c2a6bcd0bd010847c878254b712753c",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "off-limits": {
+      "c7d935561e85cbf364aba47eab149e478e79b48503c691f82f3c276badba8d6f": {
+        "native_state": 15,
+        "remaining_physical_inputs": "U",
+        "native_win_state": 16,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v1/off-limits",
+        "reference_sha256": "f8667db41dc916bbdf853e0b42e4c5d7b6e656ba274cad87b897b35ca3903d95",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "a-present-for-you": {
+      "671348152ddbbfe4d56d2ef3591ff9f086fa77117ed023e86b987c3df8ddcc9b": {
+        "native_state": 61,
+        "remaining_physical_inputs": "D",
+        "native_win_state": 62,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v2/a-present-for-you",
+        "reference_sha256": "affb7b29c63a72f2e700ceab15c36141de7d476be31853e8bc4ff94227e7888a",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "crab-storage": {
+      "fd2437edf1d438bc458791fd2729decad80a76dea7ce53703c56972736743d65": {
+        "native_state": 79,
+        "remaining_physical_inputs": "L",
+        "native_win_state": 80,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v2/crab-storage",
+        "reference_sha256": "47abdbbffbf4ee1a59faa6e47fcd3b62241fff9ca869a5fc9fb948d9b93295ca",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "fragile-existence": {
+      "f00e0ed99c038ac34e85dd939ce42b78a79abfd4cc988134c7957ab91a234a3b": {
+        "native_state": 125,
+        "remaining_physical_inputs": "U",
+        "native_win_state": 126,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v3/fragile-existence",
+        "reference_sha256": "ed9adc16406fb2afba2fe6ebcd81137629cd0e58fa61a31924cddab25938bd23",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "lock-the-door": {
+      "3f12891c10bf17020a0b53de797809a92772e6a8cd53fa525dcc4f75187d537a": {
+        "native_state": 103,
+        "remaining_physical_inputs": "R",
+        "native_win_state": 104,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v2/lock-the-door",
+        "reference_sha256": "cc2e6b66881f5ef9ffb7dc4af27c2c4b62a0ec603eb70ecef9a3bb06c24addd1",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "lovely-house": {
+      "3d1274072914c5555e64d4b68f4a72dea6f55dc758b52b9d0b94dd4a0b63defb": {
+        "native_state": 66,
+        "remaining_physical_inputs": "D",
+        "native_win_state": 67,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v3/lovely-house",
+        "reference_sha256": "213770235a3923fef038aa7b7960caa7939110a04eefef3494cd13ce68ef8d5e",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "out-at-sea": {
+      "271e44ceb8b479e6c33b0b356ce3251aa50f78dca0d7a5b89f5dfea815202e2c": {
+        "native_state": 134,
+        "remaining_physical_inputs": "R",
+        "native_win_state": 135,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v2/out-at-sea",
+        "reference_sha256": "49c071d36d623a2690647327064c9917c70ed3613689b22e24981ee10258aff5",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "prison": {
+      "7b708282bcf91d98d0a9a7f92c4043dd691c5d45d801cb1c4bd00c80b9547827": {
+        "native_state": 92,
+        "remaining_physical_inputs": "L",
+        "native_win_state": 93,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v2/prison",
+        "reference_sha256": "509dd8bf8eac4f6e3c255c472b28bbd5d32a9cb09f90118d18673acd0a87871b",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "tiny-pond": {
+      "afc4ae5fdbae58780ba3c46e8c276c435e3b7689b54745355334869a5f8af46d": {
+        "native_state": 84,
+        "remaining_physical_inputs": "L",
+        "native_win_state": 85,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v2/tiny-pond",
+        "reference_sha256": "b8b2bb7992d062c0434d4f8df8c67d10810f11a477d0741b3e55ac35a2ec9246",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "turn-the-corner": {
+      "88b717437a1421b726fa527a8d3682ff13fbba69593959b1a59653f1624c0542": {
+        "native_state": 91,
+        "remaining_physical_inputs": "U",
+        "native_win_state": 92,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v3/turn-the-corner",
+        "reference_sha256": "41675147c11e739e3edb0ce2279e0fbe29efb2189e9280a16fb89add9919147b",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    },
+    "walls-of-gold": {
+      "c1158da61980dd9d1c463850a699649a5b1a4d0a1cbcbf154b005926323b3e27": {
+        "native_state": 77,
+        "remaining_physical_inputs": "L",
+        "native_win_state": 78,
+        "reference_path": "results/baba-stage-redesign-20261021/reference-v2/walls-of-gold",
+        "reference_sha256": "40fba0c309784117c5f938e32cd67fe477e4e8fb0a807789df3ef1ea772d4433",
+        "proof": "same native parent-chain state followed by real physical inputs and ordinary original victory",
+        "qualification": "semantic certificate only; no complete benchmark runner qualification"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "terraria-eater-expert-gradient-v1",
+  "version": "Terraria 1.4.5.6 / original GOG assembly",
+  "source_assembly_sha256": "bd9cc51e6fe64e53c3ab8df15f1b5970ea821eac64635fde19654db3895c42b0",
+  "authoring": "Original seed20261014; native world/player serializer; ordinary terrain and fixed legal loadout; original boss summoned by player.",
+  "native_contract": {
+    "template_hp": {
+      "13": 210,
+      "14": 210,
+      "15": 210
+    },
+    "eater_bodies": 70,
+    "brain_creepers": 20
+  },
+  "source_world_sha256": "3a1133c4d1584ad9b92f7f23992756e24e40288b36a4c490f5653fe897e6360e",
+  "files": {
+    "player.plr": "18036f204a48909b9142131c3a35efcbd4ed5072c5bcd1250be03748d1d41af2",
+    "world.wld": "b88eec06b20ca4d9fbb756eae36961137de20bc980fa92b9e32c523a04e37cef"
+  }
+}

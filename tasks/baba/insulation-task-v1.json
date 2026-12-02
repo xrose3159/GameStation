@@ -1,0 +1,32 @@
+{
+  "id": "baba-insulation-v1",
+  "game": "baba_is_you",
+  "origin": "external",
+  "title": "Baba Is You：Insulation",
+  "objective": "解开原版 Insulation（268level），允许撤销和重开，只有原生胜利事件算解出。",
+  "difficulty": "hard-designed",
+  "difficulty_reason": "原版规则与运动谜题，考验对象运输、变形、隔热与动态交换通路；与另两关的难度可比性仍待重复模型评测验证。",
+  "clock": "decision_pause_60hz",
+  "wall_seconds": 7200,
+  "max_calls": 1500,
+  "entry": {
+    "type": "original_level",
+    "world": "baba",
+    "level": "268level",
+    "version": "451c",
+    "moves": 0,
+    "won": false
+  },
+  "score": "进展70分：核验有效载体运输5、隔热10、运动载体激活15、围墙边界交换20、离开围墙区域15、目标可接触5；原生因果事件与规则属性共同确认。单一连贯快照取最高进展，不跨撤销分支或重开拼接。任意合法原生胜利取得70进展与20完成分；完成后加10×max(0,1-累计原生移动等待与撤销动作/1500)分。重开单独计数，不重置预算。",
+  "implementation": "baba",
+  "fixture": {
+    "type": "generated_level_entry",
+    "recipe": "integrations/native_baba/session.py",
+    "changes_puzzle": false,
+    "manifest": "tasks/saves/baba-insulation/manifest.json",
+    "required": [
+      "original-level.json"
+    ]
+  },
+  "base_task_id": "baba-out-at-sea-v1"
+}

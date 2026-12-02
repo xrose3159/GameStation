@@ -1,0 +1,301 @@
+{
+  "task_id": "portal-testchmb_a_13-gradient-v1",
+  "map": "testchmb_a_13",
+  "tickrate": 60,
+  "warmup_native_ticks": 300,
+  "spawn_entity": [
+    3072.0,
+    128.0,
+    32.0
+  ],
+  "settled_entry": null,
+  "entry_candidate": true,
+  "portal_gun": "Original OnNewGame outputs, unmodified; primary-entry qualification pending",
+  "observer": {
+    "source_bsp_sha256": "bacdbfebf24160d0204e3d6770630282deb363fc1a336370618c63bc1d45b629",
+    "instrumented_bsp_sha256": "6ea829cf055829045f343fc0c81652893471408a75bebf019bdfb5fdb38f56d5",
+    "map": "testchmb_a_13",
+    "version": "portal-native-output-ledger-v2",
+    "native_trigger_contracts": {
+      "catcher_1": {
+        "hammerid": "22472",
+        "event": "OnTrigger",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_combine_ballpermit_alt",
+          "targetname": "ball_trap_10",
+          "origin": "-512.68 -585.5 -196",
+          "model": "*43",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "exit_access": {
+        "hammerid": "326000",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1",
+          "origin": "2024 -192 0",
+          "model": "*49",
+          "StartDisabled": "0"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_main_player_0": {
+        "hammerid": "359496",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1",
+          "origin": "1016 256 -96",
+          "model": "*52",
+          "StartDisabled": "0"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_main_object_0": {
+        "hammerid": "359496",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1",
+          "origin": "1016 256 -96",
+          "model": "*52",
+          "StartDisabled": "0"
+        },
+        "observer": "passive_brush"
+      },
+      "native_exit": {
+        "hammerid": "382822",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1",
+          "targetname": "a13_a14_trigger_elevator_move",
+          "origin": "2284 -192 -5.5",
+          "model": "*60",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "object_to_final_player_0": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_object_0": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_player_1": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_object_1": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_player_2": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_object_2": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_player_3": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_object_3": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_player_4": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_object_4": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_player_5": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "object_to_final_object_5": {
+        "hammerid": "403953",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_boxes",
+          "targetname": "open_door_if_player_throws_box",
+          "origin": "1568 -416 -8",
+          "model": "*72",
+          "StartDisabled": "1"
+        },
+        "observer": "passive_brush"
+      },
+      "catcher_2": {
+        "hammerid": "406735",
+        "event": "OnTrigger",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_combine_ballpermit_alt1",
+          "targetname": "ball_trap_11",
+          "origin": "-512.68 -1977.5 -164",
+          "model": "*73",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "catcher_3": {
+        "hammerid": "406784",
+        "event": "OnTrigger",
+        "contract": {
+          "classname": "trigger_multiple",
+          "spawnflags": "8",
+          "filtername": "filter_combine_ballpermit_alt2",
+          "targetname": "ball_trap_12",
+          "origin": "-512.68 -1273.5 -164",
+          "model": "*75",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      },
+      "incinerated": {
+        "hammerid": "495323",
+        "event": "OnStartTouch",
+        "contract": {
+          "classname": "trigger_once",
+          "spawnflags": "1032",
+          "filtername": "filter_boxes",
+          "targetname": "trigger_killbox",
+          "origin": "1356 -192 -296",
+          "model": "*87",
+          "StartDisabled": "0"
+        },
+        "observer": "original_output"
+      }
+    }
+  },
+  "source_sha256": {
+    "portal/bin/server.so": "2175489757345cfc3cf6fe7f1593b1ac9b7ae4b88618a8b9dbbb81a5030db89f",
+    "portal/bin/client.so": "8d5039e4504e1616029fa0cbdb250b30feaddad3f3ee129cf36a020604a62a9c",
+    "bin/engine.so": "648896a8b0d753f2d9ce9f828d25538a9cb0f9e5bf18187397bcaf976610e34c",
+    "hl2_linux": "3620292bc1aed03a31d176c57daa1bf2058f3825bbea1d27806db595f42dfb2d"
+  }
+}

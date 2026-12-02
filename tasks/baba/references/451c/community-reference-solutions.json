@@ -1,0 +1,58 @@
+[
+  {
+    "path": "BABA IS YOU/solutions/Level (q)(q)(q)-7, Turn the Corner, 91.txt",
+    "sequence": "R2DRU-DR2UL4-DR5UR2-U5LDR-DL2RU-L2ULD-L3R3DU-RDRD-L4DL2U-DR2UL-R6DL5D-LU2DL3-D2L2U2"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level (q)(q)(q)-7, Turn the Corner, LEVEL IS BABA, 157.txt",
+    "sequence": "UR7DL5-U2R2U3R-DLDR-U2RD2U2-RD2RD-L6R3D2R-U3RUL6-D2RDL-RD2LU3-D3LUD2-L2U2RU-L4R6U2D4-LUR3U-L5D2L2U2-L4D2R3L3-U2R6DR2-UL3R3D3-L4U"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level 6, Off Limits, 15.txt",
+    "sequence": "R3D2RD-RDL4U2"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level 9, Fragile Existence, 125.txt",
+    "sequence": "R3D3RU-DR2UL-DLUD-L6UR3D-RUD2R3-UD2RU3-LUR2U2-RD2R3U-R2URU-L2ULD3-L4D2RU-D3LU3D3-L5DLU-RULU2-DR2U2D-L2D2L4R-U5R3U4"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level 9, Fragile Existence, LEVEL IS BABA, 40.txt",
+    "sequence": "L2D2R2D-R5U2RU-L4R2D2R-DL3DL-UD2R3U3"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level Forest-10, Lovely House, 66.txt",
+    "sequence": "U2R4D6L3-RU2LD-U2LD2L-DR2UR2-DULD-RD2LU-RULD-U3R6UR-DR2D2R-D4"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level Forest-12, Lock the Door, 103.txt",
+    "sequence": "R2D2LD2-RLU2R-DL3D3U3-LD3R2D-L2R6DR-U4RL7U-LD5RD-LUL2D-RLU5L-RD3RD-RU3RU-L2U4R7U2-R3"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level Forest-E, Insulation, 75.txt",
+    "sequence": "R2D3LD-R6URD-RDU2L-URLU3-RD3L5D2-L6DLD-LRUR11-W2D2R5U5"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level Garden-Extra 2, Out At Sea, 134.txt",
+    "sequence": "L2U2R5U-RDLD-RU2R3D4-RDLR-DL3DL-U6LUR2-URDL2-DR3D5L-U3LUR-DRU2D-R2URU-LUL3D2-LDR2L2-URUR-D2U2LD2-LDR6U2-R2D2U2L2-D2RLU2-R2D5LD-R2"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level Island-11, Prison, 92.txt",
+    "sequence": "LU2R2D5-LULU-R2D2RU3-LU3RL-D2RD5L-DR6L3U6-LD2R5D-L3U5L2U-LDU4L-U3RUR-D3RDL"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level Island-8, Tiny Pond, 84.txt",
+    "sequence": "L3D5L4D-UL2DL-DR4UR-D2LDR3-LDR2U3-RULD2-R6DUR3-DL2R2U-L2RU5R-URD6R-DL4"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level Lake-12, Crab Storage, 79.txt",
+    "sequence": "R4URU2-LRUL5-ULDU-LU2R3D-RU3DR-DR3D2R3-UR2DL7-DLU3L-URDR-U2LRU3-D8L"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level Ruins-3, A Present for You, 61.txt",
+    "sequence": "R4UL8U-R4URU-RD7RD-LDL2U5-RUL11U-LDRD-LD2"
+  },
+  {
+    "path": "BABA IS YOU/solutions/Level Ruins-9, Walls of Gold, 77.txt",
+    "sequence": "DR7DR-ULUR-D2RUD-R2ULD-LU4RU2-L2UR2D2-L2DLU2-D5RU4L-UR3DR-U6RUL2-R2UL2"
+  }
+]

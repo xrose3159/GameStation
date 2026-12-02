@@ -1,0 +1,7 @@
+{
+  "task_id": "baba-insulation-v1",
+  "files": {
+    "original-level.json": "7a8f973f3b20bb694f4b4cd043cf5e6a3137cfb8bbe65d092fb77b810400b957"
+  },
+  "scope": "Setup selects locked original level; no puzzle modification. Original bytes independently checked at native launch."
+}

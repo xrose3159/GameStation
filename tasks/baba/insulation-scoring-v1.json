@@ -1,0 +1,57 @@
+{
+  "quality_action_budget": 1500,
+  "agent_scoring_summary": "Solve the original puzzle. Partial credit reflects verified changes that make the goal reachable. Undo and restart are allowed; evaluation budgets remain cumulative.",
+  "aggregation": "Best total from one coherent snapshot, never stitch across branches or attempts. Native victory earns all 70 progress points even for an alternate solution, plus 20 completion and up to 10 action-efficiency points.",
+  "protocol": "baba-insulation-scoring-candidate-v1",
+  "status": "draft_requires_native_causal_and_repeatability_validation",
+  "level": "268level",
+  "collector": "baba-insulation-causal-v1",
+  "milestones": [
+    {
+      "id": "carrier_transported",
+      "points": 5,
+      "requires": [],
+      "predicate": "Original inner Keke survives actual native YOU-caused displacement while PUSH."
+    },
+    {
+      "id": "walls_insulated",
+      "points": 10,
+      "requires": [],
+      "predicate": "Actual native YOU displacement of an original WALL/HOT/MELT word removes HOT from surviving walls or MELT from every surviving controlled unit."
+    },
+    {
+      "id": "mover_activated",
+      "points": 15,
+      "requires": [],
+      "predicate": "Original inner Keke identity converts to another noun with native MOVE. Original conversion preserves the unit ID."
+    },
+    {
+      "id": "wall_swapped",
+      "points": 20,
+      "requires": [],
+      "predicate": "Native MOVE actor with SWAP queues displacement of an original enclosure boundary wall; that wall actually moves to the mover origin and the mover leaves it."
+    },
+    {
+      "id": "chamber_exited",
+      "points": 15,
+      "requires": [
+        "wall_swapped"
+      ],
+      "predicate": "After verified boundary SWAP, a surviving YOU unit reaches outside the original wall-enclosed chamber and outside its original wall footprint; any exit edge qualifies."
+    },
+    {
+      "id": "goal_accessible",
+      "points": 5,
+      "requires": [
+        "wall_swapped",
+        "chamber_exited"
+      ],
+      "predicate": "A controlled unit is at most one tile from a native WIN object on the same float layer, whose tile has no native blocking or lethal object."
+    }
+  ],
+  "limitations": [
+    "Partial milestones are verified semantic achievements, not a solution-distance estimate. Alternate native wins receive full progress. Difficulty comparability requires model trials.",
+    "No fixed route, word column, wait count, exit edge, facing or optimal move count is required.",
+    "Historical best coherent snapshot is retained across undo/restart; current branch flags restore exactly and incompatible branches never add together."
+  ]
+}

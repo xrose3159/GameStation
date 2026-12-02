@@ -1,0 +1,7 @@
+{
+  "task_id": "portal-chamber13-v1",
+  "type": "native_map_bootstrap",
+  "files": {
+    "bootstrap.json": "7cfc3cfc5517e6d6632b60370e9133a6e71bc7ce67ce5aaf59f5c1e0dcdc5ade"
+  }
+}
