@@ -1,8 +1,64 @@
-# GameStation
+<p align="center">
+  <img src="docs/assets/gamestation-logo.png" width="110" alt="GameStation logo">
+</p>
 
-### Benchmarking Multimodal Agents on Long-Horizon Modern Games
+<h1 align="center">GameStation: Benchmarking Multimodal Agents<br>on Long-Horizon Modern Games</h1>
 
-**Nine modern games. Four capability dimensions. Hundreds to thousands of decisions.**
+<div align="center">
+  <strong>
+    Xiaoran Shang<sup>1,5*</sup>, Zhenyu Wu<sup>2,3*</sup>, Zonglin Li<sup>3</sup>, Tianyao Cai<sup>4</sup>,<br>
+    Qizhi Pei<sup>3</sup>, Jinjie Gu<sup>3</sup>, Feng Zhao<sup>1✉</sup>, Lijun Wu<sup>3,5✉</sup>
+  </strong>
+  <br><br>
+  <sup>1</sup>University of Science and Technology of China<br>
+  <sup>2</sup>Shanghai Jiao Tong University &nbsp; <sup>3</sup>Ant Group<br>
+  <sup>4</sup>Wuhan University &nbsp; <sup>5</sup>Shanghai Artificial Intelligence Laboratory
+  <br><br>
+  <sub>* Equal contribution &nbsp;&nbsp; ✉ Corresponding authors</sub><br>
+  <a href="mailto:xiaoranshang@mail.ustc.edu.cn">xiaoranshang@mail.ustc.edu.cn</a>
+</div>
+
+<br>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Paper-Coming%20soon-b31b1b" height="25" alt="Paper: public link coming soon">
+  <a href="https://github.com/xrose3159/GameStation"><img src="https://img.shields.io/badge/Code-GameStation-24292f?logo=github" height="25" alt="GameStation code on GitHub"></a>
+  <a href="https://github.com/xrose3159/GameStation/stargazers"><img src="https://img.shields.io/github/stars/xrose3159/GameStation?style=social" height="25" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/Website-Coming%20soon-007ec6" height="25" alt="Project website: public link coming soon">
+  <a href="#documentation"><img src="https://img.shields.io/badge/Docs-Getting%20started-6f42c1" height="25" alt="Documentation and getting started"></a>
+</p>
+
+<p align="center"><strong>Nine modern games · Four capability dimensions · Long-horizon visual interaction</strong></p>
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/previews/baba.webp" width="280" alt="Recorded agent gameplay in Baba Is You"><br><strong>Baba Is You</strong></td>
+    <td align="center" width="33%"><img src="docs/assets/previews/portal.webp" width="280" alt="Recorded agent gameplay in Portal"><br><strong>Portal</strong></td>
+    <td align="center" width="33%"><img src="docs/assets/previews/itb.webp" width="280" alt="Recorded agent gameplay in Into the Breach"><br><strong>Into the Breach</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/previews/spire.webp" width="280" alt="Recorded agent gameplay in Slay the Spire"><br><strong>Slay the Spire</strong></td>
+    <td align="center" width="33%"><img src="docs/assets/previews/krf.webp" width="280" alt="Recorded agent gameplay in Kingdom Rush Frontiers"><br><strong>Kingdom Rush Frontiers</strong></td>
+    <td align="center" width="33%"><img src="docs/assets/previews/ter.webp" width="280" alt="Recorded agent gameplay in Terraria"><br><strong>Terraria</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/previews/oc.webp" width="280" alt="Recorded agent gameplay in Overcooked! 2"><br><strong>Overcooked! 2</strong></td>
+    <td align="center" width="33%"><img src="docs/assets/previews/osu.webp" width="280" alt="Recorded agent gameplay in osu!mania"><br><strong>osu!mania</strong></td>
+    <td align="center" width="33%"><img src="docs/assets/previews/rally.webp" width="280" alt="Recorded agent gameplay in art of rally"><br><strong>art of rally</strong></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Recorded agent gameplay across all nine games. Previews illustrate interactions, not aggregate performance.</sub></p>
+
+## 🔥 News
+
+- **[2026-12-02]** 🚀 **Code release:** The initial GameStation codebase is now
+  available, including native game adapters, task definitions, evaluators,
+  Docker setup, and English getting-started documentation.
+
+Public paper and project-website links are coming soon.
+
+## Introduction
 
 GameStation evaluates whether multimodal agents can sustain a plan, respond to
 visual feedback, and complete objectives in real desktop games. Agents observe
@@ -14,11 +70,19 @@ The benchmark in the paper contains **130 tasks**. **GameStationHarness (GSH)**
 gives agents control over when to observe, what to remember, and when to hand off
 to a fresh context, supporting sustained interaction across long episodes.
 
-[Benchmark](#benchmark) · [GameStationHarness](#gamestationharness) ·
+[News](#-news) · [Benchmark](#benchmark) · [GameStationHarness](#gamestationharness) ·
 [Quick start](#quick-start-docker) · [Evaluation and results](#evaluation-and-results) ·
 [Documentation](#documentation) · [Citation](#citation)
 
-![GameStation overview: benchmark, harness, paused-clock execution, and native-state evaluation](docs/assets/gamestation-overview.webp)
+## Framework overview
+
+<p align="center">
+  <img src="docs/assets/gamestation-overview.webp" width="100%" alt="GameStation benchmark, harness, paused-clock execution, and native-state evaluation">
+</p>
+
+The benchmark defines tasks, GSH coordinates observation and memory, isolated
+game instances execute actions, and private evaluators measure outcomes and
+progress.
 
 ## Benchmark
 
@@ -37,6 +101,13 @@ wall-clock budgets. Variants use native game settings such as levels, character
 choices, seeds, difficulty, weather, and charts, while reusing each game's
 evaluator. Recorded episodes in the paper contain a median of **298 decisions**
 and a maximum of **3,541**, with **207 hours of in-game interaction** in total.
+
+<p align="center">
+  <img src="docs/assets/interaction-statistics.webp" width="100%" alt="Recorded game time, input vocabulary, episode lengths, and action durations">
+</p>
+
+*Interaction statistics from the paper: recorded gameplay, 14 input primitives,
+decisions per episode, and game time per action.*
 
 **Task coverage in this checkout.** The default executable catalogue,
 [`native-games-gradient-v2.json`](tasks/sets/native-games-gradient-v2.json),
@@ -72,11 +143,31 @@ GSH supports agent-directed observation and memory throughout long episodes:
   shared tools handle observation scheduling, evidence retrieval, and context
   management.
 
+<p align="center">
+  <img src="docs/assets/perception-memory.webp" width="100%" alt="Portal intermediate observations and Terraria memory across a context handoff">
+</p>
+
+*Active perception and memory in recorded trajectories. In Portal, a mid-action
+frame retains evidence that is occluded in the final view. In Terraria,
+agent-written notes preserve a completed subtask and a learned interaction
+procedure across a context handoff.*
+
+### Performance and decision cost
+
 The paper compares GSH with a **Naive Agent Loop (NAL)** and with VISTA. Across
 12 models, the strongest reported configuration reaches **53.7% task completion**
 and **57.4 task progress**; GSH improves overall task progress for 11 of the 12
 models. Gains vary by model and capability, so harness settings are part of the
 evaluation protocol.
+
+<p align="center">
+  <img src="docs/assets/performance-cost.webp" width="760" alt="Task progress versus output tokens per action on Slay the Spire, and GSH versus VISTA comparisons by model and game">
+</p>
+
+*Top: Slay the Spire task progress versus output tokens per action (filled: NAL;
+hollow: GSH). Bottom: task-progress comparisons between VISTA (blue) and GSH
+(coral). Higher progress and lower decision cost are separate outcomes; gains
+vary across models and games.*
 
 **Runner interfaces in this checkout.** The CLI exposes `pure_gui`,
 `gui_harness`, and `vista_gui` evaluation schemes. `pure_gui` provides physical
