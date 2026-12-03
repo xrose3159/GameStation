@@ -226,14 +226,16 @@
 /* The same four-color wordmark, scaled for navigation and running text. */
 .brand-wordmark {
   display: inline; white-space: nowrap; font-family: 'Arial Black', 'Arial', var(--sans);
-  font-size: 1em; font-weight: 900; letter-spacing: -.055em;
-  -webkit-text-stroke: .035em #302b45; paint-order: stroke fill;
-  text-shadow: 0 .045em 0 #57506f;
+  font-size: 1em; font-weight: 900; letter-spacing: -.025em;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
 }
 .brand-wordmark > b { font: inherit; letter-spacing: inherit; -webkit-text-fill-color: currentColor; }
-.brand-wordmark > .wordmark-gold { color: #ffcd38; }
-.brand-wordmark > .wordmark-blue { color: #48baf2; }
-.brand-wordmark > .wordmark-purple { color: #b58aec; }
-.brand-wordmark > .wordmark-green { color: #92cf58; }
+.brand-wordmark > .wordmark-gold { color: #a97800; }
+.brand-wordmark > .wordmark-blue { color: #2578b4; }
+.brand-wordmark > .wordmark-purple { color: #8854b6; }
+.brand-wordmark > .wordmark-green { color: #4d8430; }
 .brand-name, .legend .brand-name { display: inline; white-space: nowrap; margin: 0; }
 .game-section-title .section-title-text { min-width: 0; }
+
+.brand-name > .brand-harness { font: inherit; font-weight: 700; color: #8854b6; -webkit-text-stroke: 0; text-shadow: none; }
