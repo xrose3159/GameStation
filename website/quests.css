@@ -222,3 +222,18 @@
 .hero .hero-content h1 .wordmark-blue { color: #48baf2; }
 .hero .hero-content h1 .wordmark-purple { color: #b58aec; }
 .hero .hero-content h1 .wordmark-green { color: #92cf58; }
+
+/* The same four-color wordmark, scaled for navigation and running text. */
+.brand-wordmark {
+  display: inline; white-space: nowrap; font-family: 'Arial Black', 'Arial', var(--sans);
+  font-size: 1em; font-weight: 900; letter-spacing: -.055em;
+  -webkit-text-stroke: .035em #302b45; paint-order: stroke fill;
+  text-shadow: 0 .045em 0 #57506f;
+}
+.brand-wordmark > b { font: inherit; letter-spacing: inherit; -webkit-text-fill-color: currentColor; }
+.brand-wordmark > .wordmark-gold { color: #ffcd38; }
+.brand-wordmark > .wordmark-blue { color: #48baf2; }
+.brand-wordmark > .wordmark-purple { color: #b58aec; }
+.brand-wordmark > .wordmark-green { color: #92cf58; }
+.brand-name, .legend .brand-name { display: inline; white-space: nowrap; margin: 0; }
+.game-section-title .section-title-text { min-width: 0; }
