@@ -93,3 +93,5 @@ Benchmark 概览精简为五项数字后直接展示游戏分类图，移除重�
 资源按钮图标位于 `assets/resource-icons/`：GitHub 与 arXiv 图标取自 Simple Icons，Hugging Face 图标取自其官方网站。页面已移除底部资源链接和录制数量说明。
 
 页面底部新增 Community 区域，包含空白 BibTeX 预留框及贡献说明；不含微信或二维码；社区联系邮箱为 xiaoranshang@mail.ustc.edu.cn。引用内容之后填写在 `index.html` 的 `#bibtex` 元素内。
+
+任务浏览区改为能力筛选、游戏列表和任务卡片，支持搜索、分页、任务 ID 与完整时间预算查看。`quests.css` 管理任务面板与像素图标样式。图标来自 [Pixelarticons](https://pixelarticons.com/) 免费开源集合 2.4.2，由 Gerrit Halfmann 创作；原始 SVG、来源及 MIT 许可保存在 `assets/pixel-icons/`，部署时不依赖外部图标服务。

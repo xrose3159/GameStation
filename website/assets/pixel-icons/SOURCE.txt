@@ -1,0 +1,6 @@
+Pixelarticons 2.4.2, free set
+Copyright (c) 2019 Gerrit Halfmann
+https://pixelarticons.com/
+https://github.com/halfmage/pixelarticons
+Source: https://registry.npmjs.org/pixelarticons/-/pixelarticons-2.4.2.tgz
+Unmodified SVG files. MIT license in LICENSE.

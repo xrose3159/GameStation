@@ -11,9 +11,10 @@
   <link rel="icon" href="assets/gamestation-logo.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css?v=game-ui-20261203">
+  <link rel="stylesheet" href="quests.css?v=20261203">
   <script src="config.js" defer></script>
   <script src="data.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=quests-20261203" defer></script>
   <script src="episodes.js" defer></script>
   <script src="case-player.js" defer></script>
   <script src="harness.js" defer></script>
@@ -40,6 +41,7 @@
         <img src="assets/episodes/krf_ok/seq/00195-0.webp" alt="" width="480" height="270" decoding="async">
         <img src="assets/episodes/oc_ok/seq/00050-0.webp" alt="" width="480" height="270" decoding="async">
     </div></div>
+    <div class="hero-collectibles" aria-hidden="true"><span class="collectible coin"><span class="pixel-icon icon-coins" aria-hidden="true"></span></span><span class="collectible sword"><span class="pixel-icon icon-sword" aria-hidden="true"></span></span><span class="collectible shield"><span class="pixel-icon icon-shield" aria-hidden="true"></span></span><span class="collectible heart"><span class="pixel-icon icon-heart" aria-hidden="true"></span></span></div>
     <div class="hero-content wrap">
     <img class="project-logo" src="assets/gamestation-logo.png" alt="GameStation project logo" width="1254" height="1254">
     <h1>GameStation<span>Benchmarking Multimodal Agents<br class="desktop-break"> on Long-Horizon Modern Games</span></h1>
@@ -65,42 +67,44 @@
   </header>
 
   <section class="section benchmark-section" id="benchmark"><div class="wrap">
-    <div class="section-heading"><p class="eyebrow">130 TASKS · NINE MODERN GAMES</p><h2>GameStation Benchmark</h2><p>Can an agent keep a plan together over hundreds of decisions? GameStation tests multimodal agents through screenshots and native keyboard–mouse actions, across four kinds of gameplay.</p></div>
+    <div class="section-heading"><p class="eyebrow">130 TASKS · NINE MODERN GAMES</p><h2 class="game-section-title"><span class="section-icon"><span class="pixel-icon icon-map" aria-hidden="true"></span></span>GameStation Benchmark</h2><p>Can an agent keep a plan together over hundreds of decisions? GameStation tests multimodal agents through screenshots and native keyboard–mouse actions, across four kinds of gameplay.</p></div>
     <div class="game-gallery"><div class="gallery-heading"><span>Games in GameStation</span></div>
     <div class="hero-mosaic" id="hero-mosaic" aria-label="Recorded gameplay from all nine benchmark games"></div>
     </div>
     <dl class="benchmark-highlights" aria-label="GameStation headline statistics">
-      <div><dt>Tasks</dt><dd>130</dd></div>
-      <div><dt>Modern games</dt><dd>9</dd></div>
-      <div><dt>Capability dimensions</dt><dd>4</dd></div>
-      <div><dt>Median decisions / episode</dt><dd>298</dd></div>
-      <div><dt>Max decisions / episode</dt><dd>3,541</dd></div>
+      <div><dt><span class="pixel-icon icon-flag" aria-hidden="true"></span>Tasks</dt><dd>130</dd></div>
+      <div><dt><span class="pixel-icon icon-gamepad" aria-hidden="true"></span>Modern games</dt><dd>9</dd></div>
+      <div><dt><span class="pixel-icon icon-box" aria-hidden="true"></span>Capability dimensions</dt><dd>4</dd></div>
+      <div><dt><span class="pixel-icon icon-clock" aria-hidden="true"></span>Median decisions / episode</dt><dd>298</dd></div>
+      <div><dt><span class="pixel-icon icon-zap" aria-hidden="true"></span>Max decisions / episode</dt><dd>3,541</dd></div>
     </dl>
 
 <div class="benchmark-figures"><figure class="paper-figure composition-figure" data-paper-figure="1"><a class="paper-image" href="assets/paper-figures/composition.pdf" target="_blank" rel="noopener" aria-label="Open Nine games, four capabilities at full resolution"><img src="assets/paper-figures/composition.webp" alt="Nine games, four capabilities" width="2600" height="1573" loading="lazy"></a></figure><figure class="paper-figure " data-paper-figure="3"><a class="paper-image" href="assets/paper-figures/interaction-statistics.pdf" target="_blank" rel="noopener" aria-label="Open What long-horizon gameplay looks like at full resolution"><img src="assets/paper-figures/interaction-statistics.webp" alt="What long-horizon gameplay looks like" width="2600" height="839" loading="lazy"></a><figcaption><div><strong>What long-horizon gameplay looks like</strong><p>Interaction statistics from the evaluation trajectories: play time, action primitives, decision counts, and executed action duration.</p></div></figcaption></figure></div>
-    <div class="task-catalogue"><h3>Explore the tasks</h3><p>Choose a capability or game to inspect objectives and action budgets.</p>
-    <div class="coverage-layout">
-      <div><div id="dimension-filters" class="dimension-filters" role="group" aria-label="Filter games by capability"></div><div class="games-grid" id="games-grid"></div></div>
-    </div>
-    <details class="task-browser"><summary>Browse the task catalogue</summary><div class="task-browser-body">
-      <div class="task-browser-head"><h3>Task catalogue</h3><span id="task-count" class="muted" aria-live="polite"></span></div>
-      <div class="task-controls"><label>Game<select id="task-game" aria-label="Filter tasks by game"><option value="all">All nine games</option></select></label><label class="search-label">Search tasks<input id="task-search" type="search" placeholder="Try “gold”, “lightning”, or “momentum”"></label><a href="data/benchmark.json" download class="text-link">Download data</a></div>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Task catalogue table"><table class="task-table"><thead><tr><th>Game</th><th>Task / native objective</th><th>Setting</th><th>Action budget</th><th>Game time</th></tr></thead><tbody id="task-rows"></tbody></table></div>
-      <div class="pagination"><button id="tasks-previous" type="button">Previous</button><span id="task-page" aria-live="polite"></span><button id="tasks-next" type="button">Next</button></div>
-      <p class="fineprint">Budgets are per attempt. Game time advances only during action execution; “No cap” indicates no explicit game-time limit in the task catalogue. Full wall-clock budgets are included in the data download.</p>
-    </div></details>
-    </div>
+    <section class="task-catalogue" aria-labelledby="tasks-title" id="tasks">
+      <div class="quest-heading"><div class="quest-heading-copy"><span class="quest-emblem"><span class="pixel-icon icon-map" aria-hidden="true"></span></span><div><h3 id="tasks-title">Explore the tasks</h3><p>Find a challenge. Inspect its objective, setting, and action budget.</p></div></div><a href="data/benchmark.json" download class="quest-download" aria-label="Download tasks"><span class="pixel-icon icon-download" aria-hidden="true"></span><span>Download tasks</span></a></div>
+      <div id="dimension-filters" class="dimension-filters" role="group" aria-label="Filter games by capability"></div>
+      <div class="quest-board">
+        <aside class="game-picker" aria-label="Filter tasks by game"><div class="game-picker-heading"><span class="pixel-icon icon-gamepad" aria-hidden="true"></span><h4>Games</h4><span id="game-count"></span></div><div class="games-grid" id="games-grid"></div></aside>
+        <div class="task-browser">
+          <div class="task-browser-head"><div><h4 id="task-list-title">All tasks</h4><span id="task-count" aria-live="polite"></span></div><button type="button" id="tasks-reset" class="tasks-reset"><span class="pixel-icon icon-close" aria-hidden="true"></span><span>Reset filters</span></button></div>
+          <div class="task-controls"><label class="task-game-control">Game<select id="task-game" aria-label="Filter tasks by game"><option value="all">All nine games</option></select></label><label class="search-label"><span class="visually-hidden">Search tasks</span><span class="pixel-icon icon-search" aria-hidden="true"></span><input id="task-search" type="search" placeholder="Search by objective, game, or setting…"></label></div>
+          <div id="task-cards" class="task-cards"></div>
+          <div class="pagination"><button id="tasks-previous" type="button"><span class="pixel-icon icon-chevron-left" aria-hidden="true"></span><span>Previous</span></button><span id="task-page" aria-live="polite"></span><button id="tasks-next" type="button"><span>Next</span><span class="pixel-icon icon-chevron-right" aria-hidden="true"></span></button></div>
+          <p class="task-budget-note">Budgets are per attempt. Game time advances during action execution. “No cap” means no explicit game-time limit.</p>
+        </div>
+      </div>
+    </section>
   </div>
   </section>
 
 <section class="section harness-section" id="harness"><div class="wrap">
-    <div class="section-heading"><p class="eyebrow">PERCEPTION · MEMORY · CONTROL</p><h2>GameStationHarness</h2><p>Long games need more than the next action. GSH lets agents choose when to look, what evidence to retain, and when to move to a fresh context.</p></div>
+    <div class="section-heading"><p class="eyebrow">PERCEPTION · MEMORY · CONTROL</p><h2 class="game-section-title"><span class="section-icon"><span class="pixel-icon icon-cpu" aria-hidden="true"></span></span>GameStationHarness</h2><p>Long games need more than the next action. GSH lets agents choose when to look, what evidence to retain, and when to move to a fresh context.</p></div>
     <div class="harness-console">
       <div class="console-top"><span>Inside the agent loop</span><span>GSH</span></div>
       <div class="harness-tabs" role="tablist" aria-label="Explore harness mechanisms">
-        <button type="button" role="tab" id="tab-observe" aria-selected="true" aria-controls="panel-observe" tabindex="0">Active perception</button>
-        <button type="button" role="tab" id="tab-memory" aria-selected="false" aria-controls="panel-memory" tabindex="-1">Adaptive memory</button>
-        <button type="button" role="tab" id="tab-execute" aria-selected="false" aria-controls="panel-execute" tabindex="-1">Paused-clock execution</button>
+        <button type="button" role="tab" id="tab-observe" aria-selected="true" aria-controls="panel-observe" tabindex="0"><span class="pixel-icon icon-eye" aria-hidden="true"></span>Active perception</button>
+        <button type="button" role="tab" id="tab-memory" aria-selected="false" aria-controls="panel-memory" tabindex="-1"><span class="pixel-icon icon-notebook" aria-hidden="true"></span>Adaptive memory</button>
+        <button type="button" role="tab" id="tab-execute" aria-selected="false" aria-controls="panel-execute" tabindex="-1"><span class="pixel-icon icon-clock" aria-hidden="true"></span>Paused-clock execution</button>
       </div>
       <div class="harness-panel" role="tabpanel" id="panel-observe" aria-labelledby="tab-observe" tabindex="0">
         <div class="mechanism-copy"><h3>Look during an action,<br>not just after it.</h3><p>The agent chooses when and how often to sample the screen. Intermediate views can preserve evidence that disappears by the end of a movement.</p></div>
@@ -122,7 +126,7 @@
   </div></section>
 
 <section class="wrap section" id="leaderboard">
-    <h2>Evaluation results</h2><p>Results for 12 models with and without GameStationHarness. Select a setting and metric; click a column to sort.</p>
+    <h2 class="game-section-title"><span class="section-icon"><span class="pixel-icon icon-trophy" aria-hidden="true"></span></span>Evaluation results</h2><p>Results for 12 models with and without GameStationHarness. Select a setting and metric; click a column to sort.</p>
     <div class="board-controls"><div><span class="control-label">Interaction setting</span><div class="segmented" id="mode-controls" role="group" aria-label="Leaderboard interaction setting"><button type="button" data-mode="GSH" aria-pressed="true">GameStationHarness</button><button type="button" data-mode="NAL" aria-pressed="false">Naive Agent Loop</button></div></div><div><span class="control-label">Metric</span><div class="segmented" id="metric-controls" role="group" aria-label="Leaderboard metric"><button type="button" data-metric="tp" aria-pressed="true">Task progress</button><button type="button" data-metric="tc" aria-pressed="false">Task completion</button></div></div></div>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Model leaderboard"><table class="leaderboard"><thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col" aria-sort="descending"><button type="button" data-sort="overall">Overall</button></th><th scope="col"><button type="button" data-sort="puzzle">Puzzle & spatial</button></th><th scope="col"><button type="button" data-sort="strategy">Strategy</button></th><th scope="col"><button type="button" data-sort="composition">Composition</button></th><th scope="col"><button type="button" data-sort="sensorimotor">Sensorimotor</button></th></tr></thead><tbody id="leader-rows"></tbody></table></div>
     <p class="fineprint">Task progress (TP) is scored from 0 to 100; task completion (TC) is a percentage. Results average three attempts per task. Games are weighted equally within each dimension; Overall weights all nine games equally. Per-game aggregation requires at least 85% task coverage.</p>
@@ -132,7 +136,7 @@
 </div><figure class="paper-figure cost-figure" data-paper-figure="5"><a class="paper-image" href="assets/paper-figures/performance-cost.pdf" target="_blank" rel="noopener" aria-label="Open Performance and output cost at full resolution"><img src="assets/paper-figures/performance-cost.webp" alt="Performance and output cost" width="2257" height="2600" loading="lazy"></a><figcaption><div><strong>Performance and output cost</strong><p>Top: Slay the Spire progress against output tokens per action, comparing the naive loop and GSH. Bottom: VISTA and GSH progress by model and game.</p></div></figcaption></figure>
   </section>
   <section class="wrap section" id="trajectories">
-    <h2>Watch the agents play</h2>
+    <h2 class="game-section-title"><span class="section-icon"><span class="pixel-icon icon-gamepad" aria-hidden="true"></span></span>Watch the agents play</h2>
     <p class="examples-intro">Two recorded runs per game. Follow the screen, the agent’s own words, and the inputs it sends.</p>
     <div id="episode-games" class="episode-games" role="group" aria-label="Choose a game"></div>
     <div class="episode-context"><img id="episode-game-mark" alt=""><div><span id="episode-game-name" class="episode-game-name"></span><h3 id="episode-task"></h3><p id="episode-description"></p></div></div>
@@ -176,7 +180,7 @@
   <section class="section community-section" id="community" aria-labelledby="community-title">
     <div class="wrap">
       <p class="eyebrow">COMMUNITY</p>
-      <h2 id="community-title">Join <span>GameStation</span></h2>
+      <h2 id="community-title" class="game-section-title"><span class="section-icon"><span class="pixel-icon icon-heart" aria-hidden="true"></span></span>Join <span>GameStation</span></h2>
       <div class="community-grid">
         <article class="community-card citation-card" aria-labelledby="citation-title">
           <h3 id="citation-title">BibTeX</h3>
