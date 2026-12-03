@@ -184,3 +184,34 @@
 .icon-target { --icon: url("assets/pixel-icons/target.svg"); }
 .icon-trophy { --icon: url("assets/pixel-icons/trophy.svg"); }
 .icon-zap { --icon: url("assets/pixel-icons/zap.svg"); }
+
+/* Layered gold lettering echoes the illustrated project logo. */
+.hero h1 { -webkit-text-stroke: 0; text-shadow: none; }
+.hero .hero-content h1 .hero-wordmark {
+  display: inline-block; position: relative; isolation: isolate;
+  font: inherit; font-family: ui-rounded, 'Trebuchet MS', var(--sans);
+  font-weight: 900; letter-spacing: -.055em; line-height: 1.15;
+  margin: 0; padding: 0 .05em .055em;
+  filter: drop-shadow(0 .027em 0 #ab6826) drop-shadow(0 .055em .055em #6842182e);
+}
+.hero .hero-content h1 .hero-wordmark > span {
+  display: block; font: inherit; letter-spacing: inherit;
+  margin: 0; text-shadow: none; line-height: inherit;
+}
+.hero .hero-content h1 .hero-wordmark .wordmark-edge {
+  position: absolute; inset: 0; z-index: 0; padding: inherit;
+  color: #fffef4; -webkit-text-fill-color: #fffef4;
+  -webkit-text-stroke: .065em #fffef4;
+}
+.hero .hero-content h1 .hero-wordmark .wordmark-face {
+  position: relative; z-index: 1; color: #f5b827;
+  background: linear-gradient(180deg, #fff5b2 5%, #ffe15b 32%, #ffc52c 62%, #e99b22 94%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .014em #83501d; paint-order: stroke fill;
+}
+.hero .hero-content h1 .hero-subtitle { margin-top: 12px; }
+@media(max-width:680px) {
+ .hero .hero-content h1 .hero-wordmark { letter-spacing: -.06em; }
+ .hero .hero-content h1 .hero-subtitle { margin-top: 14px; }
+}
