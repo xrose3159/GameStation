@@ -1,0 +1,68 @@
+website/README.md
+  h_81bd9718d83a15 96-97
+website/app.js
+  h_81bd9718d83a15 7,18-24,26,28-31,39,50-54,57-61,63-64,67-72
+website/assets/pixel-icons/LICENSE
+  h_81bd9718d83a15 1-21
+website/assets/pixel-icons/SOURCE.txt
+  h_81bd9718d83a15 1-6
+website/assets/pixel-icons/box.svg
+  h_81bd9718d83a15 1-4
+website/assets/pixel-icons/chess.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/chevron-left.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/chevron-right.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/clock.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/close.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/coins.svg
+  h_81bd9718d83a15 1-6
+website/assets/pixel-icons/cpu.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/download.svg
+  h_81bd9718d83a15 1-5
+website/assets/pixel-icons/eye.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/flag.svg
+  h_81bd9718d83a15 1-4
+website/assets/pixel-icons/gamepad.svg
+  h_81bd9718d83a15 1-4
+website/assets/pixel-icons/heart.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/map.svg
+  h_81bd9718d83a15 1
+website/assets/pixel-icons/notebook.svg
+  h_81bd9718d83a15 1-4
+website/assets/pixel-icons/search.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/shield.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/sparkle.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/sword.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/target.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/trophy.svg
+  h_81bd9718d83a15 1-3
+website/assets/pixel-icons/zap.svg
+  h_81bd9718d83a15 1-3
+website/index.html
+  h_81bd9718d83a15 14,17,44,70,75-79,83-96,101,105-107,129,139,183
+website/quests.css
+  h_81bd9718d83a15 1-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "3b55ad98a86f0540b683d77a6e2819f2f98b9ead",
+  "prompts": {},
+  "humans": {
+    "h_81bd9718d83a15": {
+      "author": "Xiaoran Shang <xiaoranshang@MacBook-Pro-4.local>"
+    }
+  }
+}
