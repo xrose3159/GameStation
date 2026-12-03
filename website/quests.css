@@ -185,7 +185,7 @@
 .icon-trophy { --icon: url("assets/pixel-icons/trophy.svg"); }
 .icon-zap { --icon: url("assets/pixel-icons/zap.svg"); }
 
-/* Bold arcade lettering with a dark outline and solid gold face. */
+/* Four game-world colors share one arcade silhouette. */
 .hero h1 { -webkit-text-stroke: 0; text-shadow: none; }
 .hero .hero-content h1 .hero-wordmark {
   display: inline-block; position: relative; isolation: isolate;
@@ -193,7 +193,7 @@
   font-size: clamp(60px, 10.4vw, 156px); font-weight: 900;
   letter-spacing: -.065em; line-height: 1.12;
   margin: 0; padding: 0 .05em .10em;
-  filter: drop-shadow(0 .045em 0 #9b481b) drop-shadow(0 .025em 0 #42240f);
+  filter: drop-shadow(0 .045em 0 #57506f) drop-shadow(0 .025em 0 #302b45);
 }
 .hero .hero-content h1 .hero-wordmark > span {
   display: block; font: inherit; letter-spacing: inherit;
@@ -201,12 +201,12 @@
 }
 .hero .hero-content h1 .hero-wordmark .wordmark-edge {
   position: absolute; inset: 0; z-index: 0; padding: inherit;
-  color: #42240f; -webkit-text-fill-color: #42240f;
-  -webkit-text-stroke: .065em #42240f; paint-order: stroke fill;
+  color: #302b45; -webkit-text-fill-color: #302b45;
+  -webkit-text-stroke: .055em #302b45; paint-order: stroke fill;
 }
 .hero .hero-content h1 .hero-wordmark .wordmark-face {
   position: relative; z-index: 1;
-  color: #ffcc24; -webkit-text-fill-color: #ffcc24;
+  color: #ffcd38; -webkit-text-fill-color: currentColor;
   -webkit-text-stroke: 0; background: none;
 }
 .hero .hero-content h1 .hero-subtitle { margin-top: 12px; }
@@ -214,3 +214,11 @@
  .hero .hero-content h1 .hero-wordmark { font-size: clamp(38px, 11.3vw, 74px); }
  .hero .hero-content h1 .hero-subtitle { margin-top: 14px; }
 }
+
+.hero .hero-content h1 .wordmark-face b {
+  font: inherit; letter-spacing: inherit; -webkit-text-fill-color: currentColor;
+}
+.hero .hero-content h1 .wordmark-gold { color: #ffcd38; }
+.hero .hero-content h1 .wordmark-blue { color: #48baf2; }
+.hero .hero-content h1 .wordmark-purple { color: #b58aec; }
+.hero .hero-content h1 .wordmark-green { color: #92cf58; }
