@@ -188,3 +188,85 @@ body { background: #fff; }
   .hero .author-row { column-gap: 30px; }
   .hero .hero-content .affiliations { font-size: 15px; }
 }
+
+/* Game UI: gold lettering, pixel edges, and the intro figure's pastel panels. */
+:root { --arxiv-red: #b31b1b; --game-edge: #354b68; --game-shadow: #a7bed8; }
+body { background: #fffdf6; }
+.topbar { background: #fffdf6; }
+.nav-brand { color: #50351d !important; }
+.hero { background: #fffcf1; border-bottom: 0; }
+.hero h1 {
+  color: #ffd23b;
+  -webkit-text-stroke: 2px #8c4716;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #fff0a0, 0 7px 0 #9c551b, 0 10px 0 #66361220;
+}
+.hero h1 span { -webkit-text-stroke: 0; text-shadow: none; }
+.hero::after {
+  content: ''; display: block; height: 13px;
+  border-top: 3px solid #4d7839; border-bottom: 3px solid #73522f;
+  background: repeating-linear-gradient(90deg,#9bc964 0 16px,#7fb452 16px 32px,#acd878 32px 48px);
+}
+.resource-links .pill {
+  border: 2px solid #634b2e; border-radius: 5px;
+  box-shadow: inset 0 2px 0 #ffffff7a, 0 4px 0 #634b2e;
+  transition: transform .12s, box-shadow .12s, background .12s;
+}
+.resource-links .pill:first-child { background: var(--arxiv-red); border-color: #771414; color: #fff; box-shadow: inset 0 2px 0 #ef77774d, 0 4px 0 #771414; }
+.resource-links .pill:first-child:hover { background: #941919; }
+.resource-links .pill:nth-child(2) { background: #dceeff; border-color: #365d87; box-shadow: inset 0 2px 0 #fff, 0 4px 0 #365d87; color: #234c77; }
+.resource-links .pill:nth-child(3) { background: #ffe69a; border-color: #977124; box-shadow: inset 0 2px 0 #fff6d4, 0 4px 0 #977124; color: #654b16; }
+.resource-links .pill:hover { transform: translateY(-2px); }
+.resource-links .pill:active { transform: translateY(3px); box-shadow: inset 0 2px 0 #ffffff60, 0 1px 0 #634b2e; }
+.section { --panel-edge: #507ca1; --panel-shadow: #c0d8e9; }
+.benchmark-section { background: #edf6fc; }
+.harness-section { --panel-edge: #8961aa; --panel-shadow: #d7c3e8; background: #f4edf9; border-block: 2px solid #cbb6df; }
+#leaderboard { --panel-edge: #a9852e; --panel-shadow: #f0dfa5; }
+#trajectories { --panel-edge: #65874b; --panel-shadow: #cfdfb8; border-top: 2px solid #bed3a7; }
+.section h2, .community-section h2 {
+  font-family: ui-rounded, 'Trebuchet MS', var(--sans);
+  letter-spacing: -.035em; font-weight: 800;
+}
+.section h2::before {
+  content: ''; display: inline-block; width: 18px; height: 18px;
+  margin-right: 13px; vertical-align: .08em; background: #efb629;
+  clip-path: polygon(35% 0,65% 0,65% 25%,100% 25%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 25%,35% 25%);
+}
+.game-gallery, .harness-console, .recording-player, .community-card {
+  border: 2px solid var(--panel-edge, #64814b); border-radius: 8px;
+  box-shadow: 0 5px 0 var(--panel-shadow, #c9dcb7);
+}
+.game-gallery { background: #dcecf8; }
+.gallery-heading { font-family: ui-rounded, 'Trebuchet MS', var(--sans); font-size: 20px; color: #315578; }
+.hero-frame { border: 2px solid #617d97; border-radius: 4px; box-shadow: 0 3px 0 #b3cce0; }
+.frame-tag { background: #fffdf5; border-color: #617d97; }
+.benchmark-highlights>div { border: 2px solid #7d9cb7; border-top-width: 5px; border-radius: 5px; box-shadow: 0 4px 0 #c0d3e3; }
+.benchmark-highlights>div:nth-child(2) { border-color: #a582c1; box-shadow: 0 4px 0 #decfea; }
+.benchmark-highlights>div:nth-child(3) { border-color: #7fa25e; box-shadow: 0 4px 0 #d5e4c6; }
+.benchmark-highlights>div:nth-child(4) { border-color: #c7a03e; box-shadow: 0 4px 0 #f2e2ad; }
+.benchmark-highlights dd { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.paper-figure { border: 2px solid var(--panel-shadow); border-radius: 7px; box-shadow: 0 3px 0 var(--panel-shadow); }
+.task-browser { border: 2px solid #a6bfd3; border-radius: 5px; background: #fffdf7; }
+.console-top { background: #755094; border-bottom: 3px solid #58336f; }
+.harness-tabs { background: #faf5ff; }
+.board-controls { background: #fff2ce; border: 2px solid #d7b65e; border-radius: 5px; box-shadow: 0 3px 0 #f0dfa5; }
+.comparison { border: 2px solid #e2cd96; border-radius: 7px; }
+.leaderboard th { background: #ffe7a2; border-bottom: 2px solid #c5a350; }
+.episode-games .game-choice { border: 2px solid #91a87b; border-radius: 6px; background: #fffdf6; box-shadow: 0 3px 0 #d4e0c6; }
+.episode-games .game-choice[aria-pressed=true] { border-color: #4c7737; background: #eaf4dc; box-shadow: 0 4px 0 #4c7737; }
+.game-choice-copy strong { font-family: ui-rounded, 'Trebuchet MS', var(--sans); }
+.game-choice-selected { background: #4c7737; color: #fff; border-radius: 3px; padding: 2px 7px; }
+.episode-option { border: 2px solid #a4ba8d; border-radius: 5px; }
+.recording-controls button:first-child { box-shadow: 0 3px 0 #3c5927; border-radius: 4px; }
+.community-section { background: #edf4df; border-top: 3px solid #7c9b58; }
+.community-section h2 span { color: #b77c12; }
+.community-card { --panel-edge: #87a364; --panel-shadow: #cbdcb4; background: #fffef7; }
+.citation-card { border-color: #9f80ba; box-shadow: 0 5px 0 #d9cae6; }
+.contribution-card { border-color: #c7a24d; box-shadow: 0 5px 0 #e7d9ac; }
+@media(max-width:680px) {
+  .hero h1 { -webkit-text-stroke-width: 1.2px; text-shadow: 0 2px 0 #fff0a0, 0 4px 0 #9c551b; }
+  .hero h1 span { -webkit-text-stroke: 0; text-shadow: none; }
+  .section h2::before { width: 13px; height: 13px; margin-right: 9px; }
+  .gallery-heading { font-size: 17px; }
+}
+@media(prefers-reduced-motion:reduce) { .resource-links .pill { transition: none; } .resource-links .pill:hover { transform: none; } }
