@@ -1,0 +1,16 @@
+website/index.html
+  h_81bd9718d83a15 14,47
+website/quests.css
+  h_81bd9718d83a15 188,196,204-205,209,217-224
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "b1dfc97994b5f384008592fe618780734c4ec87a",
+  "prompts": {},
+  "humans": {
+    "h_81bd9718d83a15": {
+      "author": "Xiaoran Shang <xiaoranshang@MacBook-Pro-4.local>"
+    }
+  }
+}
