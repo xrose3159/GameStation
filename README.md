@@ -21,8 +21,9 @@
 <br>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Paper-Coming%20soon-b31b1b" height="25" alt="Paper: public link coming soon">
+  <a href="https://arxiv.org/abs/2612.05164"><img src="https://img.shields.io/badge/Paper-arXiv%3A2612.05164-b31b1b?logo=arxiv" height="25" alt="Paper on arXiv"></a>
   <a href="https://github.com/xrose3159/GameStation"><img src="https://img.shields.io/badge/Code-GameStation-24292f?logo=github" height="25" alt="GameStation code on GitHub"></a>
+  <a href="https://huggingface.co/papers/2612.05164"><img src="https://img.shields.io/badge/Data-Hugging%20Face-ffca28?logo=huggingface" height="25" alt="Data on Hugging Face"></a>
   <a href="https://github.com/xrose3159/GameStation/stargazers"><img src="https://img.shields.io/github/stars/xrose3159/GameStation?style=social" height="25" alt="GitHub stars"></a>
   <a href="https://xrose3159.github.io/GameStation/"><img src="https://img.shields.io/badge/Website-GameStation-007ec6" height="25" alt="GameStation project website"></a>
   <a href="#documentation"><img src="https://img.shields.io/badge/Docs-Getting%20started-6f42c1" height="25" alt="Documentation and getting started"></a>
@@ -52,11 +53,17 @@
 
 ## 🔥 News
 
+- **[2026-12-03]** 📄 **Paper release:** GameStation is now available on
+  [arXiv](https://arxiv.org/abs/2612.05164).
+
 - **[2026-12-02]** 🚀 **Code release:** The initial GameStation codebase is now
   available, including native game adapters, task definitions, evaluators,
   Docker setup, and English getting-started documentation.
 
-The [project website](https://xrose3159.github.io/GameStation/) is live. The public paper link is coming soon.
+[Project website](https://xrose3159.github.io/GameStation/) ·
+[Paper](https://arxiv.org/abs/2612.05164) ·
+[Code](https://github.com/xrose3159/GameStation) ·
+[Data](https://huggingface.co/papers/2612.05164)
 
 ## Introduction
 
@@ -407,10 +414,13 @@ If you use GameStation in your research, please cite:
 
 ```bibtex
 @misc{shang2026gamestation,
-  title  = {GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games},
-  author = {Shang, Xiaoran and Wu, Zhenyu and Li, Zonglin and Cai, Tianyao
-            and Pei, Qizhi and Gu, Jinjie and Zhao, Feng and Wu, Lijun},
-  year   = {2026}
+  title = {{GameStation}: Benchmarking Multimodal Agents on Long-Horizon Modern Games},
+  author = {Shang, Xiaoran and Wu, Zhenyu and Li, Zonglin and Cai, Tianyao and Pei, Qizhi and Gu, Jinjie and Zhao, Feng and Wu, Lijun},
+  year = {2026},
+  eprint = {2612.05164},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2612.05164}
 }
 ```
 
