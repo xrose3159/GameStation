@@ -413,14 +413,14 @@ third_party/    Vendored VISTA harness and third-party components
 If you use GameStation in your research, please cite:
 
 ```bibtex
-@misc{shang2026gamestation,
-  title = {{GameStation}: Benchmarking Multimodal Agents on Long-Horizon Modern Games},
-  author = {Shang, Xiaoran and Wu, Zhenyu and Li, Zonglin and Cai, Tianyao and Pei, Qizhi and Gu, Jinjie and Zhao, Feng and Wu, Lijun},
-  year = {2026},
-  eprint = {2612.05164},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.AI},
-  url = {https://arxiv.org/abs/2612.05164}
+@misc{shang2026gamestationbenchmarkingmultimodalagents,
+      title={GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games},
+      author={Xiaoran Shang and Zhenyu Wu and Zonglin Li and Tianyao Cai and Qizhi Pei and Jinjie Gu and Feng Zhao and Lijun Wu},
+      year={2026},
+      eprint={2612.05164},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.05164},
 }
 ```
 
