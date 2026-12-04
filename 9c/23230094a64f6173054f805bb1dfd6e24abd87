@@ -1,0 +1,16 @@
+README.md
+  h_81bd9718d83a15 416-423
+website/index.html
+  h_81bd9718d83a15 187-194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "9c23230094a64f6173054f805bb1dfd6e24abd87",
+  "prompts": {},
+  "humans": {
+    "h_81bd9718d83a15": {
+      "author": "Xiaoran Shang <xiaoranshang@MacBook-Pro-4.local>"
+    }
+  }
+}
