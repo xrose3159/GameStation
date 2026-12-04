@@ -239,3 +239,5 @@
 .game-section-title .section-title-text { min-width: 0; }
 
 .brand-name > .brand-harness { font: inherit; font-weight: 700; color: #8854b6; -webkit-text-stroke: 0; text-shadow: none; }
+
+.citation-code { white-space: pre-wrap; overflow-wrap: anywhere; }

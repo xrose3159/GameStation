@@ -11,7 +11,7 @@
   <link rel="icon" href="assets/gamestation-logo.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css?v=game-ui-20261203">
-  <link rel="stylesheet" href="quests.css?v=clean-brand-20261203">
+  <link rel="stylesheet" href="quests.css?v=citation-20261204">
   <script src="config.js" defer></script>
   <script src="data.js" defer></script>
   <script src="app.js?v=quests-20261203" defer></script>
@@ -59,9 +59,9 @@
       <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding authors</span></p>
     </div>
     <div class="resource-links">
-      <a class="pill" href="assets/paper.pdf" target="_blank" rel="noopener"><img class="resource-icon arxiv-icon" src="assets/resource-icons/arxiv.svg" width="20" height="20" alt="" aria-hidden="true">Paper</a>
-      <a class="pill" id="repository-link" role="link" aria-disabled="true" tabindex="0" title="Code repository coming soon"><img class="resource-icon" src="assets/resource-icons/github.svg" width="20" height="20" alt="" aria-hidden="true">Code</a>
-      <a class="pill" href="data/benchmark.json" download><img class="resource-icon" src="assets/resource-icons/huggingface.svg" width="20" height="20" alt="" aria-hidden="true">Data</a>
+      <a class="pill" href="https://arxiv.org/abs/2612.05164" target="_blank" rel="noopener"><img class="resource-icon arxiv-icon" src="assets/resource-icons/arxiv.svg" width="20" height="20" alt="" aria-hidden="true">Paper</a>
+      <a class="pill" id="repository-link" href="https://github.com/xrose3159/GameStation" target="_blank" rel="noopener"><img class="resource-icon" src="assets/resource-icons/github.svg" width="20" height="20" alt="" aria-hidden="true">Code</a>
+      <a class="pill" href="https://huggingface.co/papers/2612.05164" target="_blank" rel="noopener"><img class="resource-icon" src="assets/resource-icons/huggingface.svg" width="20" height="20" alt="" aria-hidden="true">Data</a>
     </div>
     </div>
   </header>
@@ -184,7 +184,15 @@
       <div class="community-grid">
         <article class="community-card citation-card" aria-labelledby="citation-title">
           <h3 id="citation-title">BibTeX</h3>
-          <pre class="citation-code" aria-label="BibTeX citation, not yet available"><code id="bibtex"></code></pre>
+          <pre class="citation-code" aria-label="BibTeX citation"><code id="bibtex">@misc{shang2026gamestation,
+  title = {{GameStation}: Benchmarking Multimodal Agents on Long-Horizon Modern Games},
+  author = {Shang, Xiaoran and Wu, Zhenyu and Li, Zonglin and Cai, Tianyao and Pei, Qizhi and Gu, Jinjie and Zhao, Feng and Wu, Lijun},
+  year = {2026},
+  eprint = {2612.05164},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2612.05164}
+}</code></pre>
         </article>
         <article class="community-card contribution-card">
           <h3>New results are welcome</h3>
@@ -197,6 +205,6 @@
   </section>
 </main>
 <dialog id="image-dialog" aria-label="Enlarged episode screenshot"><button type="button" id="close-dialog" aria-label="Close enlarged screenshot">Close</button><img id="dialog-image" alt=""></dialog>
-<noscript><p class="wrap">Enable JavaScript to explore the interactive leaderboard, task catalogue, and trajectories. The complete paper and JSON data are available through the links above.</p></noscript>
+<noscript><p class="wrap">Enable JavaScript to explore the interactive leaderboard, task catalogue, and trajectories. The paper is available through the Paper link; task data can be downloaded from Explore the tasks.</p></noscript>
 </body>
 </html>
